@@ -1,0 +1,1862 @@
+[
+  {
+    "chapter": "cp_zone_000",
+    "scene_group": "Rookie/Electronics Store",
+    "failure_clip": "Rookie/Electronics Store/death1.mpg",
+    "death_chapter": "death_rookie_electronics_store_death1",
+    "frame_start": 400,
+    "frame_end": 413,
+    "rect": {
+      "left": 71,
+      "right": 85,
+      "top": 16,
+      "bottom": 58
+    },
+    "todo_success_chapter": "todo_success_000"
+  },
+  {
+    "chapter": "cp_zone_001",
+    "scene_group": "Rookie/Electronics Store",
+    "failure_clip": "Rookie/Electronics Store/death2.mpg",
+    "death_chapter": "death_rookie_electronics_store_death2",
+    "frame_start": 485,
+    "frame_end": 503,
+    "rect": {
+      "left": 60,
+      "right": 80,
+      "top": 15,
+      "bottom": 86
+    },
+    "todo_success_chapter": "todo_success_001"
+  },
+  {
+    "chapter": "cp_zone_002",
+    "scene_group": "Rookie/Electronics Store",
+    "failure_clip": "Rookie/Electronics Store/death4.mpg",
+    "death_chapter": "death_rookie_electronics_store_death4",
+    "frame_start": 614,
+    "frame_end": 627,
+    "rect": {
+      "left": 45,
+      "right": 62,
+      "top": 16,
+      "bottom": 85
+    },
+    "todo_success_chapter": "todo_success_002"
+  },
+  {
+    "chapter": "cp_zone_003",
+    "scene_group": "Rookie/Electronics Store",
+    "failure_clip": "Rookie/Electronics Store/death5.mpg",
+    "death_chapter": "death_rookie_electronics_store_death5",
+    "frame_start": 833,
+    "frame_end": 848,
+    "rect": {
+      "left": 62,
+      "right": 80,
+      "top": 12,
+      "bottom": 88
+    },
+    "todo_success_chapter": "todo_success_003"
+  },
+  {
+    "chapter": "cp_zone_004",
+    "scene_group": "Rookie/Electronics Store",
+    "failure_clip": "Rookie/Electronics Store/death6.mpg",
+    "death_chapter": "death_rookie_electronics_store_death6",
+    "frame_start": 882,
+    "frame_end": 892,
+    "rect": {
+      "left": 73,
+      "right": 82,
+      "top": 21,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_004"
+  },
+  {
+    "chapter": "cp_zone_005",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death1.mpg",
+    "death_chapter": "death_rookie_gang_death1",
+    "frame_start": 125,
+    "frame_end": 138,
+    "rect": {
+      "left": 13,
+      "right": 20,
+      "top": 11,
+      "bottom": 24
+    },
+    "todo_success_chapter": "todo_success_005"
+  },
+  {
+    "chapter": "cp_zone_006",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death2.mpg",
+    "death_chapter": "death_rookie_gang_death2",
+    "frame_start": 208,
+    "frame_end": 222,
+    "rect": {
+      "left": 69,
+      "right": 76,
+      "top": 18,
+      "bottom": 44
+    },
+    "todo_success_chapter": "todo_success_006"
+  },
+  {
+    "chapter": "cp_zone_007",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death3.mpg",
+    "death_chapter": "death_rookie_gang_death3",
+    "frame_start": 286,
+    "frame_end": 301,
+    "rect": {
+      "left": 10,
+      "right": 21,
+      "top": 25,
+      "bottom": 47
+    },
+    "todo_success_chapter": "todo_success_007"
+  },
+  {
+    "chapter": "cp_zone_008",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death4.mpg",
+    "death_chapter": "death_rookie_gang_death4",
+    "frame_start": 378,
+    "frame_end": 389,
+    "rect": {
+      "left": 58,
+      "right": 64,
+      "top": 19,
+      "bottom": 30
+    },
+    "todo_success_chapter": "todo_success_008"
+  },
+  {
+    "chapter": "cp_zone_009",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death5.mpg",
+    "death_chapter": "death_rookie_gang_death5",
+    "frame_start": 439,
+    "frame_end": 453,
+    "rect": {
+      "left": 62,
+      "right": 78,
+      "top": 23,
+      "bottom": 86
+    },
+    "todo_success_chapter": "todo_success_009"
+  },
+  {
+    "chapter": "cp_zone_010",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death6.mpg",
+    "death_chapter": "death_rookie_gang_death6",
+    "frame_start": 624,
+    "frame_end": 635,
+    "rect": {
+      "left": 49,
+      "right": 54,
+      "top": 34,
+      "bottom": 40
+    },
+    "todo_success_chapter": "todo_success_010"
+  },
+  {
+    "chapter": "cp_zone_011",
+    "scene_group": "Rookie/Gang",
+    "failure_clip": "Rookie/Gang/death7.mpg",
+    "death_chapter": "death_rookie_gang_death7",
+    "frame_start": 682,
+    "frame_end": 690,
+    "rect": {
+      "left": 79,
+      "right": 96,
+      "top": 55,
+      "bottom": 94
+    },
+    "todo_success_chapter": "todo_success_011"
+  },
+  {
+    "chapter": "cp_zone_012",
+    "scene_group": "Rookie/Warehouse",
+    "failure_clip": "Rookie/Warehouse/death1.mpg",
+    "death_chapter": "death_rookie_warehouse_death1",
+    "frame_start": 413,
+    "frame_end": 431,
+    "rect": {
+      "left": 60,
+      "right": 74,
+      "top": 16,
+      "bottom": 38
+    },
+    "todo_success_chapter": "todo_success_012"
+  },
+  {
+    "chapter": "cp_zone_013",
+    "scene_group": "Rookie/Warehouse",
+    "failure_clip": "Rookie/Warehouse/death3.mpg",
+    "death_chapter": "death_rookie_warehouse_death3",
+    "frame_start": 679,
+    "frame_end": 707,
+    "rect": {
+      "left": 52,
+      "right": 72,
+      "top": 6,
+      "bottom": 65
+    },
+    "todo_success_chapter": "todo_success_013"
+  },
+  {
+    "chapter": "cp_zone_014",
+    "scene_group": "Rookie/Warehouse",
+    "failure_clip": "Rookie/Warehouse/death4.mpg",
+    "death_chapter": "death_rookie_warehouse_death4",
+    "frame_start": 781,
+    "frame_end": 803,
+    "rect": {
+      "left": 52,
+      "right": 69,
+      "top": 4,
+      "bottom": 53
+    },
+    "todo_success_chapter": "todo_success_014"
+  },
+  {
+    "chapter": "cp_zone_015",
+    "scene_group": "Rookie/Warehouse",
+    "failure_clip": "Rookie/Warehouse/death5.mpg",
+    "death_chapter": "death_rookie_warehouse_death5",
+    "frame_start": 1094,
+    "frame_end": 1106,
+    "rect": {
+      "left": 58,
+      "right": 83,
+      "top": 37,
+      "bottom": 96
+    },
+    "todo_success_chapter": "todo_success_015"
+  },
+  {
+    "chapter": "cp_zone_016",
+    "scene_group": "Rookie/Warehouse",
+    "failure_clip": "Rookie/Warehouse/death6.mpg",
+    "death_chapter": "death_rookie_warehouse_death6",
+    "frame_start": 1144,
+    "frame_end": 1167,
+    "rect": {
+      "left": 21,
+      "right": 38,
+      "top": 29,
+      "bottom": 70
+    },
+    "todo_success_chapter": "todo_success_016"
+  },
+  {
+    "chapter": "cp_zone_017",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death1.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death1",
+    "frame_start": 489,
+    "frame_end": 500,
+    "rect": {
+      "left": 66,
+      "right": 73,
+      "top": 26,
+      "bottom": 37
+    },
+    "todo_success_chapter": "todo_success_017"
+  },
+  {
+    "chapter": "cp_zone_018",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death2.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death2",
+    "frame_start": 577,
+    "frame_end": 602,
+    "rect": {
+      "left": 38,
+      "right": 48,
+      "top": 32,
+      "bottom": 51
+    },
+    "todo_success_chapter": "todo_success_018"
+  },
+  {
+    "chapter": "cp_zone_019",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death3.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death3",
+    "frame_start": 622,
+    "frame_end": 656,
+    "rect": {
+      "left": 72,
+      "right": 77,
+      "top": 23,
+      "bottom": 31
+    },
+    "todo_success_chapter": "todo_success_019"
+  },
+  {
+    "chapter": "cp_zone_020",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death4.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death4",
+    "frame_start": 677,
+    "frame_end": 691,
+    "rect": {
+      "left": 37,
+      "right": 43,
+      "top": 24,
+      "bottom": 35
+    },
+    "todo_success_chapter": "todo_success_020"
+  },
+  {
+    "chapter": "cp_zone_021",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death5.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death5",
+    "frame_start": 755,
+    "frame_end": 766,
+    "rect": {
+      "left": 20,
+      "right": 38,
+      "top": 13,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_021"
+  },
+  {
+    "chapter": "cp_zone_022",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death6.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death6",
+    "frame_start": 1071,
+    "frame_end": 1082,
+    "rect": {
+      "left": 49,
+      "right": 68,
+      "top": 28,
+      "bottom": 48
+    },
+    "todo_success_chapter": "todo_success_022"
+  },
+  {
+    "chapter": "cp_zone_023",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death8.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death8",
+    "frame_start": 1242,
+    "frame_end": 1263,
+    "rect": {
+      "left": 44,
+      "right": 52,
+      "top": 18,
+      "bottom": 45
+    },
+    "todo_success_chapter": "todo_success_023"
+  },
+  {
+    "chapter": "cp_zone_024",
+    "scene_group": "Undercover/Airplane Drugs",
+    "failure_clip": "Undercover/Airplane Drugs/death9.mpg",
+    "death_chapter": "death_undercover_airplane_drugs_death9",
+    "frame_start": 2299,
+    "frame_end": 2320,
+    "rect": {
+      "left": 54,
+      "right": 77,
+      "top": 37,
+      "bottom": 60
+    },
+    "todo_success_chapter": "todo_success_024"
+  },
+  {
+    "chapter": "cp_zone_025",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death1.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death1",
+    "frame_start": 571,
+    "frame_end": 588,
+    "rect": {
+      "left": 30,
+      "right": 47,
+      "top": 17,
+      "bottom": 51
+    },
+    "todo_success_chapter": "todo_success_025"
+  },
+  {
+    "chapter": "cp_zone_026",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death9.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death9",
+    "frame_start": 1450,
+    "frame_end": 1462,
+    "rect": {
+      "left": 19,
+      "right": 27,
+      "top": 37,
+      "bottom": 51
+    },
+    "todo_success_chapter": "todo_success_026"
+  },
+  {
+    "chapter": "cp_zone_027",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death10.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death10",
+    "frame_start": 1569,
+    "frame_end": 1586,
+    "rect": {
+      "left": 19,
+      "right": 28,
+      "top": 48,
+      "bottom": 68
+    },
+    "todo_success_chapter": "todo_success_027"
+  },
+  {
+    "chapter": "cp_zone_028",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death11.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death11",
+    "frame_start": 1821,
+    "frame_end": 1830,
+    "rect": {
+      "left": 42,
+      "right": 74,
+      "top": 4,
+      "bottom": 73
+    },
+    "todo_success_chapter": "todo_success_028"
+  },
+  {
+    "chapter": "cp_zone_029",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death12.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death12",
+    "frame_start": 1990,
+    "frame_end": 2008,
+    "rect": {
+      "left": 49,
+      "right": 65,
+      "top": 12,
+      "bottom": 40
+    },
+    "todo_success_chapter": "todo_success_029"
+  },
+  {
+    "chapter": "cp_zone_030",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death13.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death13",
+    "frame_start": 2187,
+    "frame_end": 2208,
+    "rect": {
+      "left": 48,
+      "right": 71,
+      "top": 17,
+      "bottom": 54
+    },
+    "todo_success_chapter": "todo_success_030"
+  },
+  {
+    "chapter": "cp_zone_031",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death14.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death14",
+    "frame_start": 2316,
+    "frame_end": 2330,
+    "rect": {
+      "left": 41,
+      "right": 58,
+      "top": 40,
+      "bottom": 72
+    },
+    "todo_success_chapter": "todo_success_031"
+  },
+  {
+    "chapter": "cp_zone_032",
+    "scene_group": "Undercover/Stolen Cars",
+    "failure_clip": "Undercover/Stolen Cars/death15.mpg",
+    "death_chapter": "death_undercover_stolen_cars_death15",
+    "frame_start": 2473,
+    "frame_end": 2498,
+    "rect": {
+      "left": 45,
+      "right": 57,
+      "top": 25,
+      "bottom": 46
+    },
+    "todo_success_chapter": "todo_success_032"
+  },
+  {
+    "chapter": "cp_zone_033",
+    "scene_group": "Undercover/Strip Bar",
+    "failure_clip": "Undercover/Strip Bar/death9.mpg",
+    "death_chapter": "death_undercover_strip_bar_death9",
+    "frame_start": 2193,
+    "frame_end": 2207,
+    "rect": {
+      "left": 59,
+      "right": 94,
+      "top": 29,
+      "bottom": 85
+    },
+    "todo_success_chapter": "todo_success_033"
+  },
+  {
+    "chapter": "cp_zone_034",
+    "scene_group": "Undercover/Strip Bar",
+    "failure_clip": "Undercover/Strip Bar/death10.mpg",
+    "death_chapter": "death_undercover_strip_bar_death10",
+    "frame_start": 2231,
+    "frame_end": 2256,
+    "rect": {
+      "left": 23,
+      "right": 62,
+      "top": 9,
+      "bottom": 72
+    },
+    "todo_success_chapter": "todo_success_034"
+  },
+  {
+    "chapter": "cp_zone_035",
+    "scene_group": "Undercover/Strip Bar",
+    "failure_clip": "Undercover/Strip Bar/death11.mpg",
+    "death_chapter": "death_undercover_strip_bar_death11",
+    "frame_start": 2316,
+    "frame_end": 2332,
+    "rect": {
+      "left": 63,
+      "right": 90,
+      "top": 13,
+      "bottom": 68
+    },
+    "todo_success_chapter": "todo_success_035"
+  },
+  {
+    "chapter": "cp_zone_036",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death7.mpg",
+    "death_chapter": "death_swat_bank_robbery_death7",
+    "frame_start": 1096,
+    "frame_end": 1100,
+    "rect": {
+      "left": 48,
+      "right": 68,
+      "top": 16,
+      "bottom": 68
+    },
+    "todo_success_chapter": "todo_success_036"
+  },
+  {
+    "chapter": "cp_zone_037",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death8.mpg",
+    "death_chapter": "death_swat_bank_robbery_death8",
+    "frame_start": 1197,
+    "frame_end": 1210,
+    "rect": {
+      "left": 42,
+      "right": 61,
+      "top": 22,
+      "bottom": 72
+    },
+    "todo_success_chapter": "todo_success_037"
+  },
+  {
+    "chapter": "cp_zone_038",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death10.mpg",
+    "death_chapter": "death_swat_bank_robbery_death10",
+    "frame_start": 1340,
+    "frame_end": 1348,
+    "rect": {
+      "left": 35,
+      "right": 51,
+      "top": 20,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_038"
+  },
+  {
+    "chapter": "cp_zone_039",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death11.mpg",
+    "death_chapter": "death_swat_bank_robbery_death11",
+    "frame_start": 1451,
+    "frame_end": 1468,
+    "rect": {
+      "left": 50,
+      "right": 68,
+      "top": 3,
+      "bottom": 45
+    },
+    "todo_success_chapter": "todo_success_039"
+  },
+  {
+    "chapter": "cp_zone_040",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death12.mpg",
+    "death_chapter": "death_swat_bank_robbery_death12",
+    "frame_start": 1696,
+    "frame_end": 1707,
+    "rect": {
+      "left": 43,
+      "right": 60,
+      "top": 34,
+      "bottom": 78
+    },
+    "todo_success_chapter": "todo_success_040"
+  },
+  {
+    "chapter": "cp_zone_041",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death13.mpg",
+    "death_chapter": "death_swat_bank_robbery_death13",
+    "frame_start": 1730,
+    "frame_end": 1741,
+    "rect": {
+      "left": 82,
+      "right": 89,
+      "top": 40,
+      "bottom": 48
+    },
+    "todo_success_chapter": "todo_success_041"
+  },
+  {
+    "chapter": "cp_zone_042",
+    "scene_group": "Swat/Bank Robbery",
+    "failure_clip": "Swat/Bank Robbery/death14.mpg",
+    "death_chapter": "death_swat_bank_robbery_death14",
+    "frame_start": 1787,
+    "frame_end": 1797,
+    "rect": {
+      "left": 67,
+      "right": 73,
+      "top": 35,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_042"
+  },
+  {
+    "chapter": "cp_zone_043",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death1.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death1",
+    "frame_start": 140,
+    "frame_end": 152,
+    "rect": {
+      "left": 46,
+      "right": 51,
+      "top": 28,
+      "bottom": 38
+    },
+    "todo_success_chapter": "todo_success_043"
+  },
+  {
+    "chapter": "cp_zone_044",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death2.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death2",
+    "frame_start": 284,
+    "frame_end": 295,
+    "rect": {
+      "left": 73,
+      "right": 86,
+      "top": 27,
+      "bottom": 49
+    },
+    "todo_success_chapter": "todo_success_044"
+  },
+  {
+    "chapter": "cp_zone_045",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death3.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death3",
+    "frame_start": 381,
+    "frame_end": 385,
+    "rect": {
+      "left": 57,
+      "right": 62,
+      "top": 27,
+      "bottom": 38
+    },
+    "todo_success_chapter": "todo_success_045"
+  },
+  {
+    "chapter": "cp_zone_046",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death4.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death4",
+    "frame_start": 395,
+    "frame_end": 402,
+    "rect": {
+      "left": 34,
+      "right": 47,
+      "top": 28,
+      "bottom": 51
+    },
+    "todo_success_chapter": "todo_success_046"
+  },
+  {
+    "chapter": "cp_zone_047",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death5.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death5",
+    "frame_start": 431,
+    "frame_end": 434,
+    "rect": {
+      "left": 27,
+      "right": 34,
+      "top": 31,
+      "bottom": 44
+    },
+    "todo_success_chapter": "todo_success_047"
+  },
+  {
+    "chapter": "cp_zone_048",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death6.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death6",
+    "frame_start": 471,
+    "frame_end": 484,
+    "rect": {
+      "left": 59,
+      "right": 68,
+      "top": 29,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_048"
+  },
+  {
+    "chapter": "cp_zone_049",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death7.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death7",
+    "frame_start": 529,
+    "frame_end": 535,
+    "rect": {
+      "left": 26,
+      "right": 35,
+      "top": 29,
+      "bottom": 47
+    },
+    "todo_success_chapter": "todo_success_049"
+  },
+  {
+    "chapter": "cp_zone_050",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death9.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death9",
+    "frame_start": 821,
+    "frame_end": 835,
+    "rect": {
+      "left": 55,
+      "right": 68,
+      "top": 22,
+      "bottom": 73
+    },
+    "todo_success_chapter": "todo_success_050"
+  },
+  {
+    "chapter": "cp_zone_051",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death10.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death10",
+    "frame_start": 977,
+    "frame_end": 988,
+    "rect": {
+      "left": 41,
+      "right": 69,
+      "top": 13,
+      "bottom": 77
+    },
+    "todo_success_chapter": "todo_success_051"
+  },
+  {
+    "chapter": "cp_zone_052",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death11.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death11",
+    "frame_start": 1019,
+    "frame_end": 1031,
+    "rect": {
+      "left": 72,
+      "right": 84,
+      "top": 3,
+      "bottom": 58
+    },
+    "todo_success_chapter": "todo_success_052"
+  },
+  {
+    "chapter": "cp_zone_053",
+    "scene_group": "Swat/Drug Lab 2",
+    "failure_clip": "Swat/Drug Lab 2/death12.mpg",
+    "death_chapter": "death_swat_drug_lab_2_death12",
+    "frame_start": 1223,
+    "frame_end": 1235,
+    "rect": {
+      "left": 38,
+      "right": 69,
+      "top": 17,
+      "bottom": 79
+    },
+    "todo_success_chapter": "todo_success_053"
+  },
+  {
+    "chapter": "cp_zone_054",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death5.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death5",
+    "frame_start": 556,
+    "frame_end": 567,
+    "rect": {
+      "left": 59,
+      "right": 68,
+      "top": 38,
+      "bottom": 57
+    },
+    "todo_success_chapter": "todo_success_054"
+  },
+  {
+    "chapter": "cp_zone_055",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death5.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death5",
+    "frame_start": 622,
+    "frame_end": 637,
+    "rect": {
+      "left": 40,
+      "right": 55,
+      "top": 45,
+      "bottom": 64
+    },
+    "todo_success_chapter": "todo_success_055"
+  },
+  {
+    "chapter": "cp_zone_056",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death6.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death6",
+    "frame_start": 721,
+    "frame_end": 727,
+    "rect": {
+      "left": 57,
+      "right": 86,
+      "top": 32,
+      "bottom": 95
+    },
+    "todo_success_chapter": "todo_success_056"
+  },
+  {
+    "chapter": "cp_zone_057",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death8.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death8",
+    "frame_start": 937,
+    "frame_end": 963,
+    "rect": {
+      "left": 33,
+      "right": 56,
+      "top": 17,
+      "bottom": 64
+    },
+    "todo_success_chapter": "todo_success_057"
+  },
+  {
+    "chapter": "cp_zone_058",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death9.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death9",
+    "frame_start": 1047,
+    "frame_end": 1059,
+    "rect": {
+      "left": 34,
+      "right": 50,
+      "top": 26,
+      "bottom": 73
+    },
+    "todo_success_chapter": "todo_success_058"
+  },
+  {
+    "chapter": "cp_zone_059",
+    "scene_group": "Swat/Drug Lab 1",
+    "failure_clip": "Swat/Drug Lab 1/death10.mpg",
+    "death_chapter": "death_swat_drug_lab_1_death10",
+    "frame_start": 1088,
+    "frame_end": 1099,
+    "rect": {
+      "left": 43,
+      "right": 63,
+      "top": 18,
+      "bottom": 80
+    },
+    "todo_success_chapter": "todo_success_059"
+  },
+  {
+    "chapter": "cp_zone_060",
+    "scene_group": "Delta/Airport Terr",
+    "failure_clip": "Delta/Airport Terr/death1.mpg",
+    "death_chapter": "death_delta_airport_terr_death1",
+    "frame_start": 428,
+    "frame_end": 437,
+    "rect": {
+      "left": 52,
+      "right": 70,
+      "top": 20,
+      "bottom": 73
+    },
+    "todo_success_chapter": "todo_success_060"
+  },
+  {
+    "chapter": "cp_zone_061",
+    "scene_group": "Delta/Airport Terr",
+    "failure_clip": "Delta/Airport Terr/death2.mpg",
+    "death_chapter": "death_delta_airport_terr_death2",
+    "frame_start": 505,
+    "frame_end": 515,
+    "rect": {
+      "left": 43,
+      "right": 49,
+      "top": 23,
+      "bottom": 51
+    },
+    "todo_success_chapter": "todo_success_061"
+  },
+  {
+    "chapter": "cp_zone_062",
+    "scene_group": "Delta/Airport Terr",
+    "failure_clip": "Delta/Airport Terr/death12.mpg",
+    "death_chapter": "death_delta_airport_terr_death12",
+    "frame_start": 1577,
+    "frame_end": 1597,
+    "rect": {
+      "left": 19,
+      "right": 27,
+      "top": 36,
+      "bottom": 46
+    },
+    "todo_success_chapter": "todo_success_062"
+  },
+  {
+    "chapter": "cp_zone_063",
+    "scene_group": "Delta/Airport Terr",
+    "failure_clip": "Delta/Airport Terr/death13.mpg",
+    "death_chapter": "death_delta_airport_terr_death13",
+    "frame_start": 1617,
+    "frame_end": 1632,
+    "rect": {
+      "left": 9,
+      "right": 24,
+      "top": 49,
+      "bottom": 70
+    },
+    "todo_success_chapter": "todo_success_063"
+  },
+  {
+    "chapter": "cp_zone_064",
+    "scene_group": "Delta/Airport Terr",
+    "failure_clip": "Delta/Airport Terr/death15.mpg",
+    "death_chapter": "death_delta_airport_terr_death15",
+    "frame_start": 1894,
+    "frame_end": 1916,
+    "rect": {
+      "left": 76,
+      "right": 90,
+      "top": 18,
+      "bottom": 50
+    },
+    "todo_success_chapter": "todo_success_064"
+  },
+  {
+    "chapter": "cp_zone_065",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death1.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death1",
+    "frame_start": 693,
+    "frame_end": 707,
+    "rect": {
+      "left": 48,
+      "right": 67,
+      "top": 12,
+      "bottom": 57
+    },
+    "todo_success_chapter": "todo_success_065"
+  },
+  {
+    "chapter": "cp_zone_066",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death3.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death3",
+    "frame_start": 879,
+    "frame_end": 895,
+    "rect": {
+      "left": 58,
+      "right": 73,
+      "top": 29,
+      "bottom": 52
+    },
+    "todo_success_chapter": "todo_success_066"
+  },
+  {
+    "chapter": "cp_zone_067",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death4.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death4",
+    "frame_start": 991,
+    "frame_end": 1000,
+    "rect": {
+      "left": 47,
+      "right": 62,
+      "top": 20,
+      "bottom": 64
+    },
+    "todo_success_chapter": "todo_success_067"
+  },
+  {
+    "chapter": "cp_zone_068",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death5.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death5",
+    "frame_start": 1075,
+    "frame_end": 1084,
+    "rect": {
+      "left": 53,
+      "right": 64,
+      "top": 21,
+      "bottom": 43
+    },
+    "todo_success_chapter": "todo_success_068"
+  },
+  {
+    "chapter": "cp_zone_069",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death12.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death12",
+    "frame_start": 1674,
+    "frame_end": 1690,
+    "rect": {
+      "left": 75,
+      "right": 85,
+      "top": 41,
+      "bottom": 64
+    },
+    "todo_success_chapter": "todo_success_069"
+  },
+  {
+    "chapter": "cp_zone_070",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death13.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death13",
+    "frame_start": 1773,
+    "frame_end": 1787,
+    "rect": {
+      "left": 51,
+      "right": 62,
+      "top": 63,
+      "bottom": 85
+    },
+    "todo_success_chapter": "todo_success_070"
+  },
+  {
+    "chapter": "cp_zone_071",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death14.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death14",
+    "frame_start": 2424,
+    "frame_end": 2436,
+    "rect": {
+      "left": 37,
+      "right": 67,
+      "top": 42,
+      "bottom": 99
+    },
+    "todo_success_chapter": "todo_success_071"
+  },
+  {
+    "chapter": "cp_zone_072",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death15.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death15",
+    "frame_start": 2496,
+    "frame_end": 2507,
+    "rect": {
+      "left": 56,
+      "right": 70,
+      "top": 28,
+      "bottom": 56
+    },
+    "todo_success_chapter": "todo_success_072"
+  },
+  {
+    "chapter": "cp_zone_073",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death16.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death16",
+    "frame_start": 2555,
+    "frame_end": 2562,
+    "rect": {
+      "left": 19,
+      "right": 38,
+      "top": 20,
+      "bottom": 88
+    },
+    "todo_success_chapter": "todo_success_073"
+  },
+  {
+    "chapter": "cp_zone_074",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death19.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death19",
+    "frame_start": 2755,
+    "frame_end": 2769,
+    "rect": {
+      "left": 50,
+      "right": 59,
+      "top": 33,
+      "bottom": 64
+    },
+    "todo_success_chapter": "todo_success_074"
+  },
+  {
+    "chapter": "cp_zone_075",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death20.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death20",
+    "frame_start": 2829,
+    "frame_end": 2850,
+    "rect": {
+      "left": 29,
+      "right": 47,
+      "top": 29,
+      "bottom": 72
+    },
+    "todo_success_chapter": "todo_success_075"
+  },
+  {
+    "chapter": "cp_zone_076",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death21.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death21",
+    "frame_start": 2910,
+    "frame_end": 2918,
+    "rect": {
+      "left": 43,
+      "right": 59,
+      "top": 17,
+      "bottom": 59
+    },
+    "todo_success_chapter": "todo_success_076"
+  },
+  {
+    "chapter": "cp_zone_077",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death32.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death32",
+    "frame_start": 3829,
+    "frame_end": 3842,
+    "rect": {
+      "left": 5,
+      "right": 17,
+      "top": 43,
+      "bottom": 82
+    },
+    "todo_success_chapter": "todo_success_077"
+  },
+  {
+    "chapter": "cp_zone_078",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death33.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death33",
+    "frame_start": 4012,
+    "frame_end": 4056,
+    "rect": {
+      "left": 64,
+      "right": 71,
+      "top": 36,
+      "bottom": 47
+    },
+    "todo_success_chapter": "todo_success_078"
+  },
+  {
+    "chapter": "cp_zone_079",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death34.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death34",
+    "frame_start": 4188,
+    "frame_end": 4222,
+    "rect": {
+      "left": 33,
+      "right": 40,
+      "top": 23,
+      "bottom": 36
+    },
+    "todo_success_chapter": "todo_success_079"
+  },
+  {
+    "chapter": "cp_zone_080",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death35.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death35",
+    "frame_start": 4332,
+    "frame_end": 4363,
+    "rect": {
+      "left": 48,
+      "right": 53,
+      "top": 67,
+      "bottom": 74
+    },
+    "todo_success_chapter": "todo_success_080"
+  },
+  {
+    "chapter": "cp_zone_081",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death36.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death36",
+    "frame_start": 4629,
+    "frame_end": 4645,
+    "rect": {
+      "left": 52,
+      "right": 64,
+      "top": 50,
+      "bottom": 69
+    },
+    "todo_success_chapter": "todo_success_081"
+  },
+  {
+    "chapter": "cp_zone_082",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death37.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death37",
+    "frame_start": 4954,
+    "frame_end": 4968,
+    "rect": {
+      "left": 38,
+      "right": 61,
+      "top": 28,
+      "bottom": 92
+    },
+    "todo_success_chapter": "todo_success_082"
+  },
+  {
+    "chapter": "cp_zone_083",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death38.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death38",
+    "frame_start": 5369,
+    "frame_end": 5401,
+    "rect": {
+      "left": 55,
+      "right": 60,
+      "top": 65,
+      "bottom": 72
+    },
+    "todo_success_chapter": "todo_success_083"
+  },
+  {
+    "chapter": "cp_zone_084",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death39.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death39",
+    "frame_start": 5560,
+    "frame_end": 5620,
+    "rect": {
+      "left": 43,
+      "right": 47,
+      "top": 66,
+      "bottom": 74
+    },
+    "todo_success_chapter": "todo_success_084"
+  },
+  {
+    "chapter": "cp_zone_085",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death41.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death41",
+    "frame_start": 6530,
+    "frame_end": 6539,
+    "rect": {
+      "left": 57,
+      "right": 81,
+      "top": 10,
+      "bottom": 95
+    },
+    "todo_success_chapter": "todo_success_085"
+  },
+  {
+    "chapter": "cp_zone_086",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death42.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death42",
+    "frame_start": 6602,
+    "frame_end": 6615,
+    "rect": {
+      "left": 47,
+      "right": 64,
+      "top": 35,
+      "bottom": 85
+    },
+    "todo_success_chapter": "todo_success_086"
+  },
+  {
+    "chapter": "cp_zone_087",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death43.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death43",
+    "frame_start": 6688,
+    "frame_end": 6702,
+    "rect": {
+      "left": 30,
+      "right": 56,
+      "top": 39,
+      "bottom": 97
+    },
+    "todo_success_chapter": "todo_success_087"
+  },
+  {
+    "chapter": "cp_zone_088",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death44.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death44",
+    "frame_start": 6783,
+    "frame_end": 6797,
+    "rect": {
+      "left": 45,
+      "right": 70,
+      "top": 0,
+      "bottom": 60
+    },
+    "todo_success_chapter": "todo_success_088"
+  },
+  {
+    "chapter": "cp_zone_089",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death45.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death45",
+    "frame_start": 6828,
+    "frame_end": 6838,
+    "rect": {
+      "left": 36,
+      "right": 50,
+      "top": 24,
+      "bottom": 81
+    },
+    "todo_success_chapter": "todo_success_089"
+  },
+  {
+    "chapter": "cp_zone_090",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death47.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death47",
+    "frame_start": 7089,
+    "frame_end": 7095,
+    "rect": {
+      "left": 45,
+      "right": 66,
+      "top": 19,
+      "bottom": 71
+    },
+    "todo_success_chapter": "todo_success_090"
+  },
+  {
+    "chapter": "cp_zone_091",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death48.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death48",
+    "frame_start": 7168,
+    "frame_end": 7182,
+    "rect": {
+      "left": 40,
+      "right": 56,
+      "top": 34,
+      "bottom": 90
+    },
+    "todo_success_chapter": "todo_success_091"
+  },
+  {
+    "chapter": "cp_zone_092",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death49mpg",
+    "death_chapter": "death_delta_nuclear_plant_death49mpg",
+    "frame_start": 7258,
+    "frame_end": 7266,
+    "rect": {
+      "left": 38,
+      "right": 55,
+      "top": 5,
+      "bottom": 69
+    },
+    "todo_success_chapter": "todo_success_092"
+  },
+  {
+    "chapter": "cp_zone_093",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death50.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death50",
+    "frame_start": 7455,
+    "frame_end": 7473,
+    "rect": {
+      "left": 55,
+      "right": 78,
+      "top": 15,
+      "bottom": 88
+    },
+    "todo_success_chapter": "todo_success_093"
+  },
+  {
+    "chapter": "cp_zone_094",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death51.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death51",
+    "frame_start": 7539,
+    "frame_end": 7572,
+    "rect": {
+      "left": 16,
+      "right": 23,
+      "top": 22,
+      "bottom": 39
+    },
+    "todo_success_chapter": "todo_success_094"
+  },
+  {
+    "chapter": "cp_zone_095",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death52.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death52",
+    "frame_start": 7616,
+    "frame_end": 7623,
+    "rect": {
+      "left": 44,
+      "right": 52,
+      "top": 21,
+      "bottom": 34
+    },
+    "todo_success_chapter": "todo_success_095"
+  },
+  {
+    "chapter": "cp_zone_096",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death53.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death53",
+    "frame_start": 7637,
+    "frame_end": 7661,
+    "rect": {
+      "left": 11,
+      "right": 22,
+      "top": 36,
+      "bottom": 56
+    },
+    "todo_success_chapter": "todo_success_096"
+  },
+  {
+    "chapter": "cp_zone_097",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death54.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death54",
+    "frame_start": 7674,
+    "frame_end": 7697,
+    "rect": {
+      "left": 72,
+      "right": 79,
+      "top": 23,
+      "bottom": 43
+    },
+    "todo_success_chapter": "todo_success_097"
+  },
+  {
+    "chapter": "cp_zone_098",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death55.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death55",
+    "frame_start": 7722,
+    "frame_end": 7736,
+    "rect": {
+      "left": 47,
+      "right": 52,
+      "top": 20,
+      "bottom": 30
+    },
+    "todo_success_chapter": "todo_success_098"
+  },
+  {
+    "chapter": "cp_zone_099",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death56.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death56",
+    "frame_start": 7753,
+    "frame_end": 7780,
+    "rect": {
+      "left": 32,
+      "right": 40,
+      "top": 31,
+      "bottom": 49
+    },
+    "todo_success_chapter": "todo_success_099"
+  },
+  {
+    "chapter": "cp_zone_100",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death57.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death57",
+    "frame_start": 7832,
+    "frame_end": 7842,
+    "rect": {
+      "left": 31,
+      "right": 37,
+      "top": 23,
+      "bottom": 35
+    },
+    "todo_success_chapter": "todo_success_100"
+  },
+  {
+    "chapter": "cp_zone_101",
+    "scene_group": "Delta/Nuclear Plant",
+    "failure_clip": "Delta/Nuclear Plant/death58.mpg",
+    "death_chapter": "death_delta_nuclear_plant_death58",
+    "frame_start": 7923,
+    "frame_end": 7938,
+    "rect": {
+      "left": 24,
+      "right": 51,
+      "top": 24,
+      "bottom": 94
+    },
+    "todo_success_chapter": "todo_success_101"
+  },
+  {
+    "chapter": "cp_zone_102",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death1.mpg",
+    "death_chapter": "death_delta_hangar_death1",
+    "frame_start": 627,
+    "frame_end": 638,
+    "rect": {
+      "left": 38,
+      "right": 51,
+      "top": 44,
+      "bottom": 69
+    },
+    "todo_success_chapter": "todo_success_102"
+  },
+  {
+    "chapter": "cp_zone_103",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death2.mpg",
+    "death_chapter": "death_delta_hangar_death2",
+    "frame_start": 698,
+    "frame_end": 707,
+    "rect": {
+      "left": 35,
+      "right": 41,
+      "top": 55,
+      "bottom": 61
+    },
+    "todo_success_chapter": "todo_success_103"
+  },
+  {
+    "chapter": "cp_zone_104",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death3.mpg",
+    "death_chapter": "death_delta_hangar_death3",
+    "frame_start": 746,
+    "frame_end": 754,
+    "rect": {
+      "left": 73,
+      "right": 87,
+      "top": 53,
+      "bottom": 94
+    },
+    "todo_success_chapter": "todo_success_104"
+  },
+  {
+    "chapter": "cp_zone_105",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death4.mpg",
+    "death_chapter": "death_delta_hangar_death4",
+    "frame_start": 871,
+    "frame_end": 884,
+    "rect": {
+      "left": 30,
+      "right": 36,
+      "top": 11,
+      "bottom": 22
+    },
+    "todo_success_chapter": "todo_success_105"
+  },
+  {
+    "chapter": "cp_zone_106",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death5.mpg",
+    "death_chapter": "death_delta_hangar_death5",
+    "frame_start": 945,
+    "frame_end": 961,
+    "rect": {
+      "left": 77,
+      "right": 87,
+      "top": 36,
+      "bottom": 63
+    },
+    "todo_success_chapter": "todo_success_106"
+  },
+  {
+    "chapter": "cp_zone_107",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death6.mpg",
+    "death_chapter": "death_delta_hangar_death6",
+    "frame_start": 992,
+    "frame_end": 1011,
+    "rect": {
+      "left": 48,
+      "right": 57,
+      "top": 38,
+      "bottom": 58
+    },
+    "todo_success_chapter": "todo_success_107"
+  },
+  {
+    "chapter": "cp_zone_108",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death8.mpg",
+    "death_chapter": "death_delta_hangar_death8",
+    "frame_start": 1244,
+    "frame_end": 1252,
+    "rect": {
+      "left": 62,
+      "right": 80,
+      "top": 54,
+      "bottom": 87
+    },
+    "todo_success_chapter": "todo_success_108"
+  },
+  {
+    "chapter": "cp_zone_109",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death9.mpg",
+    "death_chapter": "death_delta_hangar_death9",
+    "frame_start": 1416,
+    "frame_end": 1439,
+    "rect": {
+      "left": 37,
+      "right": 55,
+      "top": 48,
+      "bottom": 95
+    },
+    "todo_success_chapter": "todo_success_109"
+  },
+  {
+    "chapter": "cp_zone_110",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death10.mpg",
+    "death_chapter": "death_delta_hangar_death10",
+    "frame_start": 1509,
+    "frame_end": 1518,
+    "rect": {
+      "left": 54,
+      "right": 69,
+      "top": 65,
+      "bottom": 91
+    },
+    "todo_success_chapter": "todo_success_110"
+  },
+  {
+    "chapter": "cp_zone_111",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death11.mpg",
+    "death_chapter": "death_delta_hangar_death11",
+    "frame_start": 1546,
+    "frame_end": 1561,
+    "rect": {
+      "left": 58,
+      "right": 68,
+      "top": 60,
+      "bottom": 79
+    },
+    "todo_success_chapter": "todo_success_111"
+  },
+  {
+    "chapter": "cp_zone_112",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death12.mpg",
+    "death_chapter": "death_delta_hangar_death12",
+    "frame_start": 1613,
+    "frame_end": 1623,
+    "rect": {
+      "left": 66,
+      "right": 75,
+      "top": 50,
+      "bottom": 71
+    },
+    "todo_success_chapter": "todo_success_112"
+  },
+  {
+    "chapter": "cp_zone_113",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death13.mpg",
+    "death_chapter": "death_delta_hangar_death13",
+    "frame_start": 1714,
+    "frame_end": 1731,
+    "rect": {
+      "left": 62,
+      "right": 72,
+      "top": 65,
+      "bottom": 83
+    },
+    "todo_success_chapter": "todo_success_113"
+  },
+  {
+    "chapter": "cp_zone_114",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death14.mpg",
+    "death_chapter": "death_delta_hangar_death14",
+    "frame_start": 1799,
+    "frame_end": 1807,
+    "rect": {
+      "left": 68,
+      "right": 77,
+      "top": 55,
+      "bottom": 84
+    },
+    "todo_success_chapter": "todo_success_114"
+  },
+  {
+    "chapter": "cp_zone_115",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death15.mpg",
+    "death_chapter": "death_delta_hangar_death15",
+    "frame_start": 1824,
+    "frame_end": 1838,
+    "rect": {
+      "left": 57,
+      "right": 63,
+      "top": 58,
+      "bottom": 78
+    },
+    "todo_success_chapter": "todo_success_115"
+  },
+  {
+    "chapter": "cp_zone_116",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death16.mpg",
+    "death_chapter": "death_delta_hangar_death16",
+    "frame_start": 1854,
+    "frame_end": 1888,
+    "rect": {
+      "left": 23,
+      "right": 31,
+      "top": 31,
+      "bottom": 42
+    },
+    "todo_success_chapter": "todo_success_116"
+  },
+  {
+    "chapter": "cp_zone_117",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death28.mpg",
+    "death_chapter": "death_delta_hangar_death28",
+    "frame_start": 3114,
+    "frame_end": 3136,
+    "rect": {
+      "left": 45,
+      "right": 54,
+      "top": 21,
+      "bottom": 43
+    },
+    "todo_success_chapter": "todo_success_117"
+  },
+  {
+    "chapter": "cp_zone_118",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death30.mpg",
+    "death_chapter": "death_delta_hangar_death30",
+    "frame_start": 3284,
+    "frame_end": 3293,
+    "rect": {
+      "left": 30,
+      "right": 57,
+      "top": 19,
+      "bottom": 50
+    },
+    "todo_success_chapter": "todo_success_118"
+  },
+  {
+    "chapter": "cp_zone_119",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death31.mpg",
+    "death_chapter": "death_delta_hangar_death31",
+    "frame_start": 3381,
+    "frame_end": 3406,
+    "rect": {
+      "left": 48,
+      "right": 68,
+      "top": 25,
+      "bottom": 50
+    },
+    "todo_success_chapter": "todo_success_119"
+  },
+  {
+    "chapter": "cp_zone_120",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death34.mpg",
+    "death_chapter": "death_delta_hangar_death34",
+    "frame_start": 3720,
+    "frame_end": 3743,
+    "rect": {
+      "left": 44,
+      "right": 67,
+      "top": 25,
+      "bottom": 91
+    },
+    "todo_success_chapter": "todo_success_120"
+  },
+  {
+    "chapter": "cp_zone_121",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death35.mpg",
+    "death_chapter": "death_delta_hangar_death35",
+    "frame_start": 3761,
+    "frame_end": 3784,
+    "rect": {
+      "left": 27,
+      "right": 43,
+      "top": 26,
+      "bottom": 54
+    },
+    "todo_success_chapter": "todo_success_121"
+  },
+  {
+    "chapter": "cp_zone_122",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death34.mpg",
+    "death_chapter": "death_delta_hangar_death34",
+    "frame_start": 4109,
+    "frame_end": 4142,
+    "rect": {
+      "left": 44,
+      "right": 67,
+      "top": 25,
+      "bottom": 91
+    },
+    "todo_success_chapter": "todo_success_122"
+  },
+  {
+    "chapter": "cp_zone_123",
+    "scene_group": "Delta/Hangar",
+    "failure_clip": "Delta/Hangar/death35.mpg",
+    "death_chapter": "death_delta_hangar_death35",
+    "frame_start": 4170,
+    "frame_end": 4182,
+    "rect": {
+      "left": 27,
+      "right": 43,
+      "top": 26,
+      "bottom": 54
+    },
+    "todo_success_chapter": "todo_success_123"
+  }
+]

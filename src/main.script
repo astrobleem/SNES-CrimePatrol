@@ -1,0 +1,226 @@
+  SCRIPT main
+
+  NEW Script.CLS.PTR oopCreateNoPtr crimepatrol_probe
+
+  DIE
+
+
+  SCRIPT crimepatrol_probe
+.ACCU 16
+.INDEX 16
+
+  .def probeText hashPtr.1
+  .def cursorCol this._tmp+0
+  .def cursorRow this._tmp+2
+  .def charTmp this._tmp+4
+  .def offsetTmp this._tmp+6
+
+  jsr core.dma.resetHardware
+
+  lda.w #OBJECT.PROPERTIES.isSprite
+  jsr abstract.Iterator.kill.byProperties
+
+  lda.w #OBJECT.PROPERTIES.isHdma
+  jsr abstract.Iterator.kill.byProperties
+
+  lda.w #OBJECT.PROPERTIES.isEvent
+  jsr abstract.Iterator.kill.byProperties
+
+  lda.w #OBJID.Msu1
+  jsr abstract.Iterator.kill.byId
+
+  jsr core.vram.init
+  jsr core.cgram.clear
+
+  sep #$20
+  lda.b #BGMODE_MODE_1 | BGMODE_PRIORITY_LAYER_3
+  sta.w ScreenMode
+  lda.w MainScreen
+  and.b #(T_BG1_ENABLE | T_BG2_ENABLE | T_BG3_ENABLE | T_BG4_ENABLE) ~$ff
+  sta.w MainScreen
+  stz.w colorAdditionSelect
+  stz.w window12Sel
+  stz.w windowObjSel
+  stz.w windowMainscreen
+  rep #$31
+  jsr core.oam.init
+
+  NEW Brightness.CLS.PTR objBrightness
+  lda #BRIGHTNESS.FULL
+  CALL Brightness.set.MTD objBrightness
+
+  NEW Background.textlayer.8x8.CLS.PTR probeText
+  NEW Script.CLS.PTR oopCreateNoPtr cp_zone_000
+
+_crimepatrol_probe.loop:
+  jsr SavePC
+  sep #$20
+  lda.w ScreenMode
+  ora.b #BGMODE_PRIORITY_LAYER_3
+  sta.w ScreenMode
+  lda.w MainScreen
+  ora.b #T_BG3_ENABLE
+  sta.w MainScreen
+  rep #$31
+
+  CALL Background.textlayer.8x8.clear.MTD probeText
+  jsr _crimepatrol_probe.drawHud
+  jsr _crimepatrol_probe.drawCursor
+  CALL Background.textlayer.8x8.flush.MTD probeText
+  rts
+
+_crimepatrol_probe.drawHud:
+  rep #$31
+
+  lda #'C'
+  ldx #1
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'R'
+  ldx #2
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'I'
+  ldx #3
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'M'
+  ldx #4
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'E'
+  ldx #5
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+
+  lda #'P'
+  ldx #7
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'A'
+  ldx #8
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'T'
+  ldx #9
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'R'
+  ldx #10
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'O'
+  ldx #11
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+  lda #'L'
+  ldx #12
+  ldy #0
+  jsr _crimepatrol_probe.putChar
+
+  lda.w GLOBAL.currentFrame
+  cmp #24
+  bcc _crimepatrol_probe.showPrompt
+  jmp _crimepatrol_probe.hudDone
+
+_crimepatrol_probe.showPrompt:
+
+  lda #'M'
+  ldx #1
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'O'
+  ldx #2
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'V'
+  ldx #3
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'E'
+  ldx #4
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+
+  lda #'A'
+  ldx #6
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'N'
+  ldx #7
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'D'
+  ldx #8
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+
+  lda #'C'
+  ldx #10
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'L'
+  ldx #11
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'I'
+  ldx #12
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'C'
+  ldx #13
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+  lda #'K'
+  ldx #14
+  ldy #1
+  jsr _crimepatrol_probe.putChar
+
+_crimepatrol_probe.hudDone:
+  rts
+
+_crimepatrol_probe.drawCursor:
+  rep #$31
+
+  lda.w pointerPixelX
+  lsr a
+  lsr a
+  lsr a
+  sta.b cursorCol
+
+  lda.w pointerPixelY
+  lsr a
+  lsr a
+  lsr a
+  sta.b cursorRow
+
+  lda #'X'
+  ldx.b cursorCol
+  ldy.b cursorRow
+  jsr _crimepatrol_probe.putChar
+  rts
+
+_crimepatrol_probe.putChar:
+  rep #$31
+  sta.b charTmp
+
+  tya
+  and #$00ff
+  asl a
+  asl a
+  asl a
+  asl a
+  asl a
+  sta.b offsetTmp
+
+  txa
+  and #$00ff
+  clc
+  adc.b offsetTmp
+  tax
+
+  sep #$20
+  lda.b charTmp
+  sta.w GLOBAL.CORE.STRING.buffer,x
+  rep #$20
+  rts

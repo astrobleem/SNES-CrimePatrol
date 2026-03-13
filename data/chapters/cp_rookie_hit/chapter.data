@@ -1,0 +1,3 @@
+cp_rookie_hit.events:
+    .dw Event.chapter.CLS.PTR, $0000, $0047, EventResult.none, none, 76, 0
+    .dw 0

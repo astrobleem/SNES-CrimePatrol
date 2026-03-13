@@ -1,0 +1,35 @@
+<chapter name="cp_zone_000">
+  <timeline>
+    <timestart min="0" second="0" ms="0" frame="0" />
+    <timeend min="0" second="4" ms="0" frame="96" />
+  </timeline>
+  <params>
+    <str key="failure_clip" value="Rookie/Electronics Store/death1.mpg" />
+    <int key="left" value="71" />
+    <int key="right" value="85" />
+    <int key="top" value="16" />
+    <int key="bottom" value="58" />
+    <int key="score" value="100" />
+    <int key="branch" value="0" />
+    <str key="source_call" value="0x004015b1" />
+  </params>
+  <macros />
+  <events>
+    <event type="cp_click" name="zone_000">
+      <timeline>
+        <timestart min="0" second="0" ms="0" frame="0" />
+        <timeend min="0" second="3" ms="0" frame="72" />
+      </timeline>
+      <params>
+        <int key="left" value="71" />
+        <int key="right" value="85" />
+        <int key="top" value="16" />
+        <int key="bottom" value="58" />
+        <int key="score" value="100" />
+        <int key="branch" value="0" />
+      </params>
+      <result><playchapter name="cp_rookie_hit" /></result>
+    </event>
+  </events>
+  <result><playchapter name="cp_rookie_fail" /></result>
+</chapter>

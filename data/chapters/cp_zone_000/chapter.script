@@ -1,0 +1,9 @@
+/**
+* this file has been auto-generated.
+*/
+
+    CHAPTER cp_zone_000
+    .dw cp_zone_000.events
+    .db :cp_zone_000.events
+
+    DIE

@@ -1,0 +1,3 @@
+cp_rookie_fail.events:
+    .dw Event.chapter.CLS.PTR, $0000, $002e, EventResult.none, none, 77, 0
+    .dw 0

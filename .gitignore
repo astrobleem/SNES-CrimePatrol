@@ -1,0 +1,43 @@
+# Build outputs
+/build/
+**/__pycache__/
+*.pyc
+*.o
+*.obj
+/distribution/CrimePatrol.sfc
+/distribution/CrimePatrol.msu
+/distribution/CrimePatrol-*.pcm
+/distribution/out.txt
+/distribution/screenshot*.png
+/distribution/_mcp_*.lua
+
+# Local tool bundles and machine-specific state
+/ghidra_12.0.4_PUBLIC/
+/mesen/
+/analysis/ghidra/*.gpr
+/analysis/ghidra/*.rep/
+/analysis/ghidra/*.log
+
+# Generated chapter manifests
+/data/chapters/.chapter_manifest.stamp
+/data/chapters/chapter.include
+/data/chapters/chapter_data.include
+/data/chapters/chapter_ld_frames.inc
+
+# Commercial Crime Patrol source media
+/data/crimepack/
+
+# Donor game art and audio assets
+/data/backgrounds/**/*.png
+/data/font/*.png
+/data/sounds/**/*.wav
+/data/sprites/**/*.png
+
+# Generated media derived from commercial footage
+/data/crimepatrol/compiled_test/
+/data/crimepatrol/msu_demo/
+/data/chapters/**/sfx_video.pcm
+/data/chapters/**/video_*.gfx_video.palette
+/data/chapters/**/video_*.gfx_video.png
+/data/chapters/**/video_*.gfx_video.tilemap
+/data/chapters/**/video_*.gfx_video.tiles

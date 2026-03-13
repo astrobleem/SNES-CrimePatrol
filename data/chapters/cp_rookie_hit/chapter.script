@@ -1,0 +1,9 @@
+/**
+* this file has been auto-generated.
+*/
+
+    CHAPTER cp_rookie_hit
+    .dw cp_rookie_hit.events
+    .db :cp_rookie_hit.events
+
+    DIE

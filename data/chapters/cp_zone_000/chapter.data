@@ -1,0 +1,4 @@
+cp_zone_000.events:
+    .dw Event.chapter.CLS.PTR, $0000, $005f, EventResult.playchapter, cp_rookie_fail, 75, 0
+    .dw Event.cp_click.CLS.PTR, $0000, $0047, EventResult.playchapter, cp_rookie_hit, $4755, $103a
+    .dw 0

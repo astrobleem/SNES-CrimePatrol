@@ -1,0 +1,337 @@
+{
+  "coordinate_model": {
+    "normalized_range": [
+      0,
+      100
+    ],
+    "mouse_mapping": "round(100 * mouse_x / width), round(100 * mouse_y / height)",
+    "difficulty_1_hitbox_rule": "expand each side by 25 percent, clamp to 0..100"
+  },
+  "menu_regions": [
+    {
+      "menu_state": "main_menu_DAT_004115c4",
+      "name": "new_game_to_difficulty",
+      "x_min": 61,
+      "x_max": 95,
+      "y_min": 30,
+      "y_max": 53,
+      "action": "clear DAT_004115c4 and load MENUS/difficulty.mpg"
+    },
+    {
+      "menu_state": "main_menu_DAT_004115c4",
+      "name": "trailers",
+      "x_min": 57,
+      "x_max": 88,
+      "y_min": 51,
+      "y_max": 63,
+      "action": "clear DAT_004115c4 and load MENUS/Trailers.mpg"
+    },
+    {
+      "menu_state": "main_menu_DAT_004115c4",
+      "name": "quit",
+      "x_min": 62,
+      "x_max": 82,
+      "y_min": 64,
+      "y_max": 78,
+      "action": "exit process when DAT_004113d8 and DAT_004115f4 allow it"
+    },
+    {
+      "menu_state": "difficulty_menu_DAT_004115c0",
+      "name": "difficulty_1",
+      "x_min": 10,
+      "x_max": 55,
+      "y_min": 72,
+      "y_max": 91,
+      "action": "set DAT_00411488 = 1 and enter FUN_004076d0()"
+    },
+    {
+      "menu_state": "difficulty_menu_DAT_004115c0",
+      "name": "difficulty_2",
+      "x_min": 58,
+      "x_max": 90,
+      "y_min": 72,
+      "y_max": 91,
+      "action": "set DAT_00411488 = 2 and enter FUN_004076d0()"
+    },
+    {
+      "menu_state": "continue_menu_DAT_004115c8",
+      "name": "continue_yes",
+      "x_min": 61,
+      "x_max": 95,
+      "y_min": 30,
+      "y_max": 53,
+      "action": "clear DAT_004115c8 and load MENUS/difficulty.mpg"
+    },
+    {
+      "menu_state": "continue_menu_DAT_004115c8",
+      "name": "continue_no",
+      "x_min": 59,
+      "x_max": 95,
+      "y_min": 61,
+      "y_max": 78,
+      "action": "clear DAT_004115c8, set DAT_004114b0 = 1, pause graph, seek to 1000"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "return_to_main",
+      "x_min": 37,
+      "x_max": 63,
+      "y_min": 87,
+      "y_max": 100,
+      "action": "clear DAT_004115cc and load MENUS/Main.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "left_top",
+      "x_min": 7,
+      "x_max": 35,
+      "y_min": 17,
+      "y_max": 32,
+      "action": "load Trailers/DLintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "left_mid_top",
+      "x_min": 7,
+      "x_max": 35,
+      "y_min": 33,
+      "y_max": 48,
+      "action": "load Trailers/MDintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "left_mid_bottom",
+      "x_min": 7,
+      "x_max": 35,
+      "y_min": 49,
+      "y_max": 64,
+      "action": "load Trailers/WSJRintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "left_bottom",
+      "x_min": 7,
+      "x_max": 35,
+      "y_min": 65,
+      "y_max": 82,
+      "action": "load Trailers/SPintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "middle_top",
+      "x_min": 36,
+      "x_max": 64,
+      "y_min": 17,
+      "y_max": 32,
+      "action": "load Trailers/SAintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "middle_mid_top",
+      "x_min": 36,
+      "x_max": 64,
+      "y_min": 33,
+      "y_max": 48,
+      "action": "load Trailers/MD2intro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "middle_mid_bottom",
+      "x_min": 36,
+      "x_max": 64,
+      "y_min": 49,
+      "y_max": 64,
+      "action": "load Trailers/CPintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "middle_bottom",
+      "x_min": 36,
+      "x_max": 64,
+      "y_min": 65,
+      "y_max": 82,
+      "action": "load Trailers/OTintro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "right_top",
+      "x_min": 65,
+      "x_max": 95,
+      "y_min": 17,
+      "y_max": 32,
+      "action": "load Trailers/DL2intro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "right_mid_top",
+      "x_min": 65,
+      "x_max": 95,
+      "y_min": 33,
+      "y_max": 48,
+      "action": "load Trailers/BHIntro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "right_mid_bottom",
+      "x_min": 65,
+      "x_max": 95,
+      "y_min": 49,
+      "y_max": 64,
+      "action": "load Trailers/DWIntro.mpg"
+    },
+    {
+      "menu_state": "trailers_menu_DAT_004115cc",
+      "name": "right_bottom",
+      "x_min": 65,
+      "x_max": 95,
+      "y_min": 65,
+      "y_max": 82,
+      "action": "load Trailers/fdintro.mpg"
+    }
+  ],
+  "campaign_selection_regions": [
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 0,
+      "name": "rookie_practice",
+      "x_min": 9,
+      "x_max": 31,
+      "y_min": 9,
+      "y_max": 46,
+      "scene_id": 1,
+      "unlock_flag": "DAT_00410ac0 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 0,
+      "name": "rookie_electronics_store",
+      "x_min": 27,
+      "x_max": 50,
+      "y_min": 39,
+      "y_max": 77,
+      "scene_id": 2,
+      "unlock_flag": "DAT_00410abc == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 0,
+      "name": "rookie_gang",
+      "x_min": 51,
+      "x_max": 72,
+      "y_min": 39,
+      "y_max": 77,
+      "scene_id": 3,
+      "unlock_flag": "DAT_00410c9c == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 0,
+      "name": "rookie_warehouse",
+      "x_min": 70,
+      "x_max": 92,
+      "y_min": 9,
+      "y_max": 46,
+      "scene_id": 4,
+      "unlock_flag": "DAT_00410ac4 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 1,
+      "name": "undercover_airplane_drugs",
+      "x_min": 10,
+      "x_max": 37,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 5,
+      "unlock_flag": "DAT_004111cc == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 1,
+      "name": "undercover_stolen_cars",
+      "x_min": 38,
+      "x_max": 64,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 6,
+      "unlock_flag": "DAT_00411288 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 1,
+      "name": "undercover_strip_bar",
+      "x_min": 65,
+      "x_max": 92,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 7,
+      "unlock_flag": "DAT_00410ee0 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 2,
+      "name": "swat_drug_lab_1",
+      "x_min": 10,
+      "x_max": 37,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 10,
+      "unlock_flag": "DAT_004112ac == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 2,
+      "name": "swat_bank_robbery",
+      "x_min": 38,
+      "x_max": 64,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 8,
+      "unlock_flag": "DAT_00410f34 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 2,
+      "name": "swat_drug_lab_2",
+      "x_min": 65,
+      "x_max": 92,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 9,
+      "unlock_flag": "DAT_00410ee8 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 3,
+      "name": "delta_hangar",
+      "x_min": 10,
+      "x_max": 37,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 13,
+      "unlock_flag": "DAT_00410ee4 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 3,
+      "name": "delta_nuclear_plant",
+      "x_min": 38,
+      "x_max": 64,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 12,
+      "unlock_flag": "DAT_00410ed0 == 0"
+    },
+    {
+      "menu_state": "campaign_select_DAT_0041150c",
+      "page": 3,
+      "name": "delta_airport_terror",
+      "x_min": 65,
+      "x_max": 92,
+      "y_min": 26,
+      "y_max": 78,
+      "scene_id": 11,
+      "unlock_flag": "DAT_004111a8 == 0"
+    }
+  ]
+}

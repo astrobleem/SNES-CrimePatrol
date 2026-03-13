@@ -1,0 +1,89 @@
+/**
+* Crime Patrol rectangular click event.
+*
+* OBJECT.CALL.ARG.5 packs left/right as (left << 8) | right.
+* OBJECT.CALL.ARG.6 packs top/bottom as (top << 8) | bottom.
+*
+* The event succeeds when A is triggered while the normalized pointer
+* lies inside the rectangle during the active frame window.
+*/
+.include "src/object/event/Event.cp_click.h"
+
+.section "Event.cp_click"
+
+  METHOD init
+  rep #$31
+  jsr Event.template.initCommon
+
+  lda OBJECT.CALL.ARG.5,s
+  sta this.packedX
+  xba
+  and #$00ff
+  sta this.left
+  lda this.packedX
+  and #$00ff
+  sta this.right
+
+  lda OBJECT.CALL.ARG.6,s
+  sta this.packedY
+  xba
+  and #$00ff
+  sta this.top
+  lda this.packedY
+  and #$00ff
+  sta this.bottom
+
+  stz this.hasTriggered
+  rts
+
+  METHOD play
+  rep #$31
+  jsr Event.template.waitTimeline
+  bcs _cp.inTimeline
+    rts
+
+_cp.inTimeline:
+  lda this.hasTriggered
+  and #$00ff
+  bne _cp.done
+
+  ldx #INPUT.DEVICE.ID.0
+  jsr core.input.get.trigger
+  and #JOY_BUTTON_A
+  beq _cp.done
+
+  lda.w pointerNormX
+  cmp this.left
+  bcc _cp.done
+  cmp this.right
+  bcc _cp.xOk
+  beq _cp.xOk
+  bra _cp.done
+
+_cp.xOk:
+
+  lda.w pointerNormY
+  cmp this.top
+  bcc _cp.done
+  cmp this.bottom
+  bcc _cp.yOk
+  beq _cp.yOk
+  bra _cp.done
+
+_cp.yOk:
+
+  jsr abstract.Event.triggerResult
+  sep #$20
+  lda #1
+  sta this.hasTriggered
+  rep #$20
+
+_cp.done:
+  rts
+
+  METHOD kill
+  rep #$31
+  jmp Event.template.kill
+
+  CLASS Event.cp_click
+.ends

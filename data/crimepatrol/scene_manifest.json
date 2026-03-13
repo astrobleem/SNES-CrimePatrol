@@ -1,0 +1,195 @@
+[
+  {
+    "scene_group": "Delta/Airport Terr",
+    "hotspot_count": 5,
+    "failure_clips": [
+      "Delta/Airport Terr/death1.mpg",
+      "Delta/Airport Terr/death12.mpg",
+      "Delta/Airport Terr/death13.mpg",
+      "Delta/Airport Terr/death15.mpg",
+      "Delta/Airport Terr/death2.mpg"
+    ]
+  },
+  {
+    "scene_group": "Delta/Hangar",
+    "hotspot_count": 22,
+    "failure_clips": [
+      "Delta/Hangar/death1.mpg",
+      "Delta/Hangar/death10.mpg",
+      "Delta/Hangar/death11.mpg",
+      "Delta/Hangar/death12.mpg",
+      "Delta/Hangar/death13.mpg",
+      "Delta/Hangar/death14.mpg",
+      "Delta/Hangar/death15.mpg",
+      "Delta/Hangar/death16.mpg",
+      "Delta/Hangar/death2.mpg",
+      "Delta/Hangar/death28.mpg",
+      "Delta/Hangar/death3.mpg",
+      "Delta/Hangar/death30.mpg",
+      "Delta/Hangar/death31.mpg",
+      "Delta/Hangar/death34.mpg",
+      "Delta/Hangar/death35.mpg",
+      "Delta/Hangar/death4.mpg",
+      "Delta/Hangar/death5.mpg",
+      "Delta/Hangar/death6.mpg",
+      "Delta/Hangar/death8.mpg",
+      "Delta/Hangar/death9.mpg"
+    ]
+  },
+  {
+    "scene_group": "Delta/Nuclear Plant",
+    "hotspot_count": 37,
+    "failure_clips": [
+      "Delta/Nuclear Plant/death1.mpg",
+      "Delta/Nuclear Plant/death12.mpg",
+      "Delta/Nuclear Plant/death13.mpg",
+      "Delta/Nuclear Plant/death14.mpg",
+      "Delta/Nuclear Plant/death15.mpg",
+      "Delta/Nuclear Plant/death16.mpg",
+      "Delta/Nuclear Plant/death19.mpg",
+      "Delta/Nuclear Plant/death20.mpg",
+      "Delta/Nuclear Plant/death21.mpg",
+      "Delta/Nuclear Plant/death3.mpg",
+      "Delta/Nuclear Plant/death32.mpg",
+      "Delta/Nuclear Plant/death33.mpg",
+      "Delta/Nuclear Plant/death34.mpg",
+      "Delta/Nuclear Plant/death35.mpg",
+      "Delta/Nuclear Plant/death36.mpg",
+      "Delta/Nuclear Plant/death37.mpg",
+      "Delta/Nuclear Plant/death38.mpg",
+      "Delta/Nuclear Plant/death39.mpg",
+      "Delta/Nuclear Plant/death4.mpg",
+      "Delta/Nuclear Plant/death41.mpg",
+      "Delta/Nuclear Plant/death42.mpg",
+      "Delta/Nuclear Plant/death43.mpg",
+      "Delta/Nuclear Plant/death44.mpg",
+      "Delta/Nuclear Plant/death45.mpg",
+      "Delta/Nuclear Plant/death47.mpg",
+      "Delta/Nuclear Plant/death48.mpg",
+      "Delta/Nuclear Plant/death49mpg",
+      "Delta/Nuclear Plant/death5.mpg",
+      "Delta/Nuclear Plant/death50.mpg",
+      "Delta/Nuclear Plant/death51.mpg",
+      "Delta/Nuclear Plant/death52.mpg",
+      "Delta/Nuclear Plant/death53.mpg",
+      "Delta/Nuclear Plant/death54.mpg",
+      "Delta/Nuclear Plant/death55.mpg",
+      "Delta/Nuclear Plant/death56.mpg",
+      "Delta/Nuclear Plant/death57.mpg",
+      "Delta/Nuclear Plant/death58.mpg"
+    ]
+  },
+  {
+    "scene_group": "Rookie/Electronics Store",
+    "hotspot_count": 5,
+    "failure_clips": [
+      "Rookie/Electronics Store/death1.mpg",
+      "Rookie/Electronics Store/death2.mpg",
+      "Rookie/Electronics Store/death4.mpg",
+      "Rookie/Electronics Store/death5.mpg",
+      "Rookie/Electronics Store/death6.mpg"
+    ]
+  },
+  {
+    "scene_group": "Rookie/Gang",
+    "hotspot_count": 7,
+    "failure_clips": [
+      "Rookie/Gang/death1.mpg",
+      "Rookie/Gang/death2.mpg",
+      "Rookie/Gang/death3.mpg",
+      "Rookie/Gang/death4.mpg",
+      "Rookie/Gang/death5.mpg",
+      "Rookie/Gang/death6.mpg",
+      "Rookie/Gang/death7.mpg"
+    ]
+  },
+  {
+    "scene_group": "Rookie/Warehouse",
+    "hotspot_count": 5,
+    "failure_clips": [
+      "Rookie/Warehouse/death1.mpg",
+      "Rookie/Warehouse/death3.mpg",
+      "Rookie/Warehouse/death4.mpg",
+      "Rookie/Warehouse/death5.mpg",
+      "Rookie/Warehouse/death6.mpg"
+    ]
+  },
+  {
+    "scene_group": "Swat/Bank Robbery",
+    "hotspot_count": 7,
+    "failure_clips": [
+      "Swat/Bank Robbery/death10.mpg",
+      "Swat/Bank Robbery/death11.mpg",
+      "Swat/Bank Robbery/death12.mpg",
+      "Swat/Bank Robbery/death13.mpg",
+      "Swat/Bank Robbery/death14.mpg",
+      "Swat/Bank Robbery/death7.mpg",
+      "Swat/Bank Robbery/death8.mpg"
+    ]
+  },
+  {
+    "scene_group": "Swat/Drug Lab 1",
+    "hotspot_count": 6,
+    "failure_clips": [
+      "Swat/Drug Lab 1/death10.mpg",
+      "Swat/Drug Lab 1/death5.mpg",
+      "Swat/Drug Lab 1/death6.mpg",
+      "Swat/Drug Lab 1/death8.mpg",
+      "Swat/Drug Lab 1/death9.mpg"
+    ]
+  },
+  {
+    "scene_group": "Swat/Drug Lab 2",
+    "hotspot_count": 11,
+    "failure_clips": [
+      "Swat/Drug Lab 2/death1.mpg",
+      "Swat/Drug Lab 2/death10.mpg",
+      "Swat/Drug Lab 2/death11.mpg",
+      "Swat/Drug Lab 2/death12.mpg",
+      "Swat/Drug Lab 2/death2.mpg",
+      "Swat/Drug Lab 2/death3.mpg",
+      "Swat/Drug Lab 2/death4.mpg",
+      "Swat/Drug Lab 2/death5.mpg",
+      "Swat/Drug Lab 2/death6.mpg",
+      "Swat/Drug Lab 2/death7.mpg",
+      "Swat/Drug Lab 2/death9.mpg"
+    ]
+  },
+  {
+    "scene_group": "Undercover/Airplane Drugs",
+    "hotspot_count": 8,
+    "failure_clips": [
+      "Undercover/Airplane Drugs/death1.mpg",
+      "Undercover/Airplane Drugs/death2.mpg",
+      "Undercover/Airplane Drugs/death3.mpg",
+      "Undercover/Airplane Drugs/death4.mpg",
+      "Undercover/Airplane Drugs/death5.mpg",
+      "Undercover/Airplane Drugs/death6.mpg",
+      "Undercover/Airplane Drugs/death8.mpg",
+      "Undercover/Airplane Drugs/death9.mpg"
+    ]
+  },
+  {
+    "scene_group": "Undercover/Stolen Cars",
+    "hotspot_count": 8,
+    "failure_clips": [
+      "Undercover/Stolen Cars/death1.mpg",
+      "Undercover/Stolen Cars/death10.mpg",
+      "Undercover/Stolen Cars/death11.mpg",
+      "Undercover/Stolen Cars/death12.mpg",
+      "Undercover/Stolen Cars/death13.mpg",
+      "Undercover/Stolen Cars/death14.mpg",
+      "Undercover/Stolen Cars/death15.mpg",
+      "Undercover/Stolen Cars/death9.mpg"
+    ]
+  },
+  {
+    "scene_group": "Undercover/Strip Bar",
+    "hotspot_count": 3,
+    "failure_clips": [
+      "Undercover/Strip Bar/death10.mpg",
+      "Undercover/Strip Bar/death11.mpg",
+      "Undercover/Strip Bar/death9.mpg"
+    ]
+  }
+]
