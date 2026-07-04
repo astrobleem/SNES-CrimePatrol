@@ -1,17 +1,40 @@
-# Crime Patrol (SNES Port Workspace)
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="Crime Patrol SNES port workspace banner with FMV panels, a mouse hotspot cursor, and a crosshair" width="100%">
+</p>
 
-This repository now contains the first engine transplant for a Super Nintendo Crime Patrol port.
+<h1 align="center">Crime Patrol (SNES Port Workspace)</h1>
+
+<p align="center">
+  <strong>First engine transplant for a Super Nintendo Crime Patrol port.</strong><br>
+  FMV engine skeleton · SNES mouse input · timed rectangular hit zones · Mesen probe coverage
+</p>
+
+---
+
+## Mission profile
+
+Crime Patrol does not fit the inherited donor chapter model directly. This workspace is turning a donor SNES FMV runtime into a Crime Patrol-specific port by pairing FMV slices with rectangular hit zones, menu click regions, and mouse-driven targeting.
+
+## Project pulse
+
+| Track | Current state |
+| --- | --- |
+| Engine | Donor FMV skeleton staged and rebranded to produce `CrimePatrol.sfc`. |
+| Input | Mouse-capable input from `SNES-SuperMonkeyIsland` is wired into the runtime. |
+| Hit testing | `cp_click` events pack rectangular zones into the compiled event table. |
+| Debugging | Mesen 2 plus the repo-local MCP server are set up for emulator probes. |
+| Next visual milestone | Replace the temporary BG3 text `X` cursor with a final Crime Patrol crosshair. |
 
 ## Engine provenance
 
 - FMV engine transplant source: donor SNES FMV engine
 - Mouse/input transplant source: `SNES-SuperMonkeyIsland`
-- Reverse-engineered game logic: [analysis/ghidra/gameplay_model.md](/E:/gh/SNES-CrimePatrol/analysis/ghidra/gameplay_model.md)
-- Reverse-engineered click/hotspot extractor: [analysis/ghidra/extract_clickable_regions.py](/E:/gh/SNES-CrimePatrol/analysis/ghidra/extract_clickable_regions.py)
+- Reverse-engineered game logic: [analysis/ghidra/gameplay_model.md](analysis/ghidra/gameplay_model.md)
+- Reverse-engineered click/hotspot extractor: [analysis/ghidra/extract_clickable_regions.py](analysis/ghidra/extract_clickable_regions.py)
 
 ## What has been staged
 
-- donor FMV engine skeleton copied into this repo:
+- Donor FMV engine skeleton copied into this repo:
   - `src/`
   - `converter/`
   - `docs/`
@@ -58,10 +81,7 @@ The Mesen MCP server is now pointed at `CrimePatrol.sfc` / `CrimePatrol.sym`.
 
 ## Runtime status
 
-Crime Patrol does not fit the inherited chapter model directly:
-
-- the donor event model is directional/timing driven.
-- Crime Patrol needs timed rectangular hit zones and menu click regions.
+Crime Patrol needs timed rectangular hit zones and menu click regions, while the donor event model is directional/timing driven.
 
 To start bridging that mismatch, `tools/xmlsceneparser.py` now recognizes `cp_click` events and packs:
 
@@ -80,7 +100,7 @@ The SNES runtime now has a first `cp_click` event implementation:
 - the boot probe now launches a real Rookie Electronics Store FMV slice and overlays a visible BG3 text cursor on top of the video so pointer motion is visible in-emulator
 - `distribution/test_cp_zone_000_hit.lua` now passes in Mesen, confirming the live Rookie Electronics Store hotspot transitions into the FMV-backed `cp_rookie_hit` chapter
 
-What is still missing:
+## What is still missing
 
 - the visible cursor is still a temporary BG3 text `X`, not a final crosshair implementation
 - no runtime use of `score_delta` or `branch_code` yet
