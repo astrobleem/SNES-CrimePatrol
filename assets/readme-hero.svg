@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Crime Patrol SNES Port Workspace</title>
+  <desc id="desc">Original vector README banner with a retro CRT interface, FMV panels, pointer hotspots, and a glowing crosshair.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080b12"/>
+      <stop offset="46%" stop-color="#12182a"/>
+      <stop offset="100%" stop-color="#2a0d13"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffda67"/>
+      <stop offset="100%" stop-color="#ff5b45"/>
+    </linearGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#ffffff" opacity="0.055"/>
+    </pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7bdcff" stroke-width="1" opacity="0.12"/>
+    </pattern>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "Courier New", Courier, monospace; }
+      .title { font: 900 82px "Courier New", Courier, monospace; letter-spacing: 3px; }
+      .subtitle { font: 700 27px "Courier New", Courier, monospace; letter-spacing: 8px; }
+      .micro { font: 700 18px "Courier New", Courier, monospace; letter-spacing: 1px; }
+      .tiny { font: 700 13px "Courier New", Courier, monospace; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#scanlines)"/>
+
+  <path d="M-40 324C144 238 245 311 405 245C577 174 677 47 861 81C1022 111 1097 236 1323 158" fill="none" stroke="#ff445f" stroke-width="18" opacity="0.14"/>
+  <path d="M-20 350C154 265 296 350 477 275C637 208 697 117 852 139C1038 166 1106 292 1320 209" fill="none" stroke="#7bdcff" stroke-width="6" opacity="0.25"/>
+
+  <g transform="translate(72 58)">
+    <rect x="0" y="0" width="658" height="248" rx="24" fill="#0c111c" stroke="#7bdcff" stroke-width="3" opacity="0.92"/>
+    <rect x="18" y="18" width="622" height="212" rx="15" fill="#111827" stroke="#2c4565" stroke-width="2"/>
+    <g opacity="0.9">
+      <rect x="42" y="42" width="126" height="84" rx="8" fill="#182138" stroke="#ffda67" stroke-width="2"/>
+      <rect x="192" y="42" width="126" height="84" rx="8" fill="#291820" stroke="#ff5b45" stroke-width="2"/>
+      <rect x="342" y="42" width="126" height="84" rx="8" fill="#122b32" stroke="#7bdcff" stroke-width="2"/>
+      <rect x="492" y="42" width="106" height="84" rx="8" fill="#24192d" stroke="#a986ff" stroke-width="2"/>
+      <path d="M57 98h94M207 83h94M357 106h94M507 74h76" stroke="#ffffff" stroke-width="6" opacity="0.24"/>
+      <path d="M63 62h60M213 107h46M363 68h73M513 104h45" stroke="#ffffff" stroke-width="4" opacity="0.18"/>
+    </g>
+
+    <text x="42" y="172" class="title" fill="#0b0e14" stroke="#0b0e14" stroke-width="8">CRIME PATROL</text>
+    <text x="42" y="172" class="title" fill="#ffe27a">CRIME PATROL</text>
+    <text x="47" y="212" class="subtitle" fill="#7bdcff">SNES PORT WORKSPACE</text>
+  </g>
+
+  <g transform="translate(768 50)">
+    <rect x="0" y="0" width="420" height="292" rx="26" fill="#101621" stroke="#ffda67" stroke-width="3"/>
+    <rect x="22" y="25" width="376" height="202" rx="18" fill="#080b12" stroke="#334155" stroke-width="2"/>
+    <path d="M35 198L104 54L164 143L216 84L267 172L320 78L386 202" fill="none" stroke="#7bdcff" stroke-width="5" opacity="0.52"/>
+    <g filter="url(#softGlow)">
+      <circle cx="254" cy="126" r="66" fill="none" stroke="#ffda67" stroke-width="6"/>
+      <circle cx="254" cy="126" r="25" fill="none" stroke="#ff5b45" stroke-width="4"/>
+      <path d="M254 44v49M254 159v49M172 126h49M287 126h49" stroke="#ffda67" stroke-width="6" stroke-linecap="square"/>
+      <path d="M242 126h24M254 114v24" stroke="#ffffff" stroke-width="3" opacity="0.95"/>
+    </g>
+    <path d="M121 109l58 151l21-58l57-23z" fill="#f4f7fb" stroke="#080b12" stroke-width="6"/>
+    <path d="M139 127l42 109l14-42l42-15z" fill="#7bdcff" opacity="0.86"/>
+    <rect x="39" y="244" width="92" height="24" rx="5" fill="url(#badge)"/>
+    <text x="51" y="262" class="tiny" fill="#151009">HOTSPOT</text>
+    <text x="152" y="262" class="tiny" fill="#7bdcff">RECT HIT ZONES ONLINE</text>
+  </g>
+
+  <g transform="translate(81 339)">
+    <rect x="0" y="0" width="1118" height="48" rx="14" fill="#0b111b" stroke="#334155" stroke-width="2"/>
+    <g class="micro">
+      <text x="26" y="31" fill="#ffda67">FMV ENGINE TRANSPLANT</text>
+      <text x="323" y="31" fill="#7bdcff">SNES MOUSE INPUT</text>
+      <text x="573" y="31" fill="#ff8a7a">MESEN REGRESSION PROBES</text>
+      <text x="907" y="31" fill="#b8ffcb">65816 RUNTIME</text>
+    </g>
+  </g>
+
+  <g opacity="0.8">
+    <rect x="36" y="32" width="38" height="8" fill="#ff5b45"/>
+    <rect x="83" y="32" width="38" height="8" fill="#ffda67"/>
+    <rect x="130" y="32" width="38" height="8" fill="#7bdcff"/>
+    <text x="1104" y="34" class="tiny" fill="#91a4bb">BUILD TARGET: CrimePatrol.sfc</text>
+  </g>
+</svg>
