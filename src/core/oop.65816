@@ -10,7 +10,7 @@ features:
 
 -oop handler:
 	-has a list of all currently active objects
-	-terminates object on return code 
+	-terminates object on return code
 	-process all objects each frame
 	-each object must return a pointer to itself(what?why???)
 
@@ -94,7 +94,7 @@ core.object.create:
 	sta tmp+30
 	lda 8,s
 	sta tmp+32
-	pla	
+	pla
 	sta tmp+11	;save parameter
 	tya	;object number
 
@@ -135,7 +135,7 @@ createOopObjNoSingleton:
 	ldy #OOPR.id
 	lda [tmp+1],y
 	sta.l OopStack.id,x
-	sta tmp+8	;save class id 
+	sta tmp+8	;save class id
 	rep #$31
 
 	;store default properties
@@ -201,7 +201,7 @@ createOopObjRamAllocNoOver:
 	cmp OopObjSlotPtr
 	bcc +
 		sta OopObjSlotPtr				;try to keep track of highest obj stack pointer to speed up obj loops
-	
+
 +	lda.l OopStack.flags,x	;set "init complete"-flag
 	ora #OBJECT.FLAGS.InitOk
 	sta.l OopStack.flags,x
@@ -264,14 +264,14 @@ OopHandlerSaveObjPtr:
 	ldx tmp+6	;return pointer
 	cpx #oopCreateNoPtr
 	beq OopHandlerSaveObjPtrCancel
-	
+
 		lda tmp+8	;obj id
 		sta.w Hash.id,x
 		lda tmp+9	;coo-count
 		sta.w Hash.count,x
 		lda tmp+4 ;relative ptr to obj
 		sta.w Hash.pntr,x
-	
+
 	OopHandlerSaveObjPtrCancel:
 	ply
 	plx
@@ -316,7 +316,7 @@ SetupCurrentObjectStringPointers:
   jsr OopObjFetchPointer
 
   lda tmp+2				;get bank
-  sta.l GLOBAL.currentObjectStr+1	
+  sta.l GLOBAL.currentObjectStr+1
 
   ldy #OOPR.nClass	;get class name(relative ptr)
   lda [tmp+1],y
@@ -329,14 +329,14 @@ SetupCurrentObjectStringPointers:
   jsr OopObjFetchPointer
 
   lda tmp+2				;get bank
-  sta.l GLOBAL.currentClassStr+1	
+  sta.l GLOBAL.currentClassStr+1
 
   ldy #OOPR.nClass	;get class name(relative ptr)
   lda [tmp+1],y
   clc
   and #$ff
   adc tmp+1
-  sta.l GLOBAL.currentClassStr	
+  sta.l GLOBAL.currentClassStr
 
   lda.l GLOBAL.currentMethod
   and #$ff
@@ -348,7 +348,7 @@ SetupCurrentObjectStringPointers:
   ldy #OOPR.nInit	;get method name(relative ptr)
 
   lda tmp+2				;get bank
-  sta.l GLOBAL.currentMethodStr+1	
+  sta.l GLOBAL.currentMethodStr+1
 
   lda [tmp+1],y
   clc
@@ -373,7 +373,7 @@ OopSeekFreeSlot:
 
 		bit #OBJECT.FLAGS.DeleteScheduled
 		beq OopSeekFreeSlotFound
-	
+
 +		txa
 		clc
 		adc #_sizeof_oopStackObj
@@ -404,8 +404,8 @@ OopSeekObjIdLoop:
 		and #$ff
 		cmp tmp+4
 		beq OopSeekObjIdFound
-	
-	OopSeekObjIdNoObj:	
+
+	OopSeekObjIdNoObj:
 		txa
 		clc
 		adc #_sizeof_oopStackObj
@@ -439,8 +439,8 @@ OopSeekObjCountIdLoop:
 
 		cmp tmp+4
 		beq OopSeekObjCountIdFound
-	
-		OopSeekObjCountIdNoObj:	
+
+		OopSeekObjCountIdNoObj:
 		txa
 		clc
 		adc #_sizeof_oopStackObj
@@ -503,17 +503,7 @@ OopHandlerLoop:
             adc tmp+6	;OBJID * 3 (OopClassLut entry size)
             phx	;save OopStack index (need X for long indexed read)
             tax
-            ;--- safe ROM read with double-read verification ---
-            ;OopClassLut read vulnerable to FXPAK MSU-1 bus contention
-            lda.l OopClassLut,x	;first read
-            sta tmp+8
-            lda.l OopClassLut,x	;verification read
-            cmp tmp+8
-            beq _playValidateReadOk
-              lda.l OopClassLut,x	;tiebreaker read
-              sta tmp+8
-_playValidateReadOk:
-            lda tmp+8		;expected class base
+            lda.l OopClassLut,x	;expected class base
             plx	;restore OopStack index
             clc
             adc #OOPR.rPlay	;expected play pointer
@@ -639,13 +629,13 @@ _dispatchReturn:
 	sta tmp
 	pla
 	sta tmp+2
-	
+
 	;verify fingerprint, check if obj is still there.
 	lda.w OopStack.id,x
 	and #$ff
 	cmp tmp
 	bne execObjGone
-	
+
 	lda.w OopStack.num,x
 	cmp tmp+2
 	bne execObjGone
@@ -660,12 +650,12 @@ _dispatchReturn:
 		pha
 		jsr core.error.trigger
 
-		
+
 	OopHandlerObjTerminate:
 	lda.w OopStack.flags,x
 	bit #OBJECT.FLAGS.Persistent
 	bne OopHandlerNoError	;obj is persistent
-	
+
 	lda.w (OopStack.flags & $ffff)-1,x	;don't exec kill routine again if obj already deleted(prevent inf.loop)
 	bpl OopHandlerNoError
 
@@ -848,16 +838,16 @@ RelocateRamUpdateDpPointers:
 
 		bit #OBJECT.FLAGS.DeleteScheduled
 		beq _UpdateDpPointersSkip
-	
+
 +
 			lda.l OopStack.dp,x
 			cmp tmp+4
 			bcc _UpdateDpPointersSkip	;skip if obj ram dp counter lower than that of deleted obj
-		
+
 				sec
 				sbc tmp+8	;adjust pointer by zp-ramblock-length of killed obj
 				sta.l OopStack.dp,x
-			
+
 	_UpdateDpPointersSkip:
 		txa
 		clc
@@ -934,7 +924,7 @@ staticFastCall:
 	php
 	phb
 	phd
-	;TODO	
+	;TODO
 	pld
 	plb
 	plp
@@ -968,10 +958,10 @@ core.object.call:
 	rep #$31
 	pha
 	tdc
-	
+
 	pea ZP
 	pld
-	
+
 	;map zp-adress to full ram adress.(this means supplied direct,full adresses can't be lower than $100)
 	sta tmp
 	txa
@@ -1007,7 +997,7 @@ dispatchMethNoZP:
 	sta tmp+30
 	lda 9,s
 	sta tmp+32
-	pla	
+	pla
 	cpx #oopCreateNoPtr
 	beq dispatchObjMethodHashVoid
 
@@ -1047,17 +1037,31 @@ _hashIdOk:
 
     _objNotPresent:
     rep #$31
+		;--- Bus contention retry: re-read flags before expensive seek ---
+		sep #$20
+		lda.l OopStack.flags,x
+		bit #OBJECT.FLAGS.Present
+		beq _objTrulyNotPresent
+		; Transient glitch — re-validate id+num
+		lda.l OopStack.num,x
+		xba
+		lda.l OopStack.id,x
+		rep #$31
+		cmp.w Hash.id,y
+		beq dispatchObjValidHash
+	_objTrulyNotPresent:
+		rep #$31
 		;hash invalid, seek for moved obj in obj stack:
 		ldx #0
 		lda.w Hash.id,y
 		jsr OopSeekObjCountId
 		bcs dispatchObjUpdateHash
             TRIGGER_ERROR E_ObjNotFound
-			
+
 		dispatchObjUpdateHash:
 		txa
-		sta.w Hash.pntr,y	;update hash pointer with found matching obj-instance in obj stack 
-		
+		sta.w Hash.pntr,y	;update hash pointer with found matching obj-instance in obj stack
+
 dispatchObjValidHash:
 	;hash is valid, object not deleted, ready to execute method:
 	ply
@@ -1091,7 +1095,7 @@ dispatchObjValidMethod:
 	ldy tmp+16
 	jsr OopHandlerExecute
 	ror tmp+16	;restore saved carry return value. todo: write back into cpu status byte on stack
-	bcs +  
+	bcs +
 
 	pld
 	plb
@@ -1107,9 +1111,9 @@ dispatchObjValidMethod:
 
 /**
  * check whether input pointer points to valid object. implicitly updates input hash pointer if object was relocated
- * 
+ *
  * @param x <int, 16bit>    hash pointer
- * 
+ *
  * @return c <bool> set if valid object present.
  */
 oop.object.exists:
@@ -1124,10 +1128,10 @@ oop.object.exists:
     rep #$31
     pha
     tdc
-    
+
     pea ZP
     pld
-    
+
     ;map zp-adress to full ram adress.(this means supplied direct,full adresses can't be lower than $100)
     sta tmp
     txa
@@ -1138,7 +1142,7 @@ oop.object.exists:
         tax
 
 +
-    pla 
+    pla
     cpx #oopCreateNoPtr
     beq _isPresent.badHash
 
@@ -1183,11 +1187,11 @@ _isPresent.badHash:
             plp
             clc
             rts
-            
+
 
 +       txa
-        sta.w Hash.pntr,y   ;update hash pointer with found matching obj-instance in obj stack 
-        
+        sta.w Hash.pntr,y   ;update hash pointer with found matching obj-instance in obj stack
+
 ++
   pld
   plb

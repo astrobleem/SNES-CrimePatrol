@@ -17,40 +17,11 @@ SLOT 2 16	;zero-page ram. 16=debug value to check if all routines relocate prope
 .ROMBANKS 16           ; 8Mbits -- Tells WLA that you want to use 16 ROM banks.
 
 
-/*
-wla dx is a fucking piece of crap.
-it's not even able to properly allocate memory required for below features, resulting in unrelated data spilling into the header.
-what a fucking disgrace.
-.snesheader
-name "CRIME PATROL        "
-hirom
-fastrom
-cartridgetype $0
-romsize 10
-sramsize 0
-country 0
-licenseecode $33
-version 0
-.endsnes
+; WLA requires the same ROM and checksum settings in every 65816 object.
+.HIROM
+.FASTROM
+.COMPUTESNESCHECKSUM
 
-
-.SNESNATIVEVECTOR
-COP    StopCop
-BRK    Stop
-ABORT  EmptyHandler
-NMI    NmiHandler
-UNUSED IrqHookUp
-IRQ    EmptyHandler
-.ENDNATIVEVECTOR
-
-.SNESEMUVECTOR
-COP    StopCop
-ABORT  EmptyHandler
-NMI    EmptyHandler
-RESET  Boot
-IRQBRK EmptyHandler
-.ENDEMUVECTOR
-*/
 .EMPTYFILL 0
 
 

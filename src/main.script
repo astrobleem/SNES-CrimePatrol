@@ -1,226 +1,495 @@
   SCRIPT main
-
-  NEW Script.CLS.PTR oopCreateNoPtr crimepatrol_probe
-
-  DIE
-
-
-  SCRIPT crimepatrol_probe
 .ACCU 16
 .INDEX 16
+  .def cpMsu hashPtr.1
+  .def cpSpc hashPtr.2
 
-  .def probeText hashPtr.1
-  .def cursorCol this._tmp+0
-  .def cursorRow this._tmp+2
-  .def charTmp this._tmp+4
-  .def offsetTmp this._tmp+6
-
-  jsr core.dma.resetHardware
-
-  lda.w #OBJECT.PROPERTIES.isSprite
-  jsr abstract.Iterator.kill.byProperties
-
-  lda.w #OBJECT.PROPERTIES.isHdma
-  jsr abstract.Iterator.kill.byProperties
-
-  lda.w #OBJECT.PROPERTIES.isEvent
-  jsr abstract.Iterator.kill.byProperties
-
-  lda.w #OBJID.Msu1
-  jsr abstract.Iterator.kill.byId
-
-  jsr core.vram.init
-  jsr core.cgram.clear
-
-  sep #$20
-  lda.b #BGMODE_MODE_1 | BGMODE_PRIORITY_LAYER_3
-  sta.w ScreenMode
-  lda.w MainScreen
-  and.b #(T_BG1_ENABLE | T_BG2_ENABLE | T_BG3_ENABLE | T_BG4_ENABLE) ~$ff
-  sta.w MainScreen
-  stz.w colorAdditionSelect
-  stz.w window12Sel
-  stz.w windowObjSel
-  stz.w windowMainscreen
-  rep #$31
-  jsr core.oam.init
-
+  NEW Spc.CLS.PTR cpSpc
+  lda #0
+  CALL Spc.SpcIssueSamplePackUpload.MTD cpSpc
   NEW Brightness.CLS.PTR objBrightness
+  lda #BRIGHTNESS.NONE
+  CALL Brightness.set.MTD objBrightness
+  NEW Msu1.CLS.PTR cpMsu
+  jsr cp.ui.init
+  ; Give the HUD atlas its own upload before scheduling the first picture.
+  stz.w cpState
+  jsr SavePC
+  rep #$31
+  lda.w cpState
+  bne +
+  inc.w cpState
+  rts
++ jsr cp.title
+  lda #1
+  jsr GLOBAL.checkFrameReachedSavePc
   lda #BRIGHTNESS.FULL
   CALL Brightness.set.MTD objBrightness
 
-  NEW Background.textlayer.8x8.CLS.PTR probeText
-  NEW Script.CLS.PTR oopCreateNoPtr cp_zone_000
-
-_crimepatrol_probe.loop:
   jsr SavePC
-  sep #$20
-  lda.w ScreenMode
-  ora.b #BGMODE_PRIORITY_LAYER_3
-  sta.w ScreenMode
-  lda.w MainScreen
-  ora.b #T_BG3_ENABLE
-  sta.w MainScreen
   rep #$31
-
-  CALL Background.textlayer.8x8.clear.MTD probeText
-  jsr _crimepatrol_probe.drawHud
-  jsr _crimepatrol_probe.drawCursor
-  CALL Background.textlayer.8x8.flush.MTD probeText
+  jsr cp.tick
+  jsr cp.ui.draw
   rts
 
-_crimepatrol_probe.drawHud:
-  rep #$31
+cp.title:
+  ldx #cpEndVars-cpBegin-2
+- stz.w cpBegin,x
+  dex
+  dex
+  bpl -
+  lda #3
+  sta.w cpLives
+  lda #6
+  sta.w cpAmmo
+  lda #7
+  sta.w cpContinues
+  lda #0
 
-  lda #'C'
-  ldx #1
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'R'
-  ldx #2
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'I'
-  ldx #3
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'M'
-  ldx #4
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'E'
-  ldx #5
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-
-  lda #'P'
-  ldx #7
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'A'
-  ldx #8
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'T'
-  ldx #9
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'R'
-  ldx #10
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'O'
-  ldx #11
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-  lda #'L'
-  ldx #12
-  ldy #0
-  jsr _crimepatrol_probe.putChar
-
-  lda.w GLOBAL.currentFrame
-  cmp #24
-  bcc _crimepatrol_probe.showPrompt
-  jmp _crimepatrol_probe.hudDone
-
-_crimepatrol_probe.showPrompt:
-
-  lda #'M'
-  ldx #1
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'O'
-  ldx #2
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'V'
-  ldx #3
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'E'
-  ldx #4
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-
-  lda #'A'
-  ldx #6
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'N'
-  ldx #7
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'D'
-  ldx #8
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-
-  lda #'C'
-  ldx #10
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'L'
-  ldx #11
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'I'
-  ldx #12
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'C'
-  ldx #13
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-  lda #'K'
-  ldx #14
-  ldy #1
-  jsr _crimepatrol_probe.putChar
-
-_crimepatrol_probe.hudDone:
+cp.show:
+  stz.w cpActive
+  stz.w cpHit
+  stz.w cpPaused
+  stz.w cpClock
+  CALL Msu1.playVideo.MTD cpMsu
   rts
 
-_crimepatrol_probe.drawCursor:
-  rep #$31
-
-  lda.w pointerPixelX
-  lsr a
-  lsr a
-  lsr a
-  sta.b cursorCol
-
-  lda.w pointerPixelY
-  lsr a
-  lsr a
-  lsr a
-  sta.b cursorRow
-
-  lda #'X'
-  ldx.b cursorCol
-  ldy.b cursorRow
-  jsr _crimepatrol_probe.putChar
+; The player publishes the number of completed pictures. Record times are
+; zero-based and inclusive. Never carry a click through a chapter load.
+cp.tick:
+  lda.w cpFlash
+  beq +
+  dec.w cpFlash
+  bne +
+  stz.w cpFeedback
++ lda.w GLOBAL.currentFrame
+  bne +
   rts
-
-_crimepatrol_probe.putChar:
-  rep #$31
-  sta.b charTmp
-
-  tya
-  and #$00ff
++ dec a
+  sta.w cpClock
+  lda.w inputDevice.trigger
+  sta.w cpButtons
+  lda.w cpState
   asl a
-  asl a
-  asl a
-  asl a
-  asl a
-  sta.b offsetTmp
-
-  txa
-  and #$00ff
-  clc
-  adc.b offsetTmp
   tax
+  jmp (cp.states,x)
+cp.states:
+  .dw cp.home,cp.level,cp.select,cp.play,cp.failed,cp.continue
+  .dw cp.dismiss,cp.dismiss,cp.dismiss,cp.cleared,cp.dismiss
 
-  sep #$20
-  lda.b charTmp
-  sta.w GLOBAL.CORE.STRING.buffer,x
-  rep #$20
+cp.dismiss:
+  lda.w cpButtons
+  bit #JOY_BUTTON_A | JOY_BUTTON_B | JOY_BUTTON_START
+  beq +
+  jmp cp.title
++ rts
+
+cp.home:
+  lda.w cpButtons
+  bit #JOY_BUTTON_START
+  bne cp.new
+  bit #JOY_BUTTON_A
+  beq cp.homeDone
+  lda.w pointerPixelY
+  cmp #108
+  bcc cp.homeDone
+  cmp #147
+  bcs cp.homeDone
+  jsr cp.card
+  bcc cp.homeDone
+  cmp #0
+  beq cp.new
+  cmp #1
+  bne +
+  sta.w cpTraining
+  sta.w cpDifficulty
+  lda #12
+  jmp cp.begin
++ lda #8
+  sta.w cpState
+  lda #9
+  jmp cp.show
+cp.new:
+  lda #1
+  sta.w cpState
+  jmp cp.show
+cp.homeDone:
   rts
+
+; Three independently clickable cards, excluding gutters.
+cp.card:
+  lda.w pointerPixelX
+  sec
+  sbc #12
+  bcc cp.invalid
+  ldx #0
+- cmp #73
+  bcc cp.valid
+  sbc #80
+  bcc cp.invalid
+  inx
+  cpx #3
+  bcc -
+cp.invalid:
+  clc
+  rts
+cp.valid:
+  txa
+  sec
+  rts
+
+; Return 1 or 2 for the left and right options, 0 otherwise.
+cp.pick:
+  lda.w cpButtons
+  bit #JOY_BUTTON_A
+  beq cp.neither
+  lda.w pointerPixelY
+  cmp #64
+  bcc cp.neither
+  cmp #129
+  bcs cp.neither
+  lda.w pointerPixelX
+  cmp #12
+  bcc cp.neither
+  cmp #124
+  bcs +
+  lda #1
+  rts
++ cmp #132
+  bcc cp.neither
+  cmp #244
+  bcs cp.neither
+  lda #2
+  rts
+cp.neither:
+  lda #0
+  rts
+
+cp.level:
+  lda.w cpButtons
+  bit #JOY_BUTTON_B
+  beq +
+  jmp cp.title
++ jsr cp.pick
+  beq +
+  sta.w cpDifficulty
+cp.board:
+  lda #2
+  sta.w cpState
+  clc
+  adc.w cpPage
+  jmp cp.show
++ rts
+
+cp.mask:
+  .dw 1,2,4
+cp.select:
+  lda.w cpButtons
+  bit #JOY_BUTTON_B
+  beq +
+  jmp cp.title
++ bit #JOY_BUTTON_A
+  beq cp.noCard
+  lda.w pointerPixelY
+  cmp #44
+  bcc cp.noCard
+  cmp #129
+  bcs cp.noCard
+  jsr cp.card
+  bcc cp.noCard
+  sta.w cpSlot
+  asl a
+  tax
+  lda.l cp.mask,x
+  bit.w cpCleared
+  beq +
+  lda #5
+  jmp cp.message
++ lda.w cpPage
+  asl a
+  clc
+  adc.w cpPage
+  adc.w cpSlot
+cp.begin:
+  sta.w cpCase
+  asl a
+  tax
+  lda.l cpData+2108,x
+  sta.w cpMovie
+  lda.l cpData+2080,x
+  sta.w cpIndex
+  lda.l cpData+2082,x
+  sta.w cpEnd
+  lda #6
+  sta.w cpAmmo
+  jmp cp.load
+cp.noCard:
+  rts
+
+; Offsets in a 16-byte cp_campaign.ROW are first, last, L/R/T/B, score,
+; optional short retry, normal chapter and failure chapter.
+cp.load:
+  lda.w cpIndex
+  asl a
+  asl a
+  asl a
+  asl a
+  sta.w cpRow
+  tax
+  lda.l cpData,x
+  sta.w cpFirst
+  lda.l cpData+2,x
+  sta.w cpLast
+  lda.l cpData+4,x
+  and #255
+  sta.w cpLeft
+  lda.l cpData+5,x
+  and #255
+  sta.w cpRight
+  lda.l cpData+6,x
+  and #255
+  sta.w cpTop
+  lda.l cpData+7,x
+  and #255
+  sta.w cpBottom
+  lda.w cpDifficulty
+  cmp #1
+  bne cp.start
+  ; Assist adds a quarter-width margin, clamped to the 0..100 playfield.
+  ldx #0
+- lda.w cpRight,x
+  sec
+  sbc.w cpLeft,x
+  lsr a
+  lsr a
+  sta.w cpMargin
+  lda.w cpLeft,x
+  sec
+  sbc.w cpMargin
+  bcs +
+  lda #0
++ sta.w cpLeft,x
+  lda.w cpRight,x
+  clc
+  adc.w cpMargin
+  cmp #101
+  bcc +
+  lda #100
++ sta.w cpRight,x
+  inx
+  inx
+  inx
+  inx
+  cpx #8
+  bcc -
+cp.start:
+  ldx.w cpRow
+  lda.l cpData+12,x
+cp.run:
+  ldx #3
+  stx.w cpState
+  jmp cp.show
+
+cp.play:
+  lda.w cpButtons
+  bit #JOY_BUTTON_START
+  beq cp.checkPaused
+  lda.w cpPaused
+  beq +
+  stz.w cpPaused
+  CALL Msu1.resume.MTD cpMsu
+  rts
++ inc.w cpPaused
+  CALL Msu1.pause.MTD cpMsu
+  rts
+cp.checkPaused:
+  lda.w cpPaused
+  beq +
+  lda.w cpButtons
+  bit #JOY_BUTTON_B
+  beq cp.idle
+  jmp cp.title
+cp.idle:
+  rts
++ lda.w cpButtons
+  bit #JOY_BUTTON_B
+  beq +
+  lda #6
+  sta.w cpAmmo
+  lda #2
+  jsr cp.sound
++ lda.w cpHit
+  beq +
+  jmp cp.endFrame
++ lda.w cpClock
+  cmp.w cpFirst
+  bcc cp.waitFrame
+  cmp.w cpLast
+  beq +
+  bcc +
+  jmp cp.miss
++ lda #1
+  sta.w cpActive
+cp.waitFrame:
+  lda.w cpButtons
+  bit #JOY_BUTTON_A
+  beq cp.endFrame
+  lda.w cpAmmo
+  bne +
+  lda #3
+  jsr cp.sound
+  bra cp.endFrame
++ dec.w cpAmmo
+  lda.w cpActive
+  beq cp.endFrame
+  lda.w pointerNormX
+  cmp.w cpLeft
+  bcc cp.miss
+  cmp.w cpRight
+  beq +
+  bcs cp.miss
++ lda.w pointerNormY
+  cmp.w cpTop
+  bcc cp.miss
+  cmp.w cpBottom
+  beq +
+  bcs cp.miss
++ inc.w cpHit
+  stz.w cpActive
+  ldx.w cpRow
+  lda.l cpData+8,x
+  clc
+  adc.w cpScore
+  sta.w cpScore
+  lda #1
+  jsr cp.sound
+  lda.w cpTraining
+  beq cp.endFrame
+  lda #6
+  sta.w cpFeedback
+cp.endFrame:
+  CALL Msu1.isDone.MTD cpMsu
+  bcs +
+  rts
++
+  lda.w cpHit
+  beq cp.miss
+  inc.w cpIndex
+  lda.w cpIndex
+  cmp.w cpEnd
+  bcs +
+  jmp cp.load
++ jmp cp.finish
+
+cp.miss:
+  lda.w cpTraining
+  bne +
+  dec.w cpLives
++ lda #4
+  sta.w cpState
+  jsr cp.sound
+  ldx.w cpRow
+  lda.l cpData+14,x
+  jmp cp.show
+
+cp.sound:
+  jsr cp.message
+  lda.w cpFeedback
+  dec a
+  CALL Spc.SpcPlaySoundEffect.MTD cpSpc
+  rts
+cp.message:
+  sta.w cpFeedback
+  lda #12
+  sta.w cpFlash
+  rts
+
+cp.failed:
+  CALL Msu1.isDone.MTD cpMsu
+  bcc cp.hold
+  lda.w cpLives
+  bne cp.retry
+  lda.w cpContinues
+  beq cp.gameOver
+  lda #5
+  sta.w cpState
+  lda #6
+  jmp cp.show
+
+cp.continue:
+  lda.w cpButtons
+  bit #JOY_BUTTON_B
+  bne cp.gameOver
+  jsr cp.pick
+  beq cp.hold
+  cmp #2
+  beq cp.gameOver
+  dec.w cpContinues
+  lda #3
+  sta.w cpLives
+cp.retry:
+  lda #6
+  sta.w cpAmmo
+  ldx.w cpRow
+  lda.l cpData+10,x
+  bne +
+  jmp cp.start
++ ; Long lead-ins restart two seconds before the missed window.
+  lda.w cpLast
+  sec
+  sbc.w cpFirst
+  clc
+  adc #48
+  sta.w cpLast
+  lda #48
+  sta.w cpFirst
+  lda.l cpData+10,x
+  jmp cp.run
+cp.hold:
+  rts
+
+cp.gameOver:
+  lda #6
+  sta.w cpState
+  lda #7
+  jmp cp.show
+
+cp.finish:
+  lda.w cpTraining
+  beq +
+  lda #10
+  sta.w cpState
+  lda #12
+  jmp cp.show
++ lda.w cpSlot
+  asl a
+  tax
+  lda.l cp.mask,x
+  ora.w cpCleared
+  sta.w cpCleared
+  cmp #7
+  bne cp.clearCard
+  lda.w cpPage
+  cmp #3
+  bne cp.clearCard
+  lda #7
+  sta.w cpState
+  lda #8
+  jmp cp.show
+cp.clearCard:
+  lda #9
+  sta.w cpState
+  lda #10
+  jmp cp.show
+cp.cleared:
+  lda.w cpButtons
+  bit #JOY_BUTTON_A | JOY_BUTTON_START
+  beq cp.hold
+  lda.w cpCleared
+  cmp #7
+  bne +
+  inc.w cpPage
+  stz.w cpCleared
++ jmp cp.board
+
+.include "src/cp_ui.inc"

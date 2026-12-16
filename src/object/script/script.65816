@@ -33,7 +33,7 @@ _initScriptNotInvalid:
 	pla
 	and.w #%1111101111111111	;exclude irq flag
 	sta this.buffFlags
-	
+
 	jsr abstract.Script.initAge
 	jsr _initHashPointers
 
@@ -45,7 +45,7 @@ _collectGarbage:
 	ldy #NumOfHashptr
 	ldx #hashPtr
 
-	;kill all objects that were instanciated in current script 
+	;kill all objects that were instanciated in current script
 	;@TODO: does this even work anymore??
 -		lda #0
 		phy
@@ -60,7 +60,7 @@ _collectGarbage:
 		tax
 		dey
 		bne -
-	
+
 	plp
 	rts
 
@@ -96,7 +96,7 @@ _initHashPointers:
 	and.w #%100	;preserve irq flag
 	ora this.buffFlags
 	pha
-	
+
 	lda this.buffA
 	ldx this.buffX
 	ldy this.buffY
@@ -172,7 +172,7 @@ WaitReturn:
   METHOD kill
 	rep #$31
 	lda #OBJR_kill	;lastly, kill script instance itself
-	sta 3,s	
+	sta 3,s
 	rts
 
 ;script termination routine, called from within script
@@ -187,7 +187,7 @@ terminateScript:
 
 _terminateScriptStackOk:
 	lda #OBJR_kill	;lastly, kill script instance itself
-	sta 5,s	
+	sta 5,s
 	rts
 
   CLASS Script getScriptAdress

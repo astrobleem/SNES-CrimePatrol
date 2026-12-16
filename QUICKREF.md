@@ -1,50 +1,10 @@
-# Crime Patrol Quick Reference
+# Cartridge checklist
 
-## Build
+1. Use **TryStore.cmd** to make a short build or **BuildMovies.cmd** to include all cases. Put the complete output from one build in its own SD card directory.
+2. Connect the pad to port 1 and either the mouse or the Scope receiver to port 2. The mouse can also use port 1. Power on and select **CrimePatrol.sfc**.
+3. Try **Training**. Confirm that all six targets register, that reload restores six charges, and that a miss leaves three lives. Check pause and resume.
+4. For a Scope on a CRT, use **Controls**. Hold pad Select, aim at the middle pip and press the Scope trigger. Check tracking near each edge with Cursor. An off-screen trigger should reload.
+5. In **Play → Assist**, choose the left Rookie card. A first timeout should play the store failure video when available. Retry should leave two lives, with six charges. Completing all five windows should give 500 points and a check on the cleared case.
+6. For an error report, record the case, selected device, cartridge firmware and what happened just before the error. The generated campaign.json lists chapter numbers and corresponding inputs.
 
-```bash
-# Clean rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make clean && make"
-
-# Fast rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make"
-```
-
-## Content Generation
-
-```bash
-# Generate extracted Crime Patrol metadata
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_crimepatrol_content.py"
-
-# Regenerate current demo FMV assets
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_cp_demo_assets.py"
-```
-
-## Emulator Testing
-
-```bat
-:: Run a checked-in Lua test with Mesen 2
-cmd.exe /c "cd /d <project>\distribution && <project>\mesen\Mesen.exe --testrunner CrimePatrol.sfc test_cp_zone_000_hit.lua > out.txt 2>&1"
-```
-
-## Useful Files
-
-- ROM: `build/CrimePatrol.sfc`
-- Symbol table: `build/CrimePatrol.sym`
-- MSU data: `distribution/CrimePatrol.msu`
-- Runtime hotspot test: `distribution/test_cp_click_probe.lua`
-- Live branch test: `distribution/test_cp_zone_000_hit.lua`
-- Ghidra gameplay notes: `analysis/ghidra/gameplay_model.md`
-
-## Current Scene Probe
-
-- Boot path enters `crimepatrol_probe`
-- Probe launches `cp_zone_000`
-- Live hotspot success branches to `cp_rookie_hit`
-- Live hotspot failure branches to `cp_rookie_fail`
-
-## Notes
-
-- Refresh Mesen hook addresses after major rebuilds.
-- `make clean` removes build outputs and regenerates chapter manifests.
-- Commercial media and generated FMV-derived assets are ignored by `.gitignore`.
+Use a clean directory per build. Mixing an earlier ROM or soundtrack with a new MSU can put input windows out of sync. [Build details](BUILD.md)

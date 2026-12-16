@@ -1,0 +1,4 @@
+*.cmd text eol=crlf
+*.sfc binary
+*.msu binary
+*.pcm binary

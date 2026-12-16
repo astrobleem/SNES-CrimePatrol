@@ -22,13 +22,6 @@ rendererFrame					dw
 rendererScene					dw
 charConvReady 				db	;0=wait, 1=ready
 GLOBAL.memsel	db
-GLOBAL.konamiActivated	dw
-GLOBAL.credits					dw
-GLOBAL.lastCheckpoint		dw
-GLOBAL.currentScene			db
-GLOBAL.pauseSceneNameIdx	dw
-GLOBAL.sceneRow					dw	;current grid row (0-12) for random scene selection
-GLOBAL.gameMode					dw	;0=Arcade, 1=Boss Rush, 2=Oops All Traps
 VARS_end							ds 0
 .ends
 

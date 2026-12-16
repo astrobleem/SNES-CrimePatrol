@@ -1,0 +1,119 @@
+"""Checks for selective builds, timing checks, chapter cuts and cache reuse."""
+
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import build_campaign as builder
+from build_campaign import cp_campaign, cp_media
+
+
+class CampaignTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.media = self.root / "My videos"
+        self.store = self.media / builder.STORE_CASE
+        self.store.mkdir(parents=True)
+        self.source = self.store / "store.mkv"
+        self.output = self.root / "store-test"
+        self.cache = self.root / ".campaign-cache"
+        self.rom = self.root / "sample.sfc"
+        base = bytearray(0x100000)
+        start = cp_campaign.OFFSET
+        base[start:start+len(cp_campaign.MARKER)] = cp_campaign.MARKER
+        self.rom.write_bytes(base)
+
+    def test_store_is_required_and_movies_protected(self):
+        with self.assertRaisesRegex(FileNotFoundError, builder.STORE_CASE):
+            builder.build(self.rom, self.output, self.media, store_only=True)
+        with self.assertRaisesRegex(ValueError, "separate output"):
+            builder.build(self.rom, self.root / "movies", self.media, store_only=True)
+        self.source.touch()
+        with self.assertRaisesRegex(FileNotFoundError, "Rookie/Gang"):
+            builder.build(self.rom, self.output, self.media)
+        self.assertFalse(self.output.exists())
+
+    def test_preflight_all_cases_before_encoding(self):
+        cases = cp_campaign.read_cases()
+        for group in cases:
+            folder = self.media / group
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "source.mkv").touch()
+        rate = 24000 / 1001
+        with patch.object(cp_media.frame_extract, "get_video_info") as probe, \
+             patch.object(cp_media, "encode_clip") as encode, self.assertLogs(level="WARNING"):
+            probe.return_value = {"duration_s": 4.0, "fps": rate}
+            with self.assertRaisesRegex(ValueError, "Delta/Hangar"):
+                builder.build(self.rom, self.output, self.media)
+            self.assertEqual(probe.call_count, 12)
+            probe.side_effect = [{"duration_s": (rows[-1]["frame_end"] + 1) / rate - 0.1,
+                                  "fps": rate} for rows in cases.values()]
+            builder.build(None, None, self.media, preflight_only=True)
+            self.assertEqual(probe.call_count, 24)
+            encode.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
+    def test_store_build_timing_flags_and_shared_cache(self):
+        # A conflicting clip outside the selected case must not block a store trial.
+        other = self.media / "Rookie/Gang"
+        other.mkdir()
+        (other / "A.mkv").touch()
+        (other / "B.mkv").touch()
+        for path, count in ((self.source, 900), (self.store / "death1.mkv", 6)):
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "color=blue:s=96x64:r=24000/1001", "-frames:v", str(count),
+                            "-c:v", "ffv1", str(path)], check=True)
+        custom = self.root / "clips.json"
+        custom.write_text(json.dumps({builder.STORE_CASE + "/death2.mpg":
+                                      builder.STORE_CASE + "/death1.mkv"}))
+
+        with patch.object(builder.cp_cards, "add_menus", side_effect=lambda d, c: d.mkdir()), \
+             patch.object(builder.cp_cards, "add_range") as add_range, \
+             patch.object(cp_media, "encode_clip", wraps=cp_media.encode_clip) as encode, \
+             self.assertLogs(level="WARNING"):
+            result = builder.build(self.rom, self.output, self.media, overrides=custom,
+                                   store_only=True, cache=self.cache)
+            self.assertEqual(result["mode"], "store")
+            self.assertEqual(len(result["range_cases"]), 11)
+            self.assertEqual([a.args[2] for a in add_range.call_args_list], list(range(5, 130)))
+            self.assertEqual(encode.call_count, 2)
+            self.assertEqual(result["chapters"][32], 414)
+            self.assertEqual(result["chapters"][320], 62)
+            self.assertEqual(result["chapters"][192], 6)
+            self.assertEqual(result["windows"][1]["failure_chapter"], 192)
+            self.assertEqual(result["windows"][1]["first"], 71)
+            self.assertEqual(result["windows"][1]["last"], 89)
+            self.assertEqual(result["windows"][4]["clip_stop"], 900)
+            self.assertEqual(result["windows"][4]["retry_chapter"], 0)
+            self.assertEqual(len(result["unresolved_failures"]), 3)
+            self.assertEqual((self.output / "CrimePatrol-320.pcm").stat().st_size,
+                             8 + 4 * (cp_media._sample_index(414) - cp_media._sample_index(352)))
+            rom = (self.output / "CrimePatrol.sfc").read_bytes()
+            offset = cp_campaign.OFFSET + len(cp_campaign.MARKER) + cp_campaign.ROW.size * 130 + 28
+            self.assertEqual(struct.unpack_from("<13H", rom, offset), (1,) + (0,) * 12)
+            self.assertEqual(struct.unpack_from("<H", rom, 0xffde)[0], sum(rom) & 0xffff)
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                builder.build(self.rom, self.output, self.media, allow_range=True)
+            shutil.rmtree(other)
+            builder.build(self.rom, self.root / "movies", self.media, overrides=custom,
+                          allow_range=True, cache=self.cache)
+            self.assertEqual(encode.call_count, 2)
+            # A damaged cache entry should rebuild only the affected clip.
+            next(self.cache.glob("*.bin")).write_bytes(b"broken")
+            builder.build(self.rom, self.output, self.media, overrides=custom,
+                          store_only=True, cache=self.cache)
+            self.assertEqual(encode.call_count, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

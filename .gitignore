@@ -41,3 +41,11 @@
 /data/chapters/**/video_*.gfx_video.png
 /data/chapters/**/video_*.gfx_video.tilemap
 /data/chapters/**/video_*.gfx_video.tiles
+
+# Local campaign conversion and hardware test output
+/.venv-campaign/
+/movies/
+/CrimePatrol-files.json
+/distribution/campaign.json
+/.campaign-cache/
+/store-test/

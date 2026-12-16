@@ -1,5 +1,5 @@
 .include "src/text/textstrings.h"
-	
+
 .section "textstrings" superfree
 
 
@@ -8,7 +8,7 @@ T_EXCP_exception:
     .dw $42
     .db TC_sub
     .dw T_EXCP_starLine.PTR
-    .db "a fatal error has occured!",TC_brk
+    .db "A fatal error occurred.",TC_brk
     .db TC_sub
     .dw T_EXCP_starLine.PTR
     .db "error-message:"
@@ -16,16 +16,20 @@ T_EXCP_exception:
     .dw $1c2
     .db TC_sub
     .dw T_EXCP_starLine.PTR
-    .db "Data access errors may be",TC_brk
-    .db "caused by slow storage media",TC_brk
-    .db "or bad and/or missing files.",TC_brk,
+    .db "Error ",TC_hToS
+    .dw excErr
+    .db excErr>>16,1,"  PC ",TC_hToS
+    .dw excPc
+    .db excPc>>16,2,TC_brk
+    .db "Include this screen when",TC_brk
+    .db "reporting the problem.",TC_brk
     .db TC_sub
     .dw T_EXCP_starLine.PTR
     .db TC_end
 
 T_EXCP_starLine:
 	.db "****************************",TC_brk,TC_end
-	
+
 T_EXCP_cpuInfo:
 	.db "cpu status:",TC_brk
 	.db "a:   ",TC_hToS
@@ -109,7 +113,7 @@ T_EXCP_E_Sa1IramClear:
 	.dw $102
 	.db "Error while clearing",TC_brk,"SA-1 I-RAM, aborting...",TC_end
 
-	
+
 T_EXCP_E_ObjLstFull:
 	.db TC_pos
 	.dw $102
@@ -254,14 +258,12 @@ T_EXCP_E_Sa1NoBWram:
 	.dw T_EXCP_Sa1BwramReq.PTR
 	.db TC_end
 
-
 T_EXCP_E_Sa1BWramToSmall:
 	.db TC_pos
 	.dw $102
 	.db "SA-1 BW-RAM too small,",TC_brk,TC_sub
 	.dw T_EXCP_Sa1BwramReq.PTR
 	.db TC_end
-
 
 T_EXCP_Sa1BwramReq:
 	.db "at least 64kkbyte required.",TC_end
@@ -285,15 +287,14 @@ T_EXCP_E_Msu1NotPresent:
 T_EXCP_E_Msu1FileNotPresent:
 	.db TC_pos
 	.dw $102
-	.db "Found Msu1 hardware, but",TC_brk
-	.db "valid Msu1 data-file is",TC_brk
-	.db "missing.",TC_end
+	.db "MSU-1 file missing or",TC_brk
+	.db "header does not match ROM.",TC_end
 
 T_EXCP_E_Msu1SeekTimeout:
 	.db TC_pos
 	.dw $102
-	.db "Timeout while seeking to",TC_brk
-	.db "adress in Msu1 data-file.",TC_end
+	.db "MSU-1 data seek timed out.",TC_brk
+	.db "Check card and MSU file.",TC_end
 
 T_EXCP_E_Msu1InvalidFrameRequested:
 	.db TC_pos
@@ -470,7 +471,7 @@ T_EXCP_E_Msu1InvalidChapter:
 	.dw $102
 	.db "Video chapter ",TC_hToS
 	.dw excArgs
-	.db excArgs>>16,1,TC_brk
+	.db excArgs>>16,2,TC_brk
 	.db "is invalid.",TC_end
 
 T_EXCP_E_Msu1AudioSeekTimeout:
@@ -542,7 +543,6 @@ T_EXCP_E_BadSpriteAnimation:
 	.db " is",TC_brk
 	.db "invalid or no animation",TC_brk
 	.db "at all.",TC_end
-
 
 T_EXCP_E_AllocatedVramExceeded:
 	.db TC_pos
@@ -683,41 +683,6 @@ T_EXCP_E_ScoreTest:
 	.dw excArgs
 	.db excArgs>>16,2,TC_end
 
-T_hallOfFame:
-	.db TC_pos
-	.dw $11
-	.db " HALL OF FAME",TC_brk
-	.db TC_end
-
-T_highScore:
-	.db TC_dToS
-	.dw GLOBAL.CORE.STRING.argument.0
-	.db GLOBAL.CORE.STRING.argument.0>>16,1
-	.db ".",TC_dSub
-	.dw GLOBAL.CORE.STRING.argument.1
-	.db GLOBAL.CORE.STRING.argument.1>>16
-	.db ":",TC_dToS
-	.dw GLOBAL.CORE.STRING.argument.3
-	.db GLOBAL.CORE.STRING.argument.3>>16,2
-	.db "000",TC_brk,TC_end
-
-
-T_title:
-	.db TC_pos
-	.dw $306
-	.db "(C)1983 Cinematronics"
-	.db TC_pos
-	.dw $320
-	.db "ported by: astrobleem & d4s 2026",TC_end
-
-T_schleck:
-    .db TC_pos
-    .dw $22
-    .db "Schleck!",TC_brk
-    .db "Ich bin es wirklich."
-    .db TC_end
-
-;might not work yet
 T_EXCP_E_Msu1FrameBad:
     .db TC_pos
     .dw $102
@@ -727,33 +692,6 @@ T_EXCP_E_Msu1FrameBad:
     .db "chapter ",TC_hToS
     .dw (excArgs+2)
     .db (excArgs+2)>>16,2," is bad.",TC_end
-
-T_dreck:
-    .db TC_pos
-    .dw $22
-    .db "Ich will mich nicht waschen.",TC_brk
-    .db "Das ist schlecht für meine Flechten.",TC_brk
-    .db "Meine Laeuse sind allergisch gegen Reinigung.",TC_brk
-    .db "Auf ne Dusche oder Schaumbad kann ich gut und gern verzichten.",TC_brk
-    .db "Deutschland verdrecke!"
-    .db TC_end
-
-T_scoreEntry:
-    .db TC_pos
-    .dw $11
-    .db "Enter name:",TC_brk,TC_brk
-    .db TC_end
-
-T_scoreEntryName:
-    .db TC_pos
-    .dw $41
-    .db TC_dSub
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16
-    .db " :",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.2
-    .db GLOBAL.CORE.STRING.argument.2>>16,2
-    .db "000",TC_end
 
 T_EXCP_E_BadIrq:
     .db TC_pos
@@ -770,18 +708,6 @@ T_EXCP_E_BadIrqCallback:
     .dw $102
     .db "Registred IRQ callback is bad.",TC_end
 
-T_levelComplete:
-    .db TC_pos
-    .dw $11
-    .db "   LEVEL ",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16,1,TC_brk
-    .db "   COMPLETE",TC_brk,TC_brk
-    .db "SCORE: ",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.1
-    .db GLOBAL.CORE.STRING.argument.1>>16,2
-    .db "000",TC_end
-
 T_EXCP_E_SramBad:
     .db TC_pos
     .dw $102
@@ -793,186 +719,13 @@ T_EXCP_E_SramBad:
     .dw excArgs
     .db excArgs>>16,2,TC_end
 
-
-
-T_menu_main:
+T_pressStart:
     .db TC_pos
-    .dw $286
-    .db " ARCADE MODE",TC_brk
-    .db " BOSS RUSH",TC_brk
-    .db " OOPS,ALL TRAPS!",TC_brk
-    .db " OPTIONS",TC_end
-
-T_menu_options:
+    .dw $1CB
+    .db "PRESS START"
     .db TC_pos
-    .dw $286
-    .db " HIGH SCORES",TC_brk
-    .db " SOUND TEST",TC_brk
-    .db " SCENE SELECT",TC_end
-
-T_menu_soundtest:
-    .db TC_pos
-    .dw $289
-    .db "SOUND TEST"
-    .db TC_pos
-    .dw $2C9
-    .db "SAMPLE: ",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16,1
-    .db TC_pos
-    .dw $309
-    .db "A:PLAY  B:BACK",TC_end
-
-T_menu_levelselect:
-    .db TC_pos
-    .dw $288
-    .db "SCENE SELECT"
-    .db TC_pos
-    .dw $2C9
-    .db "SCENE: ",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16,1
-    .db TC_pos
-    .dw $2E9
-    .db TC_iSub
-    .dw GLOBAL.pauseSceneNameIdx
-    .db TC_pos
-    .dw $309
-    .db "A:START  B:BACK",TC_end
-
-T_menu_main_credits:
-    .db TC_pos
-    .dw $286
-    .db " ARCADE MODE",TC_brk
-    .db " BOSS RUSH",TC_brk
-    .db " OOPS,ALL TRAPS!",TC_brk
-    .db " OPTIONS"
-    .db TC_pos
-    .dw $35
-    .db "CREDITS: ",TC_dToS
-    .dw GLOBAL.credits
-    .db GLOBAL.credits>>16,1
-    .db TC_end
-
-T_continue:
-    .db TC_pos
-    .dw $14B
-    .db "CONTINUE?"
-    .db TC_pos
-    .dw $1CF
-    .db TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16,1
-    .db TC_pos
-    .dw $24A
-    .db "CREDITS: ",TC_dToS
-    .dw GLOBAL.credits
-    .db GLOBAL.credits>>16,1
-    .db TC_pos
-    .dw $30A
-    .db "SELECT:INSERT COIN"
-    .db TC_pos
-    .dw $32B
-    .db "START:CONTINUE"
-    .db TC_end
-
-T_sceneName.1:
-    .db "Drawbridge",TC_end
-T_sceneName.2:
-    .db "Vestibule",TC_end
-T_sceneName.3:
-    .db "Mist Room",TC_end
-T_sceneName.4:
-    .db "Bower",TC_end
-T_sceneName.5:
-    .db "Fire Room",TC_end
-T_sceneName.6:
-    .db "Throne Room",TC_end
-T_sceneName.7:
-    .db "Tilting Room",TC_end
-T_sceneName.8:
-    .db "Tentacle Room",TC_end
-T_sceneName.9:
-    .db "Breathing Door",TC_end
-T_sceneName.10:
-    .db "Giddy Goons",TC_end
-T_sceneName.11:
-    .db "Catwalk Bats",TC_end
-T_sceneName.12:
-    .db "Ye Mudmen",TC_end
-T_sceneName.13:
-    .db "Rolling Balls",TC_end
-T_sceneName.14:
-    .db "Underground River",TC_end
-T_sceneName.15:
-    .db "Flaming Ropes",TC_end
-T_sceneName.16:
-    .db "Flying Barding",TC_end
-T_sceneName.17:
-    .db "Bubbling Cauldron",TC_end
-T_sceneName.18:
-    .db "Giant Bat",TC_end
-T_sceneName.19:
-    .db "Crypt Creeps",TC_end
-T_sceneName.20:
-    .db "Drink Me Room",TC_end
-T_sceneName.21:
-    .db "Robot Knight",TC_end
-T_sceneName.22:
-    .db "Smithee",TC_end
-T_sceneName.23:
-    .db "Smithee Reversed",TC_end
-T_sceneName.24:
-    .db "Grim Reaper",TC_end
-T_sceneName.25:
-    .db "Yellow Brick Road",TC_end
-T_sceneName.26:
-    .db "Black Knight",TC_end
-T_sceneName.27:
-    .db "Lizard King",TC_end
-T_sceneName.28:
-    .db "Crime Patrol",TC_end
-T_sceneName.29:
-    .db "Attract Mode",TC_end
-T_sceneName.30:
-    .db "Elevator Shaft",TC_end
-T_sceneName.31:
-    .db "Electric Cage",TC_end
-T_sceneName.32:
-    .db "Staircase",TC_end
-
-T_pause:
-    .db TC_pos
-    .dw $0046
-    .db "====== PAUSED ======"
-    .db TC_pos
-    .dw $0081
-    .db "SCENE: ",TC_iSub
-    .dw GLOBAL.pauseSceneNameIdx
-    .db TC_pos
-    .dw $00E1
-    .db "SCORE:",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.0
-    .db GLOBAL.CORE.STRING.argument.0>>16,2
-    .db "000  LIVES:",TC_dToS
-    .dw GLOBAL.CORE.STRING.argument.1
-    .db GLOBAL.CORE.STRING.argument.1>>16,1
-    .db TC_pos
-    .dw $0121
-    .db "CREDITS:",TC_dToS
-    .dw GLOBAL.credits
-    .db GLOBAL.credits>>16,1
-    .db TC_pos
-    .dw $01A1
-    .db "------ DEBUG ------"
-    .db TC_pos
-    .dw $01E1
-    .db "CHAPTER:",TC_hToS
-    .dw GLOBAL.CORE.STRING.argument.2
-    .db GLOBAL.CORE.STRING.argument.2>>16,2
-    .db "  FRAME:",TC_hToS
-    .dw GLOBAL.currentFrame
-    .db GLOBAL.currentFrame>>16,2
+    .dw $22A
+    .db "START: PAUSE"
     .db TC_end
 
 ;used to check maximum valid string id

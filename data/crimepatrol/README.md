@@ -1,20 +1,7 @@
-# Crime Patrol Generated Content
+# Campaign data
 
-This directory is for Crime Patrol-specific generated data, separate from the transplanted Dragon's Lair sample content in `data/events/` and `data/chapters/`.
+The current build reads `hotspots.json` in file order. Keep each case contiguous. Each row carries an inclusive source frame interval, a normalized 0–100 rectangle, a score change and a failure path. The extracted branch codes are all zero. A nonzero code stops the compiler until the branch is understood.
 
-Current generator:
+[cp_campaign.py](../../tools/cp_campaign.py) builds the ROM table. [build_campaign.py](../../tools/build_campaign.py) adapts it to the input movies. [main.script](../../src/main.script) handles progression and hit tests directly. Menu screens use their own pixel coordinates.
 
-```powershell
-& C:\Users\chad\Miniconda3\python.exe `
-  E:\gh\SNES-CrimePatrol\tools\generate_crimepatrol_content.py
-```
-
-Outputs:
-
-- `menu_regions.json`
-- `hotspots.json`
-- `scene_manifest.json`
-- `event_manifest.json`
-- `events_provisional/*.xml`
-
-The XML currently uses a provisional `cp_click` event type. The parser packs rectangle data into the existing 3 argument slots, but the SNES runtime event class still needs to be implemented.
+The other manifests and provisional XML are research material from the earlier extraction tools. Running `tools/generate_crimepatrol_content.py` regenerates those files and the source records. Normal game builds do not need that step.

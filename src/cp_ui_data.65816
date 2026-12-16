@@ -1,0 +1,33 @@
+.include "src/cp_ui_data.h"
+
+.section "Crime Patrol OBJ assets" superfree
+cp.ui.tiles:
+  .incbin "build/cp-ui/tiles.bin"
+cp.ui.tiles.end:
+cp.ui.colors:
+  .incbin "build/cp-ui/palette.bin"
+cp.ui.colors.end:
+cp.ui.oam:
+  .incbin "build/cp-ui/oam.bin"
+cp.ui.oam.end:
+
+; First pixel that maps to each percentage in core/input.65816. Entry
+; 101 is the exclusive screen edge (X wraps to zero before subtracting 8).
+cp.ui.guideX:
+  .db 0
+  .define pct 1
+  .rept 100
+    .db (pct*255-127+99)/100
+    .redefine pct pct+1
+  .endr
+  .db 0
+cp.ui.guideY:
+  .db 0
+  .redefine pct 1
+  .rept 100
+    .db (pct*159-79+99)/100
+    .redefine pct pct+1
+  .endr
+  .undefine pct
+  .db 160
+.ends

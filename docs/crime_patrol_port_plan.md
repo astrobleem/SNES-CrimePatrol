@@ -1,5 +1,7 @@
 # Crime Patrol Port Plan
 
+> Historical design notes. See [the current build guide](../BUILD.md) for the playable campaign and test procedure.
+
 ## Chosen base
 
 - Primary engine: transplanted from `SNES-SuperDragonsLairArcade`

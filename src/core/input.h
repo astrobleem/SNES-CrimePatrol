@@ -13,21 +13,48 @@
   mask dw
   old dw
 .endst
-		 
+
+; One logical pointer. Both ports are sampled once per refresh.
 .ramsection "global.input" bank 0 slot 1
-  CheckJoypadMode	db
+  inputBegin ds 0
   inputDevice INSTANCEOF input INPUT.DEVICE.COUNT
-  mouseDetected     dw    ; $0001 = mouse on port 1, $0000 = joypad
-  mouseButtons      dw    ; raw button bits from auto-read (bit7=right, bit6=left)
-  mouseDeltaX       dw    ; signed 16-bit X displacement (consumed per frame)
-  mouseDeltaY       dw    ; signed 16-bit Y displacement (consumed per frame)
-  mouseSensitivity  db    ; current sensitivity (0=slow, 1=normal, 2=fast)
-  mouseOldButtons   dw    ; previous frame remapped buttons (for trigger calc)
-  pointerPixelX     dw    ; 0..255 logical pointer position
-  pointerPixelY     dw    ; 0..191 logical pointer position
-  pointerNormX      dw    ; 0..100 normalized X for Crime Patrol hit tests
-  pointerNormY      dw    ; 0..100 normalized Y for Crime Patrol hit tests
+  pointerPixelX dw      ; 0..255, relative to the video
+  pointerPixelY dw      ; 0..159, relative to the video
+  pointerNormX dw       ; 0..100 inclusive
+  pointerNormY dw
+  pointerTop dw         ; video row 0 in output scanlines
+  pointerDevice dw      ; last active control, pad=0 mouse=1 Scope=2
+  mouseDetected dw      ; mouse port 1 or 2, zero if absent
+  scopeDetected dw      ; port 2 receiver signature
+  scopeFired dw         ; current object tick contains a Scope click
+  scopeCalibrating dw   ; holding Select with the receiver connected
+
+  ; NMI state, consumed by core.input.consume before the object tick.
+  GLOBAL.pendingTrigger dw
+  livePointerX dw
+  livePointerY dw
+  livePointerDevice dw
+  clickX dw
+  clickY dw
+  clickDevice dw
+  portOne dw
+  portTwo dw
+  buttonsNow dw
+  padStep dw
+  mouseButtons dw
+  mouseDeltaX dw
+  mouseDeltaY dw
+  mouseChord dw
+  scopeLastButtons dw
+  scopeRepeat dw
+  scopeTrack dw
+  scopePending dw
+  scopeCalibratePending dw
+  scopeOffsetX dw
+  scopeOffsetY dw
+  scopeBeamX dw
+  scopeBeamY dw
+  inputEnd ds 0
 .ends
 
 .base BSL
-

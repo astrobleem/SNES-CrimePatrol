@@ -4,19 +4,30 @@
 core.input.init:
   php
   rep #$31
-  sep #$20
-  stz.w CheckJoypadMode
-  rep #$31
+  ; This WRAM section is outside the boot-time zero page clear.
+  ldx.w #inputEnd-inputBegin
+- dex
+  dex
+  stz.w inputBegin,x
+  bne -
   lda #128
-  sta.w pointerPixelX
-  lda #96
-  sta.w pointerPixelY
-  lda #50
-  sta.w pointerNormX
-  sta.w pointerNormY
-
+  sta.w livePointerX
+  lda #VIDEO.HEIGHT/2
+  sta.w livePointerY
+  sep #$20
+  lda #WRIO_JOY2_IOBIT_LATCH | WRIO_JOY1_IOBIT
+  sta.l WRIO
+  lda.l STAT78
+  and #STAT78_NTSC_PAL
+  beq +
+    lda #VIDEO.TOP.PAL
+    bra ++
++ lda #VIDEO.TOP.NTSC
+++ sta.w pointerTop
+  rep #$31
   ldx #INPUT.DEVICE.ID.0
   jsr core.input.reset
+  jsr core.input.consume
   plp
   rts
 
@@ -88,6 +99,7 @@ core.input.reset:
   rep #$31
   jsr core.input.resetMask
   stz.w inputDevice.trigger,x
+  stz.w GLOBAL.pendingTrigger
   stz.w inputDevice.old,x
   stz.w inputDevice.press,x
   plp
@@ -104,379 +116,462 @@ core.input.resetMask:
   plp
   rts
 
-core.input.refresh:
-	php
-	rep #$31
-	lda.w CheckJoypadMode
-	and #%11
-	asl a
-	tax
-	sep #$20
-	jsr (CheckJoypadModeLUT,x)
-	plp
-	rts
-
-
-CheckJoypadModeLUT:
-	.dw	CheckJoypadSinglePlayer
-	.dw CheckJoypadVoid
-	.dw CheckJoypadVoid
-	.dw CheckJoypadVoid
-	
-CheckJoypadVoid:
-	rts
-
-;fast joy1 checker. check this late in nmi so we don't have to wait for auto joypad read to finish:
-CheckJoypadSinglePlayer:
-	  lda.l HVBJOY
-	  bit #HVBJOY_AUTO_JOY_STATUS
-	  bne CheckJoypadSinglePlayer
-
-	ldx #INPUT.DEVICE.ID.0
-	jsr _checkInputDevice
-	jsr _checkMouse
-	jsr _updatePointer
-	rts
-
-_checkInputDevice:
-	rep #$30
-	jsr _getInputDevicePointer
-	lda.w inputDevice.old,x	;get last button state
-	eor #$ffff			;xor
-	sta.w inputDevice.trigger,x
-	lda.l JOY1L
-	sta.w inputDevice.press,x
-	sta.w inputDevice.old,x
-	and.w inputDevice.trigger,x	;and and only get buttons that werent pressed last frame
-	sta.w inputDevice.trigger,x	;store in joypad buffer
-	rts
-
-;----------------------------------------------------------------------
-; Mouse read routine — detect SNES Mouse on port 1, read displacement,
-; remap buttons into joypad format, manage sensitivity.
-; Entry: A=16bit, X/Y=16bit (from _checkInputDevice)
-;----------------------------------------------------------------------
-_checkMouse:
-  .ACCU 16
-  .INDEX 16
-  ; Check mouse ID nibble from auto-read (bits 3-0 of JOY1L)
-  lda.l JOY1L
-  and #$000F
-  cmp #$0001
-  beq _cm.isMouse
-
-  ; No mouse — clear state
-  stz.w mouseDetected
-  stz.w mouseDeltaX
-  stz.w mouseDeltaY
-  stz.w mouseButtons
-  stz.w mouseOldButtons
+; Deliver an immutable pointer/button snapshot to the object loop. A tap
+; followed by movement during a delayed tick must use the tap's coordinates.
+core.input.consume:
+  rep #$31
+  lda.w inputDevice.old
+  sta.w inputDevice.press
+  stz.w scopeFired
+  lda.w GLOBAL.pendingTrigger
+  trb.w GLOBAL.pendingTrigger
+  sta.w inputDevice.trigger
+  bit #JOY_BUTTON_A
+  beq _livePosition
+    lda.w clickX
+    sta.w pointerPixelX
+    lda.w clickY
+    sta.w pointerPixelY
+    lda.w clickDevice
+    cmp #2
+    bne _publishPointer
+      inc.w scopeFired
+    bra _publishPointer
+_livePosition:
+  lda.w livePointerX
+  sta.w pointerPixelX
+  lda.w livePointerY
+  sta.w pointerPixelY
+  lda.w livePointerDevice
+_publishPointer:
+  sta.w pointerDevice
+  ldx.w pointerPixelX
+  lda.l cpNormX,x
+  and #$ff
+  sta.w pointerNormX
+  ldx.w pointerPixelY
+  lda.l cpNormY,x
+  and #$ff
+  sta.w pointerNormY
   rts
 
-_cm.isMouse:
-  ;--- Read displacement (bits 17-32 via $4016) ---
-  ; MUST happen before any $4016 writes (sensitivity strobe)
-  rep #$20
-  .ACCU 16
-  stz.w mouseDeltaY             ; zero high bytes for later 16-bit read
-  stz.w mouseDeltaX
+; MSU DMA can span the time of the automatic controller read. Use one
+; manual latch for both ports after DMA, including the extra mouse bits.
+; A second latch would consume the Scope's pulse or lose mouse movement.
+core.input.refresh:
+  php
+  rep #$31
   sep #$20
-  .ACCU 8
+  lda #JOYSER0_LATCH
+  sta.l JOYSER0
+  ldx #8
+- dex
+  bne -
+  lda #0
+  sta.l JOYSER0
+  ldx #4
+- dex
+  bne -
+  ldx #8
+- lda.l JOYSER0
+  lsr a
+  rol.w portOne&$ffff+1
+  lda.l JOYSER1
+  lsr a
+  rol.w portTwo&$ffff+1
+  dex
+  bne -
+  ldx #8
+- lda.l JOYSER0
+  lsr a
+  rol.w portOne
+  lda.l JOYSER1
+  lsr a
+  rol.w portTwo
+  dex
+  bne -
 
-  ; Read Y displacement (8 serial bits: direction + 7-bit magnitude)
+  rep #$31
+  stz.w buttonsNow
+  stz.w mouseDetected
+  lda.w portOne
+  jsr _checkPort
+  lda.w portTwo
+  jsr _checkPort
+  jsr _movePad
+  jsr _readMouse
+  jsr _readScope
+
+  ; Collect edges during slow object ticks without releasing held buttons.
+  lda.w inputDevice.old
+  eor #$ffff
+  and.w buttonsNow
+  bit #JOY_BUTTON_A
+  beq _saveEdges
+    pha
+    lda.w GLOBAL.pendingTrigger
+    bit #JOY_BUTTON_A
+    bne _alreadyPending
+      ldx.w livePointerX
+      stx.w clickX
+      ldx.w livePointerY
+      stx.w clickY
+      ldx.w livePointerDevice
+      stx.w clickDevice
+_alreadyPending:
+    pla
+_saveEdges:
+  ora.w GLOBAL.pendingTrigger
+  sta.w GLOBAL.pendingTrigger
+  lda.w buttonsNow
+  sta.w inputDevice.old
+  plp
+  rts
+
+; Standard pads end with 0000. Do not interpret peripheral IDs as buttons.
+_checkPort:
+  bit #$000f
+  bne +
+    tsb.w buttonsNow
++ rts
+
+_movePad:
+  lda.w buttonsNow
+  bit #JOY_DIR_UP | JOY_DIR_DOWN | JOY_DIR_LEFT | JOY_DIR_RIGHT | JOY_BUTTON_A | JOY_BUTTON_B
+  bne +
+    rts
++ stz.w livePointerDevice
+  ldx #3
+  bit #JOY_BUTTON_Y
+  beq +
+    ldx #1
++ stx.w padStep
+  bit #JOY_DIR_LEFT
+  beq +
+    lda.w livePointerX
+    sec
+    sbc.w padStep
+    sta.w livePointerX
++ lda.w buttonsNow
+  bit #JOY_DIR_RIGHT
+  beq +
+    lda.w livePointerX
+    clc
+    adc.w padStep
+    sta.w livePointerX
++ lda.w buttonsNow
+  bit #JOY_DIR_UP
+  beq +
+    lda.w livePointerY
+    sec
+    sbc.w padStep
+    sta.w livePointerY
++ lda.w buttonsNow
+  bit #JOY_DIR_DOWN
+  beq _clampPointer
+    lda.w livePointerY
+    clc
+    adc.w padStep
+    sta.w livePointerY
+
+_clampPointer:
+  lda.w livePointerX
+  bpl +
+    stz.w livePointerX
+    bra ++
++ cmp #256
+  bcc ++
+    lda #255
+    sta.w livePointerX
+++ lda.w livePointerY
+  bpl +
+    stz.w livePointerY
+    rts
++ cmp #VIDEO.HEIGHT
+  bcc +
+    lda #VIDEO.HEIGHT-1
+    sta.w livePointerY
++ rts
+
+; Mouse report is 00000000 RLss0001 Y X. Respect the mouse's selected
+; sensitivity: clocking while latched would disturb every other peripheral.
+_readMouse:
+  ldx #0
+  lda.w portOne
+  and #$ff0f
+  cmp #1
+  beq _mouseFound
+    inx
+    lda.w portTwo
+    and #$ff0f
+    cmp #1
+    beq _mouseFound
+      stz.w mouseChord
+      rts
+_mouseFound:
+  txa
+  inc a
+  sta.w mouseDetected
+  lda.w portOne
+  cpx #0
+  beq +
+    lda.w portTwo
++ and #$c0
+  sta.w mouseButtons
+  jsr _mouseByte
+  sta.w mouseDeltaY
+  jsr _mouseByte
+  sta.w mouseDeltaX
+  ora.w mouseDeltaY
+  ora.w mouseButtons
+  bne +
+    stz.w mouseChord
+    rts
++ lda #1
+  sta.w livePointerDevice
+  lda.w mouseDeltaX
+  clc
+  adc.w livePointerX
+  sta.w livePointerX
+  lda.w mouseDeltaY
+  clc
+  adc.w livePointerY
+  sta.w livePointerY
+  jsr _clampPointer
+
+  lda.w mouseButtons
+  bne +
+    stz.w mouseChord
+    rts
++ cmp #$c0
+  bne +
+    lda #JOY_BUTTON_START
+    sta.w mouseChord
+    tsb.w buttonsNow
+    rts
++ ldx.w mouseChord
+  bne _mouseDone             ; suppress one remaining button on chord release
+  cmp #$40
+  bne +
+    lda #JOY_BUTTON_A
+    bra ++
++ lda #JOY_BUTTON_B
+++ tsb.w buttonsNow
+_mouseDone:
+  rts
+
+; Read a sign/magnitude byte, preserving enough time between clocks for
+; both original and optical mice. Negative zero is zero.
+_mouseByte:
+  sep #$20
   ldy #8
   lda #0
-_cm.readY:
-  pha
-  lda.l JOYSER0
-  lsr a                         ; serial bit 0 -> carry
-  pla
-  rol a                         ; carry -> result
-  dey
-  bne _cm.readY
-  sta.w mouseDeltaY             ; 8-bit store (high byte already zeroed)
-
-  ; Read X displacement (8 serial bits)
-  ldy #8
-  lda #0
-_cm.readX:
-  pha
-  lda.l JOYSER0
+- pha
+  lda.l JOYSER0,x
   lsr a
   pla
   rol a
   dey
-  bne _cm.readX
-  sta.w mouseDeltaX             ; 8-bit store
-
-  ;--- Convert sign+magnitude to signed 16-bit ---
+  bne -
   rep #$20
-  .ACCU 16
+  and #$ff
+  bit #$80
+  beq +
+    eor #$ff7f
+    inc a
++ rts
 
-  ; Y delta: direction 1=up(negative), 0=down(positive)
-  lda.w mouseDeltaY
-  bit #$0080
-  beq _cm.yPos
-  and #$007F
-  beq _cm.yDone                 ; zero magnitude, skip negation
-  eor #$FFFF
-  inc a                         ; two's complement negate
-  bra _cm.yDone
-_cm.yPos:
-  .ACCU 16
-  and #$007F
-_cm.yDone:
-  .ACCU 16
-  sta.w mouseDeltaY
-
-  ; X delta: direction 1=left(negative), 0=right(positive)
-  lda.w mouseDeltaX
-  bit #$0080
-  beq _cm.xPos
-  and #$007F
-  beq _cm.xDone
-  eor #$FFFF
-  inc a
-  bra _cm.xDone
-_cm.xPos:
-  .ACCU 16
-  and #$007F
-_cm.xDone:
-  .ACCU 16
-  sta.w mouseDeltaX
-
-  ;--- Extract and remap buttons ---
-  ; JOY1L bit 7 = right button, bit 6 = left button
-  lda.l JOY1L
-  and #$00C0
-  sta.w mouseButtons
-
-  ; Remap: left($0040) -> JOY_BUTTON_A($0080), right($0080) -> JOY_BUTTON_B($8000)
-  ldx #0
-  bit #$0040                    ; left button? (bit doesn't modify A)
-  beq _cm.noLeft
-  ldx #JOY_BUTTON_A
-_cm.noLeft:
-  lda.w mouseButtons
-  bit #$0080                    ; right button?
-  beq _cm.noRight
-  txa
-  ora #JOY_BUTTON_B
-  tax
-_cm.noRight:
-  ; Store remapped buttons and compute trigger
-  stx.w inputDevice.press
-  txa
-  pha                           ; save current remapped buttons
-  lda.w mouseOldButtons
-  eor #$FFFF
-  and 1,s                       ; ~old & current = newly pressed
-  sta.w inputDevice.trigger
-  pla
-  sta.w mouseOldButtons         ; save for next frame
-  sta.w inputDevice.old         ; sync
-
-  ;--- Sensitivity handling ---
-  lda.w mouseDetected
-  bne _cm.wasDetected
-
-  ; First detection — mark active, cycle sensitivity once (required by Nintendo)
-  lda #$0001
-  sta.w mouseDetected
-  bra _cm.cycleSens
-
-_cm.wasDetected:
-  .ACCU 16
-  ; Check if sensitivity is already 1 (normal)
-  lda.l JOY1L
-  and #$0030                    ; bits 5-4 = sensitivity
-  cmp #$0010                    ; sensitivity == 1?
-  beq _cm.done
-
-_cm.cycleSens:
-  .ACCU 16
-  ; Cycle sensitivity: STB=1, CLK, STB=0
+; Read the external counter latch only once per refresh. STAT78 also resets
+; the two low/high read toggles. Ignore unrelated latches and noisy reports.
+_readScope:
+  stz.w scopeDetected
+  stz.w scopeCalibrating
   sep #$20
-  .ACCU 8
-  lda #$01
-  sta.l JOYSER0                 ; STB=1
-  lda.l JOYSER0                 ; CLK while STB=1 -> increments sensitivity
-  lda #$00
-  sta.l JOYSER0                 ; STB=0
+  lda.l STAT78
+  and #STAT78_EXT_LATCH
   rep #$20
-  .ACCU 16
-
-_cm.done:
-  .ACCU 16
+  and #$ff
+  tay
+  lda.w portTwo
+  and #$0cff
+  cmp #$00ff
+  beq _scopeFound
+    stz.w scopeLastButtons
+    stz.w scopePending
+    stz.w scopeTrack
+    stz.w scopeRepeat
+    rts
+_scopeFound:
+  inc.w scopeDetected
+  lda.w buttonsNow
+  bit #JOY_BUTTON_SELECT
+  beq +
+    inc.w scopeCalibrating
++ lda.w portTwo
+  bit #$0100                    ; receiver noise cancels any pending click
+  beq +
+    stz.w scopePending
+    stz.w scopeTrack
+    rts
++ and #$1000                    ; Scope Pause equals joypad Start
+  tsb.w buttonsNow
+  lda.w portTwo
+  bit #$4000                    ; Cursor requests tracking, never a click
+  beq +
+    lda #6
+    sta.w scopeTrack
++ lda.w scopeRepeat
+  beq +
+    dec.w scopeRepeat
++ lda.w portTwo
+  bpl _scopeReleased
+  ; The trigger is a pulse on real receivers and may be held in emulators.
+  lda.w scopeLastButtons
+  bpl _scopePressed
+  lda.w portTwo
+  bit #$2000
+  beq _scopeReleased
+  lda.w scopeRepeat
+  bne _scopeReleased
+_scopePressed:
+  lda #6
+  sta.w scopeRepeat
+  sta.w scopePending
+  lda.w scopeCalibrating
+  sta.w scopeCalibratePending
+_scopeReleased:
+  lda.w portTwo
+  sta.w scopeLastButtons
+  bit #$0200                    ; null report / off-screen
+  bne _scopeOffscreen
+  cpy #0
+  bne _scopeFresh
+  ; The asynchronous raster pulse can arrive after the trigger report.
+  ; Never fall back to a stale position. Give it a full receiver cycle.
+  lda.w scopeTrack
+  beq +
+    dec.w scopeTrack
++ lda.w scopePending
+  beq _scopeIdle
+    dec.w scopePending
+    bne _scopeIdle
+    bra _scopeReload
+_scopeOffscreen:
+  stz.w scopeTrack
+  lda.w scopePending
+  beq _scopeIdle
+  stz.w scopePending
+_scopeReload:
+  lda.w scopeCalibratePending
+  bne _scopeIdle
+  lda #2
+  sta.w livePointerDevice
+  lda #JOY_BUTTON_B
+  tsb.w buttonsNow
+_scopeIdle:
   rts
 
-_updatePointer:
-  .ACCU 16
-  .INDEX 16
-  lda.w mouseDetected
-  beq _ptr.fromJoypad
+_scopeFresh:
+  lda.w scopePending
+  bne +
+  lda.w scopeTrack
+  beq _scopeIdle
+    dec.w scopeTrack
+    lda.w buttonsNow
+    bit #JOY_BUTTON_A | JOY_BUTTON_B
+    bne _scopeIdle
++ sep #$20
+  lda.l OPHCT
+  sta.w scopeBeamX
+  lda.l OPHCT
+  and #1
+  sta.w scopeBeamX&$ffff+1
+  lda.l OPVCT
+  sta.w scopeBeamY
+  lda.l OPVCT
+  and #1
+  sta.w scopeBeamY&$ffff+1
+  rep #$31
 
-  ; Mouse path: accumulate signed displacement directly.
-  lda.w pointerPixelX
-  clc
-  adc.w mouseDeltaX
-  jsr _clampPointerX
-  sta.w pointerPixelX
+  ; SNES raster origin is 40 dots before x=0, scanline 1 is the first
+  ; rendered row. Remove the same top border as the FMV mask.
+  lda.w scopeBeamX
+  sec
+  sbc #40
+  sta.w scopeBeamX
+  lda.w scopeBeamY
+  sec
+  sbc #1
+  sec
+  sbc.w pointerTop
+  sta.w scopeBeamY
 
-  lda.w pointerPixelY
-  clc
-  adc.w mouseDeltaY
-  jsr _clampPointerY
-  sta.w pointerPixelY
-  bra _ptr.normalize
-
-_ptr.fromJoypad:
-  lda.w inputDevice.press
-  bit #JOY_DIR_LEFT
-  beq _ptr.noLeft
-    lda.w pointerPixelX
-    sec
-    sbc #2
-    jsr _clampPointerX
-    sta.w pointerPixelX
-_ptr.noLeft:
-  lda.w inputDevice.press
-  bit #JOY_DIR_RIGHT
-  beq _ptr.noRight
-    lda.w pointerPixelX
-    clc
-    adc #2
-    jsr _clampPointerX
-    sta.w pointerPixelX
-_ptr.noRight:
-  lda.w inputDevice.press
-  bit #JOY_DIR_UP
-  beq _ptr.noUp
-    lda.w pointerPixelY
-    sec
-    sbc #2
-    jsr _clampPointerY
-    sta.w pointerPixelY
-_ptr.noUp:
-  lda.w inputDevice.press
-  bit #JOY_DIR_DOWN
-  beq _ptr.normalize
-    lda.w pointerPixelY
-    clc
-    adc #2
-    jsr _clampPointerY
-    sta.w pointerPixelY
-
-_ptr.normalize:
-  jsr _updatePointerNorm
-  rts
-
-_clampPointerX:
-  .ACCU 16
-  bmi _ptrX.low
+  lda.w scopePending
+  beq _scopePosition
+  lda.w scopeCalibratePending
+  beq _scopePosition
+  ; Select + trigger at the marker sets relative offsets until reset.
+  ; Keep the old calibration if the measurement falls in a border.
+  stz.w scopePending
+  lda.w scopeBeamX
   cmp #256
-  bcc _ptrX.ok
-  lda #255
-  rts
-_ptrX.low:
-  lda #0
-_ptrX.ok:
-  rts
+  bcs _scopeOutside
+  lda.w scopeBeamY
+  cmp #VIDEO.HEIGHT
+  bcs _scopeOutside
+  lda #128
+  sec
+  sbc.w scopeBeamX
+  sta.w scopeOffsetX
+  lda #VIDEO.HEIGHT/2
+  sec
+  sbc.w scopeBeamY
+  sta.w scopeOffsetY
 
-_clampPointerY:
-  .ACCU 16
-  bmi _ptrY.low
-  cmp #192
-  bcc _ptrY.ok
-  lda #191
-  rts
-_ptrY.low:
-  lda #0
-_ptrY.ok:
-  rts
-
-_updatePointerNorm:
-  .ACCU 16
-  .INDEX 16
-  ; round(pointerPixelX * 100 / 255)
-  sep #$20
-  lda.w pointerPixelX
-  sta.l WRMPYA
-  lda #100
-  sta.l WRMPYB
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  rep #$20
-  lda.l RDMPYL
+_scopePosition:
+  lda.w scopeBeamX
   clc
-  adc #127
-  sta.l WRDIVL
-  sep #$20
-  lda #255
-  sta.l WRDIVB
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  rep #$20
-  lda.l RDDIVL
-  cmp #101
-  bcc _normX.ok
-  lda #100
-_normX.ok:
-  sta.w pointerNormX
-
-  ; round(pointerPixelY * 100 / 191)
-  sep #$20
-  lda.w pointerPixelY
-  sta.l WRMPYA
-  lda #100
-  sta.l WRMPYB
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  rep #$20
-  lda.l RDMPYL
+  adc.w scopeOffsetX
+  cmp #256
+  bcs _scopeOutside
+  tax
+  lda.w scopeBeamY
   clc
-  adc #95
-  sta.l WRDIVL
-  sep #$20
-  lda #191
-  sta.l WRDIVB
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  nop
-  rep #$20
-  lda.l RDDIVL
-  cmp #101
-  bcc _normY.ok
-  lda #100
-_normY.ok:
-  sta.w pointerNormY
-  rts
-
+  adc.w scopeOffsetY
+  cmp #VIDEO.HEIGHT
+  bcs _scopeOutside
+  stx.w livePointerX
+  sta.w livePointerY
+  lda #2
+  sta.w livePointerDevice
+  lda.w scopePending
+  beq +
+    stz.w scopePending
+    lda #JOY_BUTTON_A
+    tsb.w buttonsNow
++ rts
+_scopeOutside:
+  jmp _scopeOffscreen
 .ends
 
-;----------------------------------------------------------------------
-; Mouse BIOS ID string (required by emulators and BIOS detection)
-;----------------------------------------------------------------------
+; Rounded percentages, without touching the CPU multiplier/divider from
+; an interrupt or distorting the shorter vertical axis.
+.section "pointer percentages" superfree
+cpNormX:
+  .define px 0
+  .rept 256
+    .db (px*100+127)/255
+    .redefine px px+1
+  .endr
+cpNormY:
+  .redefine px 0
+  .rept VIDEO.HEIGHT
+    .db (px*100+79)/159
+    .redefine px px+1
+  .endr
+  .undefine px
+.ends
+
 .section "MouseBiosString" superfree
   .db "START OF MOUSE BIOS"
 .ends
-

@@ -84,7 +84,7 @@ OopObjRam ds $1800
 OopObjRamEnd ds 0
 .ends
 
-;spit out globally unique obj-ids. order does not matter. reason for this hack is that wla dx is unable to calculate global count
+;spit out globally unique obj-ids
 .enum 0 export
 OBJID.abstract.Iterator db
 OBJID.abstract.Sort db
@@ -101,47 +101,11 @@ OBJID.Unit_test db
 OBJID.Test_object db
 OBJID.Iterator_test db
 OBJID.Background.framebuffer db
-OBJID.abstract.Event db
-OBJID.Event.chapter db
-OBJID.Event.start_alive db
-OBJID.Event.start_dead db
-OBJID.Event.enter_room db
-OBJID.Event.enter_room_left db
-OBJID.Event.enter_room_right db
-OBJID.Event.enter_room_up db
-OBJID.Event.enter_room_down db
-OBJID.Event.enter_room_upleft db
-OBJID.Event.exit_room db
-OBJID.Event.game_over db
-OBJID.Event.direction_generic db
-OBJID.Event.cp_click db
-OBJID.Event.checkpoint db
-;OBJID.Zero db
-OBJID.Right_arrow db
-OBJID.Left_arrow db
-OBJID.Up_arrow db
-OBJID.Down_arrow db
-OBJID.Sword_icon db
-OBJID.Shield_icon db
-OBJID.Sprite.cp_cursor db
-;OBJID.Dashboard db
 OBJID.VideoMask db
 OBJID.Background.generic db
 OBJID.Brightness db
-OBJID.Player db
-OBJID.Pause db
-OBJID.LogoZoom db
-;OBJID.Persistency db
-OBJID.Score db
 OBJID.Background.textlayer.8x8 db
-OBJID.Background.textlayer.16x16 db
-OBJID.Sprite.super db
 OBJID.Palette.rotate db
-OBJID.Player.nameInput db
-OBJID.Sprite.life_dirk db
-OBJID.Sprite.life_counter db
-OBJID.Sprite.score db
-OBJID.Sprite.bang db
 MAXOBJID	ds 0
 .ende
 
@@ -170,42 +134,9 @@ OopClassLut:
 	PTRLONG OopClassLut Test_object.CLS
 	PTRLONG OopClassLut Iterator_test.CLS
 	PTRLONG OopClassLut Background.framebuffer.CLS
-    PTRLONG OopClassLut abstract.Event.CLS
-    PTRLONG OopClassLut Event.chapter.CLS
-    PTRLONG OopClassLut Event.start_alive.CLS
-    PTRLONG OopClassLut Event.start_dead.CLS
-    PTRLONG OopClassLut Event.enter_room.CLS
-    PTRLONG OopClassLut Event.enter_room_left.CLS
-    PTRLONG OopClassLut Event.enter_room_right.CLS
-    PTRLONG OopClassLut Event.enter_room_up.CLS
-    PTRLONG OopClassLut Event.enter_room_down.CLS
-    PTRLONG OopClassLut Event.enter_room_upleft.CLS
-    PTRLONG OopClassLut Event.exit_room.CLS
-    PTRLONG OopClassLut Event.game_over.CLS
-    PTRLONG OopClassLut Event.direction_generic.CLS
-    PTRLONG OopClassLut Event.cp_click.CLS
-    PTRLONG OopClassLut Event.checkpoint.CLS
-        PTRLONG OopClassLut Right_arrow.CLS
-        PTRLONG OopClassLut Left_arrow.CLS
-        PTRLONG OopClassLut Up_arrow.CLS
-        PTRLONG OopClassLut Down_arrow.CLS
-        PTRLONG OopClassLut Sword_icon.CLS
-        PTRLONG OopClassLut Shield_icon.CLS
-        PTRLONG OopClassLut Sprite.cp_cursor.CLS
-        PTRLONG OopClassLut VideoMask.CLS
-        PTRLONG OopClassLut Background.generic.CLS
-        PTRLONG OopClassLut Brightness.CLS
-        PTRLONG OopClassLut Player.CLS
-        PTRLONG OopClassLut Pause.CLS
-        PTRLONG OopClassLut LogoZoom.CLS
-        PTRLONG OopClassLut Score.CLS
-        PTRLONG OopClassLut Background.textlayer.8x8.CLS
-        PTRLONG OopClassLut Background.textlayer.16x16.CLS
-        PTRLONG OopClassLut Sprite.super.CLS
-        PTRLONG OopClassLut Palette.rotate.CLS
-        PTRLONG OopClassLut Player.nameInput.CLS
-        PTRLONG OopClassLut Sprite.life_dirk.CLS
-	PTRLONG OopClassLut Sprite.life_counter.CLS
-	PTRLONG OopClassLut Sprite.score.CLS
-	PTRLONG OopClassLut Sprite.bang.CLS
+	PTRLONG OopClassLut VideoMask.CLS
+	PTRLONG OopClassLut Background.generic.CLS
+	PTRLONG OopClassLut Brightness.CLS
+	PTRLONG OopClassLut Background.textlayer.8x8.CLS
+	PTRLONG OopClassLut Palette.rotate.CLS
 .ends

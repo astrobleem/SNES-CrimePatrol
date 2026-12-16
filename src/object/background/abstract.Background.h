@@ -15,7 +15,7 @@
 zpLen ds 0
 .ende
 
-;object class static flags, default properties and zero page 
+;object class static flags, default properties and zero page
 .define CLASS.FLAGS OBJECT.FLAGS.Present
 .define CLASS.PROPERTIES 0
 .define CLASS.ZP_LENGTH zpLen
@@ -65,28 +65,9 @@ TILES.SHIFT.LUT:
   .dw 12
 .ends
 
+;empty — video player has no background animations
 .Section "BackgroundAnimationLUT" superfree
 BackgroundAnimationLUT:
-  PTRLONG BackgroundAnimationLUT BG.msu1
-  PTRLONG BackgroundAnimationLUT BG.titlescreen
-  PTRLONG BackgroundAnimationLUT BG.logo
-  PTRLONG BackgroundAnimationLUT BG.hiscore
-  PTRLONG BackgroundAnimationLUT BG.scoreentry
-  PTRLONG BackgroundAnimationLUT BG.hud
-  PTRLONG BackgroundAnimationLUT BG.levelcomplete.0
-  PTRLONG BackgroundAnimationLUT BG.levelcomplete.1
-  PTRLONG BackgroundAnimationLUT BG.levelcomplete.2
-  PTRLONG BackgroundAnimationLUT BG.losers
-
+  .dw 0
 .ends
-  BG_ANIMATION msu1 gfx_bg
-  BG_ANIMATION titlescreen gfx_bg
-  BG_ANIMATION logo gfx_bg
-  BG_ANIMATION hiscore gfx_bg
-  BG_ANIMATION scoreentry gfx_bg
-  BG_ANIMATION hud gfx_directcolor
-  BG_ANIMATION levelcomplete.0 gfx_bg
-  BG_ANIMATION levelcomplete.1 gfx_bg
-  BG_ANIMATION levelcomplete.2 gfx_bg
-  BG_ANIMATION losers gfx_bg
 

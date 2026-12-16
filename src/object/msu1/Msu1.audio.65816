@@ -3,7 +3,7 @@
 * 
 * useful if only msu1 audio required (doesnt allocate any memory)
 */
-.include "src/object/msu1/msu1.audio.h"
+.include "src/object/msu1/Msu1.audio.h"
 .section "msu1.audio"
 
   METHOD init
@@ -166,7 +166,7 @@ _msu1SetAdressTimeout:
 
 
 /**
-* stops audio track, trigger error if hardware is not responding.
+* Mute and stop. Carry clear if the hardware never became ready.
 *
 */
 _stopAudioTrack:
@@ -175,7 +175,7 @@ _stopAudioTrack:
   sep #$20
   stz.b this.audioPlaying
 
-  ;set volume
+  stz.b this.audioReady
   lda.b #MSU_VOLUME_MUTE
   sta.l MSU_VOLUME
 
@@ -184,16 +184,11 @@ _stopAudioTrack:
   sta.l MSU_TRACK	;necessary because audio busy flag is set by default(for whatever reason)
   sta.l MSU_TRACK+1
   sta.l MSU_CONTROL
-  jsr _waitAudioBusy
-
   plp
-  rts
-
+  jmp _waitAudioBusy
 
 /**
-* play audio track, trigger error if track is non-existant/hardware is not responding. Stops any playing track
-*
-* @param a int,8bit	track to play
+* Play the requested 16-bit track. Leave missing or stalled audio muted.
 */
   METHOD playAudio
   php
@@ -201,61 +196,60 @@ _stopAudioTrack:
   sta.b this.currentTrack
   sep #$20
 
-  jsr _stopAudioTrack
-
-  lda.b #TRUE
-  sta.b this.audioPlaying
-
-  ;set volume
-  lda.b #MSU_VOLUME_FULL
+  ; A high-byte write opens a PCM file. Mute first, then select exactly
+  ; the requested track instead of opening track zero for every branch.
+  stz.b this.audioReady
+  stz.b this.audioPlaying
+  lda.b #MSU_VOLUME_MUTE
   sta.l MSU_VOLUME
-
-  ;set track
+  lda.b #0
+  sta.l MSU_CONTROL
   lda.b this.currentTrack
   sta.l MSU_TRACK
   lda.b this.currentTrack+1
   sta.l MSU_TRACK+1
   jsr _waitAudioBusy
-
-  ;start playing track
-  lda.b #MSU_CONTROL_PLAY
-  sta.l MSU_CONTROL
-  jsr _waitAudioBusy
-
-  ;check if error occured while seeking to audio track
+  bcc _msu1playAudioError
   lda.l MSU_STATUS
   and.b #MSU_STATUS_AUDIO_ERROR
   bne _msu1playAudioError
 
-  plp
-  rts
+  lda.b #MSU_CONTROL_PLAY
+  sta.l MSU_CONTROL
+  jsr _waitAudioBusy
+  bcc _msu1playAudioError
+  lda.l MSU_STATUS
+  and.b #MSU_STATUS_AUDIO_ERROR
+  bne _msu1playAudioError
 
-_msu1playAudioTimeout:
-  pei (this.currentTrack)
-  TRIGGER_ERROR E_Msu1AudioSeekTimeout
-
-  plp
-  rts
-
+  ;Only enable output after a successful start (also prevents a DC click).
+  lda.b #TRUE
+  sta.b this.audioReady
+  sta.b this.audioPlaying
+  lda.b #MSU_VOLUME_FULL
+  sta.l MSU_VOLUME
 _msu1playAudioError:
-  ;audio track not found, gracefully skip
   plp
   rts
 
 _waitAudioBusy:
+  ;NMI can be disabled here. Bound the polling loop independently of the
+  ;frame counter and allow video/menu playback to continue without audio.
   php
-  rep #$31
+  rep #$10
   sep #$20
   ldx.w #MSU1_SEEK_TIMEOUT
-
--	dex
-	lda.l MSU_STATUS
-	and.b #MSU_STATUS_AUDIO_BUSY
-	bne -
-
+- lda.l MSU_STATUS
+  and.b #MSU_STATUS_AUDIO_BUSY
+  beq +
+  dex
+  bne -
   plp
+  clc
   rts
-
++ plp
+  sec
+  rts
 
 /**
 * pause video playback
@@ -282,6 +276,8 @@ _waitAudioBusy:
   METHOD resume
   php
   sep #$20
+  lda.b this.audioReady
+  beq +
   lda.b #TRUE
   sta.b this.audioPlaying
 
@@ -293,7 +289,7 @@ _waitAudioBusy:
   lda.b #MSU_CONTROL_PLAY
   sta.l MSU_CONTROL
 
-  plp
++ plp
   rts
 
 /**
@@ -315,5 +311,4 @@ _waitAudioBusy:
 
 
   CLASS Msu1.audio playAudio stop pause resume isDone
-.ends	
-	
+.ends
