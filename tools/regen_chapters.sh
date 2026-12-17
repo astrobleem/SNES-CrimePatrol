@@ -1,6 +1,6 @@
 #!/bin/bash
 # Regenerate chapter include files from XML events
-cd /mnt/e/gh/SNES-SuperDragonsLairArcade
+cd -- "${DRAGONS_LAIR_ROOT:?Set DRAGONS_LAIR_ROOT to the legacy project checkout}" || exit 1
 
 # Clear stale includes
 rm -f data/chapters/chapter.include data/chapters/chapter_data.include

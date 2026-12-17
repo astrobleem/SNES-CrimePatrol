@@ -2,7 +2,15 @@
 
 A playable MSU-1 campaign for a controller, SNES Mouse or Super Scope. Pick three cases in each of four ranks, play through 124 timed encounters, and clear Delta to finish. The six-round training course has no life penalty.
 
-## Play on Windows or an MSU-1 cartridge
+## Download the ROM
+
+[**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/releases/latest/download/CrimePatrol.sfc) · [Release notes](https://github.com/astrobleem/SNES-CrimePatrol/releases/latest)
+
+The release is the ROM only. It does not include the arcade video or audio. For the full campaign, use the converter below with your own source media and keep the `.sfc`, `.msu`, and `.pcm` files it produces together. The converter writes a ROM with timings for that particular media set.
+
+The campaign and SNES Mouse were tested on a real Super Nintendo with an FXPak Pro. The Super Scope receiver was detected, but firing was not verified in that session.
+
+## Convert the movies and play
 
 Use Python 3.10 or newer with pip, FFmpeg and FFprobe. The launchers use your existing NumPy and Pillow packages or install them in a local virtual environment. A compiled ROM is included in `prebuilt` so Windows conversion works without WSL or an assembler.
 
@@ -32,4 +40,4 @@ This SNES version uses the project's [124 extracted records](data/crimepatrol/ho
 
 The converter uses local media only. No commercial movies or converted soundtracks are included. Missing failure videos use a brief retry screen. Check `campaign.json` for the exact sources, missing clips and output timings. The known disc listing lacks `Delta/Nuclear Plant/death16.mpg` and `death21.mpg`.
 
-The player derives from the Super Dragon's Lair Arcade and SNES-VideoPlayer codebases. The input work began with SNES-SuperMonkeyIsland. See [build details and tests](BUILD.md) and the [hardware checklist](QUICKREF.md).
+See [build details and tests](BUILD.md) and the [hardware checklist](QUICKREF.md).

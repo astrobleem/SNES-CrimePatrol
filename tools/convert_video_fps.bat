@@ -4,8 +4,13 @@ REM This ensures video timing aligns with the XML chapter event timings
 
 setlocal
 
-set "SCRIPT_DIR=%~dp0"
-set "PROJECT_ROOT=%SCRIPT_DIR%.."
+REM Legacy Dragon's Lair helper. Set a separate checkout (Windows path) explicitly.
+if not defined DRAGONS_LAIR_ROOT (
+    echo ERROR: Set DRAGONS_LAIR_ROOT to a Dragon's Lair checkout.
+    exit /b 1
+)
+
+set "PROJECT_ROOT=%DRAGONS_LAIR_ROOT%"
 set "INPUT=%PROJECT_ROOT%\data\videos\dl_arcade.mp4"
 set "OUTPUT=%PROJECT_ROOT%\data\videos\dl_arcade_23976.mp4"
 set "BACKUP=%PROJECT_ROOT%\data\videos\dl_arcade_29.97fps_backup.mp4"
@@ -38,7 +43,7 @@ if exist "%OUTPUT%" (
 )
 
 echo Step 1/3: Converting video...
-wsl bash -c "cd /mnt/e/gh/SNES-SuperDragonsLairArcade && ffmpeg -i data/videos/dl_arcade.mp4 -r 24000/1001 -c:v libx264 -preset slow -crf 18 -c:a copy data/videos/dl_arcade_23976.mp4"
+wsl --cd "%DRAGONS_LAIR_ROOT%" bash -c "ffmpeg -i data/videos/dl_arcade.mp4 -r 24000/1001 -c:v libx264 -preset slow -crf 18 -c:a copy data/videos/dl_arcade_23976.mp4"
 
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Conversion failed!
@@ -48,7 +53,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo Step 2/3: Verifying output...
-for /f "delims=" %%i in ('wsl bash -c "cd /mnt/e/gh/SNES-SuperDragonsLairArcade && ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 data/videos/dl_arcade_23976.mp4"') do set NEW_FPS=%%i
+for /f "delims=" %%i in ('wsl --cd "%DRAGONS_LAIR_ROOT%" bash -c "ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 data/videos/dl_arcade_23976.mp4"') do set NEW_FPS=%%i
 echo New frame rate: %NEW_FPS%
 
 if not "%NEW_FPS%"=="24000/1001" (

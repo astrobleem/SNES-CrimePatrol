@@ -1,7 +1,7 @@
 #!/bin/bash
 # Start build in background with logging
 
-cd /mnt/e/gh/SNES-SuperDragonsLairArcade
+cd -- "${DRAGONS_LAIR_ROOT:?Set DRAGONS_LAIR_ROOT to the legacy project checkout}" || exit 1
 
 # Clean first
 make clean

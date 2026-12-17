@@ -351,7 +351,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "binary",
         nargs="?",
-        default=r"E:\gh\SNES-CrimePatrol\data\crimepack\Crime Patrol\CP.exe",
+        default=str(Path(__file__).resolve().parents[2] / "data" / "crimepack" / "Crime Patrol" / "CP.exe"),
         help="Path to CP.exe",
     )
     parser.add_argument(

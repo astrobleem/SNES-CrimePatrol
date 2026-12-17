@@ -10,7 +10,6 @@ if defined CP_STORE_ONLY (
 )
 rem Resolve a dropped or relative path before changing directories.
 set "movies=%~dp0data\crimepack\Crime Patrol"
-if not exist "%movies%\." if exist "E:\gh\SNES-CrimePatrol\data\crimepack\Crime Patrol\." set "movies=E:\gh\SNES-CrimePatrol\data\crimepack\Crime Patrol"
 if not "%~1"=="" set "movies=%~f1"
 pushd "%~dp0" || exit /b 1
 if not exist "%movies%\." goto no_movies

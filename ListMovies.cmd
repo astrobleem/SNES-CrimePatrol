@@ -1,7 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 set "movies=%~dp0data\crimepack\Crime Patrol"
-if not exist "%movies%\." if exist "E:\gh\SNES-CrimePatrol\data\crimepack\Crime Patrol\." set "movies=E:\gh\SNES-CrimePatrol\data\crimepack\Crime Patrol"
 if not "%~1"=="" set "movies=%~f1"
 pushd "%~dp0" || exit /b 1
 set "pythoncmd=py -3"

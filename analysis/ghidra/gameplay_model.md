@@ -646,9 +646,7 @@ Each hotspot record includes:
 Example usage:
 
 ```powershell
-& C:\Users\chad\Miniconda3\python.exe `
-  E:\gh\SNES-CrimePatrol\analysis\ghidra\extract_clickable_regions.py `
-  --format json
+python .\analysis\ghidra\extract_clickable_regions.py --format json
 ```
 
 For the SNES FMV engine, this is probably the fastest path forward:

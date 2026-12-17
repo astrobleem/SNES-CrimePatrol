@@ -49,3 +49,10 @@
 /distribution/campaign.json
 /.campaign-cache/
 /store-test/
+
+# Keep per-machine settings, secrets and generated MSU-1 media out of Git
+/project.conf
+.env
+.env.local
+*.msu
+*.pcm

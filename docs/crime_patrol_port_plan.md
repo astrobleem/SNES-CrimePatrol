@@ -96,6 +96,4 @@ Imported debug/reference assets now available in the repo:
 
 - `.mcp.json`
 - `mesen/`
-- `.claude/agents/mesen-debugger.md`
-- `CLAUDE.md`
 - `docs/donor_reference/`
