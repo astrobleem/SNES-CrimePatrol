@@ -6,7 +6,7 @@
 # video frames, and produces a complete distribution folder.
 #
 # Usage (from WSL):
-#   cd /mnt/e/gh/SNES-SuperDragonsLairArcade
+#   Run from the project checkout.
 #   bash tools/build_dist.sh [--skip-extract] [--skip-convert] [--workers N]
 #
 # Output:

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-WLA_DIR=/mnt/e/gh/SNES-SuperDragonsLairArcade/tools/wla-dx-9.5-svn
+WLA_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/wla-dx-9.5-svn" && pwd)"
 SRC93=/tmp/wla_dx_9.3
 
 echo "=== Copying assembler source files ==="
@@ -28,8 +28,8 @@ for f in main.c main.h analyze.c analyze.h check.c check.h compute.c compute.h \
 done
 
 echo "=== Cleaning old binaries and objects ==="
-rm -f ${WLA_DIR}/*.o ${WLA_DIR}/wla-65816 ${WLA_DIR}/wla-spc700
-rm -f ${WLA_DIR}/wlalink/wlalink ${WLA_DIR}/wlalink/*.o
+rm -f "${WLA_DIR}"/*.o "${WLA_DIR}"/wla-65816 "${WLA_DIR}"/wla-spc700
+rm -f "${WLA_DIR}"/wlalink/wlalink "${WLA_DIR}"/wlalink/*.o
 echo "Done cleaning"
 
 echo "=== Verifying version ==="

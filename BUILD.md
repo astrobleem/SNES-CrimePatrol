@@ -11,12 +11,14 @@ This document describes the current build and debugging workflow for the SNES Cr
 
 ## Standard Build
 
+Run these commands from the repository root in a Linux or WSL shell.
+
 ```bash
 # Clean rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make clean && make"
+make clean && make
 
 # Fast rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make"
+make
 ```
 
 The ROM currently builds as a Crime Patrol port on top of the transplanted FMV engine.
@@ -27,10 +29,10 @@ Two repo-local generators matter right now:
 
 ```bash
 # Generate Crime Patrol manifests and provisional hotspot content
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_crimepatrol_content.py"
+python3 tools/generate_crimepatrol_content.py
 
 # Generate the current demo MSU assets for the Rookie Electronics Store slice
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_cp_demo_assets.py"
+python3 tools/generate_cp_demo_assets.py
 ```
 
 `generate_crimepatrol_content.py` produces extracted metadata under `data/crimepatrol/`.
@@ -55,7 +57,7 @@ The current regression path is Mesen-based:
 
 ```bash
 # Build first
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make"
+make
 ```
 
 Then run the Lua tests from Mesen MCP or from the Mesen testrunner. The important checked-in tests are:

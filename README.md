@@ -2,12 +2,10 @@
 
 This repository now contains the first engine transplant for a Super Nintendo Crime Patrol port.
 
-## Engine provenance
+## Game logic notes
 
-- FMV engine transplant source: donor SNES FMV engine
-- Mouse/input transplant source: `SNES-SuperMonkeyIsland`
-- Reverse-engineered game logic: [analysis/ghidra/gameplay_model.md](/E:/gh/SNES-CrimePatrol/analysis/ghidra/gameplay_model.md)
-- Reverse-engineered click/hotspot extractor: [analysis/ghidra/extract_clickable_regions.py](/E:/gh/SNES-CrimePatrol/analysis/ghidra/extract_clickable_regions.py)
+- Reverse-engineered game logic: [analysis/ghidra/gameplay_model.md](analysis/ghidra/gameplay_model.md)
+- Reverse-engineered click/hotspot extractor: [analysis/ghidra/extract_clickable_regions.py](analysis/ghidra/extract_clickable_regions.py)
 
 ## What has been staged
 
@@ -17,7 +15,6 @@ This repository now contains the first engine transplant for a Super Nintendo Cr
   - `docs/`
   - `tools/`
   - `makefile`, `BUILD.md`, `QUICKREF.md`, `requirements.txt`, `project.conf.example`
-- Monkey Island's mouse-capable `src/core/input.65816` and `src/core/input.h` replaced the donor joypad-only input module.
 - First-layer rebrand applied:
   - ROM output renamed to `CrimePatrol.sfc`
   - MSU title changed to `CRIME PATROL`
@@ -34,8 +31,7 @@ The current engine is still donor-flavored at runtime, but the Crime Patrol data
 Run:
 
 ```powershell
-& C:\Users\chad\Miniconda3\python.exe `
-  E:\gh\SNES-CrimePatrol\tools\generate_crimepatrol_content.py
+python tools/generate_crimepatrol_content.py
 ```
 
 That generates:
@@ -48,17 +44,16 @@ That generates:
 
 ## Debug tooling
 
-The repo now includes the Mesen 2 emulator bundle and a repo-local MCP entrypoint:
+The repo includes Mesen 2 test scripts and an automation entry point. Place a local Mesen 2 install in `mesen/`:
 
-- `mesen/` contains the emulator executable and debugging support files
+- The emulator itself is not bundled.
 - `.mcp.json` starts `tools/mesen_mcp_server.py`
-- `.claude/agents/mesen-debugger.md` documents the intended Mesen debugging workflow
 
 The Mesen MCP server is now pointed at `CrimePatrol.sfc` / `CrimePatrol.sym`.
 
 ## Runtime status
 
-Crime Patrol does not fit the inherited chapter model directly:
+This early prototype pairs local FMV clips with timed rectangular hit zones, menu click regions, and mouse-driven targeting.
 
 - the donor event model is directional/timing driven.
 - Crime Patrol needs timed rectangular hit zones and menu click regions.

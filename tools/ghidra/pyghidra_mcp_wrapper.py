@@ -1,15 +1,13 @@
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path, PurePosixPath
 
 
-UV_TOOL_SITE_PACKAGES = Path(
-    r"C:\Users\chad\AppData\Roaming\uv\tools\pyghidra-mcp\Lib\site-packages"
-)
-
-if str(UV_TOOL_SITE_PACKAGES) not in sys.path:
-    sys.path.insert(0, str(UV_TOOL_SITE_PACKAGES))
+site_packages = os.environ.get("CP_PYGHIDRA_SITE_PACKAGES")
+if site_packages:
+    sys.path.insert(0, str(Path(site_packages).expanduser()))
 
 from pyghidra_mcp.context import PyGhidraContext
 
