@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /mnt/e/gh/SNES-SuperDragonsLairArcade
+cd -- "${DRAGONS_LAIR_ROOT:?Set DRAGONS_LAIR_ROOT to the legacy project checkout}" || exit 1
 
 count=0
 for d in data/chapters/*/; do

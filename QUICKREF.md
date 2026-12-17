@@ -2,22 +2,24 @@
 
 ## Build
 
+Run these commands from the repository root in a Linux or WSL shell.
+
 ```bash
 # Clean rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make clean && make"
+make clean && make
 
 # Fast rebuild
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && make"
+make
 ```
 
 ## Content Generation
 
 ```bash
 # Generate extracted Crime Patrol metadata
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_crimepatrol_content.py"
+python3 tools/generate_crimepatrol_content.py
 
 # Regenerate current demo FMV assets
-wsl -e bash -lc "cd /mnt/e/gh/SNES-CrimePatrol && python3 tools/generate_cp_demo_assets.py"
+python3 tools/generate_cp_demo_assets.py
 ```
 
 ## Emulator Testing

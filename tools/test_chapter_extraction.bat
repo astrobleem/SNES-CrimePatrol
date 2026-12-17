@@ -4,10 +4,16 @@ REM This extracts video frames and audio for one chapter to verify the conversio
 
 setlocal
 
-set "CHAPTER_XML=data\events\introduction_castle_exterior.xml"
+REM Legacy Dragon's Lair helper. Set a separate checkout (Windows path) explicitly.
+if not defined DRAGONS_LAIR_ROOT (
+    echo ERROR: Set DRAGONS_LAIR_ROOT to a Dragon's Lair checkout.
+    exit /b 1
+)
+
+set "CHAPTER_XML=%DRAGONS_LAIR_ROOT%\data\events\introduction_castle_exterior.xml"
 set "CHAPTER_NAME=introduction_castle_exterior"
-set "VIDEO_FILE=data\videos\dl_arcade.mp4"
-set "OUTPUT_DIR=data\chapters\%CHAPTER_NAME%_test"
+set "VIDEO_FILE=%DRAGONS_LAIR_ROOT%\data\videos\dl_arcade.mp4"
+set "OUTPUT_DIR=%DRAGONS_LAIR_ROOT%\data\chapters\%CHAPTER_NAME%_test"
 
 echo =========================================
 echo Single Chapter Extraction Test
@@ -35,7 +41,7 @@ if not exist "%CHAPTER_XML%" (
 
 REM Check video frame rate
 echo Checking video frame rate...
-for /f "delims=" %%i in ('wsl bash -c "cd /mnt/e/gh/SNES-SuperDragonsLairArcade && ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 data/videos/dl_arcade.mp4"') do set FPS=%%i
+for /f "delims=" %%i in ('wsl --cd "%DRAGONS_LAIR_ROOT%" bash -c "ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 data/videos/dl_arcade.mp4"') do set FPS=%%i
 echo Video FPS: %FPS%
 
 if not "%FPS%"=="24000/1001" (
@@ -56,7 +62,7 @@ echo This will take about 30-60 seconds...
 echo.
 
 REM Run the XML scene parser with video extraction
-wsl bash -c "cd /mnt/e/gh/SNES-SuperDragonsLairArcade && python3 tools/xmlsceneparser.py -infile %CHAPTER_XML% -outfolder %OUTPUT_DIR% -videofile %VIDEO_FILE%"
+wsl --cd "%DRAGONS_LAIR_ROOT%" bash -c "python3 tools/xmlsceneparser.py -infile data/events/introduction_castle_exterior.xml -outfolder data/chapters/introduction_castle_exterior_test -videofile data/videos/dl_arcade.mp4"
 
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Extraction failed!

@@ -2,7 +2,7 @@
 # Simplified build - fix makefiles and build only what we need
 
 set -e
-cd /mnt/e/gh/SNES-SuperDragonsLairArcade/tools/wla-dx-9.5-svn
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 echo "Building WLA-65816..."
 cp makefiles/makefile.unix.65816 makefile

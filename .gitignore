@@ -41,3 +41,10 @@
 /data/chapters/**/video_*.gfx_video.png
 /data/chapters/**/video_*.gfx_video.tilemap
 /data/chapters/**/video_*.gfx_video.tiles
+
+# Keep per-machine settings, secrets and generated MSU-1 media out of Git
+/project.conf
+.env
+.env.local
+*.msu
+*.pcm

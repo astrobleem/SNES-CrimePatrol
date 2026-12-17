@@ -5,7 +5,7 @@
 <h1 align="center">Crime Patrol (SNES Port Workspace)</h1>
 
 <p align="center">
-  <strong>First engine transplant for a Super Nintendo Crime Patrol port.</strong><br>
+  <strong>Early Crime Patrol prototype for the Super Nintendo.</strong><br>
   FMV engine skeleton · SNES mouse input · timed rectangular hit zones · Mesen probe coverage
 </p>
 
@@ -13,22 +13,20 @@
 
 ## Mission profile
 
-Crime Patrol does not fit the inherited donor chapter model directly. This workspace is turning a donor SNES FMV runtime into a Crime Patrol-specific port by pairing FMV slices with rectangular hit zones, menu click regions, and mouse-driven targeting.
+This early prototype pairs local FMV clips with timed rectangular hit zones, menu click regions, and mouse-driven targeting.
 
 ## Project pulse
 
 | Track | Current state |
 | --- | --- |
-| Engine | Donor FMV skeleton staged and rebranded to produce `CrimePatrol.sfc`. |
-| Input | Mouse-capable input from `SNES-SuperMonkeyIsland` is wired into the runtime. |
+| Engine | The FMV prototype builds `CrimePatrol.sfc`. |
+| Input | The runtime supports the SNES Mouse. |
 | Hit testing | `cp_click` events pack rectangular zones into the compiled event table. |
 | Debugging | Mesen 2 plus the repo-local MCP server are set up for emulator probes. |
 | Next visual milestone | Replace the temporary BG3 text `X` cursor with a final Crime Patrol crosshair. |
 
-## Engine provenance
+## Game logic notes
 
-- FMV engine transplant source: donor SNES FMV engine
-- Mouse/input transplant source: `SNES-SuperMonkeyIsland`
 - Reverse-engineered game logic: [analysis/ghidra/gameplay_model.md](analysis/ghidra/gameplay_model.md)
 - Reverse-engineered click/hotspot extractor: [analysis/ghidra/extract_clickable_regions.py](analysis/ghidra/extract_clickable_regions.py)
 
@@ -40,7 +38,6 @@ Crime Patrol does not fit the inherited donor chapter model directly. This works
   - `docs/`
   - `tools/`
   - `makefile`, `BUILD.md`, `QUICKREF.md`, `requirements.txt`, `project.conf.example`
-- Monkey Island's mouse-capable `src/core/input.65816` and `src/core/input.h` replaced the donor joypad-only input module.
 - First-layer rebrand applied:
   - ROM output renamed to `CrimePatrol.sfc`
   - MSU title changed to `CRIME PATROL`
@@ -57,8 +54,7 @@ The current engine is still donor-flavored at runtime, but the Crime Patrol data
 Run:
 
 ```powershell
-& C:\Users\chad\Miniconda3\python.exe `
-  E:\gh\SNES-CrimePatrol\tools\generate_crimepatrol_content.py
+python tools/generate_crimepatrol_content.py
 ```
 
 That generates:
@@ -71,11 +67,10 @@ That generates:
 
 ## Debug tooling
 
-The repo now includes the Mesen 2 emulator bundle and a repo-local MCP entrypoint:
+The repo includes Mesen 2 test scripts and an automation entry point. Place a local Mesen 2 install in `mesen/`:
 
-- `mesen/` contains the emulator executable and debugging support files
+- The emulator itself is not bundled.
 - `.mcp.json` starts `tools/mesen_mcp_server.py`
-- `.claude/agents/mesen-debugger.md` documents the intended Mesen debugging workflow
 
 The Mesen MCP server is now pointed at `CrimePatrol.sfc` / `CrimePatrol.sym`.
 

@@ -1,12 +1,11 @@
 # Crime Patrol Generated Content
 
-This directory is for Crime Patrol-specific generated data, separate from the transplanted Dragon's Lair sample content in `data/events/` and `data/chapters/`.
+This directory contains scene, menu, and timed hotspot data for Crime Patrol.
 
-Current generator:
+From the repository root:
 
 ```powershell
-& C:\Users\chad\Miniconda3\python.exe `
-  E:\gh\SNES-CrimePatrol\tools\generate_crimepatrol_content.py
+python tools/generate_crimepatrol_content.py
 ```
 
 Outputs:
@@ -17,4 +16,4 @@ Outputs:
 - `event_manifest.json`
 - `events_provisional/*.xml`
 
-The XML currently uses a provisional `cp_click` event type. The parser packs rectangle data into the existing 3 argument slots, but the SNES runtime event class still needs to be implemented.
+The provisional XML uses `cp_click` events. The parser packs each rectangle into two argument words.
