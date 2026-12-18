@@ -2,24 +2,23 @@
 
 A playable MSU-1 campaign for a controller, SNES Mouse, Super Scope or Konami Justifier. Pick three cases in each of four ranks, play through 124 timed encounters, and clear Delta to finish. The six-round training course has no life penalty.
 
-## Get the ROM
+## Download the ROM
 
-Use [the included CrimePatrol.sfc](prebuilt/CrimePatrol.sfc) for the Justifier build.
-The [published releases](https://github.com/astrobleem/SNES-CrimePatrol/releases) may use earlier input code.
+[**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/raw/refs/heads/master/prebuilt/CrimePatrol.sfc) · [GitHub releases](https://github.com/astrobleem/SNES-CrimePatrol/releases)
 
-The prebuilt file is the ROM only. It does not include the arcade video or audio. For the full campaign, use the converter below with your own source media and keep the `.sfc`, `.msu`, and `.pcm` files it produces together. The converter writes a ROM with timings for that particular media set.
+This build adds Konami Justifier support and fixes MSU-1 data seeks during chapter changes. You still need the matching MSU video and PCM audio. If you already converted the movies, **keep your installed ROM** and follow the [upgrade instructions](#upgrade-an-existing-campaign) to preserve its timings. For a new setup, use the converter below with your own media.
 
 The campaign and SNES Mouse were tested on a real Super Nintendo with an FXPak Pro. The Super Scope receiver was detected, but firing was not verified in that session. Justifier input was tested in Snes9x on NTSC and PAL. Optical tracking on a CRT still needs a hardware test.
 
 ## Upgrade an existing campaign
 
-Use the source tree matching your build. From its root, run the following with the path to your installed ROM.
+Put [upgrade_input.py](https://github.com/astrobleem/SNES-CrimePatrol/raw/refs/heads/master/tools/upgrade_input.py) and the new CrimePatrol.sfc together in a separate folder on your computer. From that folder, run the following with Python 3.8 or newer and the path to your installed ROM.
 
 ```powershell
-py tools\upgrade_input.py "G:\CrimePatrol\CrimePatrol.sfc"
+py upgrade_input.py "G:\CrimePatrol\CrimePatrol.sfc"
 ```
 
-This saves the original as a numbered backup if needed, copies your campaign table and region into the new player, and recomputes the checksum. Keep the matching MSU and PCM files. The Controls page is part of the existing video and may still say Scope. The HUD in the ROM shows JUSTIFIER when the gun is aiming. Copying a stock ROM directly over a movie conversion would discard its timing information.
+This saves a backup of your original ROM, copies your campaign table and region into the new player, and recomputes the checksum. Keep the matching MSU and PCM files. The Controls page is part of the existing video and may still say Scope. The HUD in the ROM shows JUSTIFIER when the gun is aiming. Copying a stock ROM directly over a movie conversion would discard its timing information.
 
 ## Convert the movies and play
 
