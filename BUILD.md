@@ -52,6 +52,7 @@ For CPU tests install py65 and make tmr4/py65816 available on PYTHONPATH. For co
 python tools/check_cp_input.py
 python tools/check_msu_runtime.py
 python tools/check_cp_player.py /path/to/snes9x_libretro.so
+python tools/check_cp_player.py /path/to/snes9x_libretro.so --only justifier
 python tools/check_cp_player.py /path/to/snes9x_libretro.so --only store --folder store-test
 python tools/check_cp_player.py /path/to/snes9x_libretro.so --only movies --folder movies
 ```

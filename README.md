@@ -1,14 +1,25 @@
 # Crime Patrol for SNES
 
-A playable MSU-1 campaign for a controller, SNES Mouse or Super Scope. Pick three cases in each of four ranks, play through 124 timed encounters, and clear Delta to finish. The six-round training course has no life penalty.
+A playable MSU-1 campaign for a controller, SNES Mouse, Super Scope or Konami Justifier. Pick three cases in each of four ranks, play through 124 timed encounters, and clear Delta to finish. The six-round training course has no life penalty.
 
-## Download the ROM
+## Get the ROM
 
-[**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/releases/latest/download/CrimePatrol.sfc) · [Release notes](https://github.com/astrobleem/SNES-CrimePatrol/releases/latest)
+Use [the included CrimePatrol.sfc](prebuilt/CrimePatrol.sfc) for the Justifier build.
+The [published releases](https://github.com/astrobleem/SNES-CrimePatrol/releases) may use earlier input code.
 
-The release is the ROM only. It does not include the arcade video or audio. For the full campaign, use the converter below with your own source media and keep the `.sfc`, `.msu`, and `.pcm` files it produces together. The converter writes a ROM with timings for that particular media set.
+The prebuilt file is the ROM only. It does not include the arcade video or audio. For the full campaign, use the converter below with your own source media and keep the `.sfc`, `.msu`, and `.pcm` files it produces together. The converter writes a ROM with timings for that particular media set.
 
-The campaign and SNES Mouse were tested on a real Super Nintendo with an FXPak Pro. The Super Scope receiver was detected, but firing was not verified in that session.
+The campaign and SNES Mouse were tested on a real Super Nintendo with an FXPak Pro. The Super Scope receiver was detected, but firing was not verified in that session. Justifier input was tested in Snes9x on NTSC and PAL. Optical tracking on a CRT still needs a hardware test.
+
+## Upgrade an existing campaign
+
+Use the source tree matching your build. From its root, run the following with the path to your installed ROM.
+
+```powershell
+py tools\upgrade_input.py "G:\CrimePatrol\CrimePatrol.sfc"
+```
+
+This saves the original as a numbered backup if needed, copies your campaign table and region into the new player, and recomputes the checksum. Keep the matching MSU and PCM files. The Controls page is part of the existing video and may still say Scope. The HUD in the ROM shows JUSTIFIER when the gun is aiming. Copying a stock ROM directly over a movie conversion would discard its timing information.
 
 ## Convert the movies and play
 
@@ -23,14 +34,14 @@ For a complete range-only build without source video, see [BUILD.md](BUILD.md).
 
 ## Controls
 
-| Action | Gamepad | SNES Mouse | Super Scope |
-| --- | --- | --- | --- |
-| Move | D-pad, hold Y for precision | Move | Cursor button |
-| Select or hit | A | Left | Trigger |
-| Reload or back | B | Right | Off-screen trigger |
-| Pause or resume | Start | Both together | Pause |
+| Action | Gamepad | SNES Mouse | Super Scope | Konami Justifier |
+| --- | --- | --- | --- | --- |
+| Move | D-pad, hold Y for precision | Move | Cursor button | Aim directly |
+| Select or hit | A | Left | Trigger | Trigger |
+| Reload or back | B | Right | Off-screen trigger | Off-screen trigger |
+| Pause or resume | Start | Both together | Pause | Gun Start |
 
-The pad and mouse work in either port. Use port 2 for the Scope receiver and port 1 for a pad. On a CRT, open Controls, hold Select on the pad and trigger at the center mark. The calibration lasts until reset. Use one pointing device at a time in emulators that share a host pointer. While paused, use Back to return to the title and end the run.
+The pad and mouse work in either port. Use port 2 for the blue Justifier or Scope receiver and port 1 for a pad. On a CRT, open Controls, hold Select on the pad and shoot the center mark. The calibration lasts until reset or a change of gun. Only the blue Justifier controls this single-player game. Keep it offscreen until the reload registers. In Snes9x select Justifier on port 2 and use one pointing device at a time. While paused, use Back to return to the title and end the run.
 
 Assist widens each side of the active zone by a quarter of its size. In movie cases, cyan corner marks give advance warning and gold means the window is open. Arcade uses the stored rectangles without guides. A valid hit scores once. A miss during an active window or a timeout costs a life. A continue keeps your points and retries the missed encounter. You start with three lives, seven continues and six shots per reload.
 
