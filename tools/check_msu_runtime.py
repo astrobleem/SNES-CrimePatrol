@@ -429,6 +429,56 @@ def check_long_clip():
     print('PASS 24-bit frame counts, ID wrap, seek recovery and replay')
 
 
+def check_seek_handoff():
+    class SeekBus(Bus):
+        def __init__(self):
+            super().__init__()
+            self.writes = []
+
+        def __setitem__(self, a, v):
+            if 0x2000 <= a <= 0x2003:
+                self.writes.append((a, self.busy, self.polls))
+            super().__setitem__(a, v)
+
+    # Poison the flag and exercise the actual clear routine with the
+    # boot-time bounds. The object is replaced on restart, not global RAM.
+    b = SeekBus()
+    flag = 0x7e0000 + SYMS['GLOBAL.msuDataSeekStarted']
+    b.ram[flag] = 0x55
+    b.cpu.x = SYMS['VARS']
+    b.cpu.y = SYMS['VARS_end'] - SYMS['VARS']
+    b.call('ClearWRAM', scope='')
+    assert not b[flag]
+
+    # A cold FXPAK may only clear busy when the first address is written.
+    b.busy = 70000
+    assert b.call('_isMsu1FilePresent') and b.seeks == [0] and b[flag] == 1
+    assert len(b.writes) == 4 and b.writes[0][2] == 0x1fff
+
+    # A real campaign cut while DATA_BUSY outlasts the cold grace period.
+    b.call('_playVideo', TEST_CHAPTER)
+    b.busy = 10000
+    b.call('_startNextVideo')
+    assert b.seeks == [0, 32 + 4*TEST_CHAPTER, BASE, FIRST]
+    assert len(b.writes) == 16 and all(not busy for _, busy, _ in b.writes[4:])
+
+    # No speculative rewind at stop. Revalidate from the header on restart.
+    b.call('_stop')
+    assert len(b.writes) == 16 and b[flag] == 1
+    b.busy = 10000
+    assert b.call('_isMsu1FilePresent') and b.seeks[-1] == 0
+    assert len(b.writes) == 20 and all(not busy for _, busy, _ in b.writes[16:])
+
+    # A stuck hot seek must report the timeout without even a partial
+    # rewrite of the data address or a read from the unready data port.
+    b.call('_playVideo', TEST_CHAPTER)
+    b.busy = 70000
+    polls, reads = b.polls, b.reads
+    b.call('_startNextVideo', error='E_Msu1SeekTimeout')
+    assert b.polls - polls == 0xfffe and b.reads == reads and len(b.writes) == 20
+    print('PASS cold busy, hot chapter cut, stop/restart and stuck-busy address protection')
+
+
 def check_faults():
     b = Bus()
     b.delay = 10000  # longer than the old $2000 poll budget
@@ -508,5 +558,6 @@ if __name__ == '__main__':
     check_chapter()
     check_chapter_ids()
     check_branch()
+    check_seek_handoff()
     check_faults()
     check_audio()
