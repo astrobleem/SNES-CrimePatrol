@@ -33,7 +33,11 @@ _msu1FileRetry:
   TRIGGER_ERROR E_Msu1FileNotPresent
 
 _msu1FileOk:
-  jsr _stopAudioTrack
+  jsr _loadCampaign
+  bcs +
+    jsr core.nmi.start
+    TRIGGER_ERROR E_CampaignData
++ jsr _stopAudioTrack
 
   jsr _getVideoMode
   stz.b this.videoMode
@@ -1067,6 +1071,8 @@ _resumeAudio:
   lda.b #MSU_VOLUME_FULL
   sta.l MSU_VOLUME
   rts
+
+  .include "src/object/msu1/campaign.inc"
 
   CLASS Msu1 playVideo stop pause resume isDone getCurrentFrame
 .ends

@@ -214,11 +214,11 @@ cp.begin:
   sta.w cpCase
   asl a
   tax
-  lda.l cpData+2108,x
+  lda.w cpCampaign&$ffff+2108,x
   sta.w cpMovie
-  lda.l cpData+2080,x
+  lda.w cpCampaign&$ffff+2080,x
   sta.w cpIndex
-  lda.l cpData+2082,x
+  lda.w cpCampaign&$ffff+2082,x
   sta.w cpEnd
   lda #6
   sta.w cpAmmo
@@ -236,20 +236,20 @@ cp.load:
   asl a
   sta.w cpRow
   tax
-  lda.l cpData,x
+  lda.w cpCampaign,x
   sta.w cpFirst
-  lda.l cpData+2,x
+  lda.w cpCampaign&$ffff+2,x
   sta.w cpLast
-  lda.l cpData+4,x
+  lda.w cpCampaign&$ffff+4,x
   and #255
   sta.w cpLeft
-  lda.l cpData+5,x
+  lda.w cpCampaign&$ffff+5,x
   and #255
   sta.w cpRight
-  lda.l cpData+6,x
+  lda.w cpCampaign&$ffff+6,x
   and #255
   sta.w cpTop
-  lda.l cpData+7,x
+  lda.w cpCampaign&$ffff+7,x
   and #255
   sta.w cpBottom
   lda.w cpDifficulty
@@ -284,7 +284,7 @@ cp.load:
   bcc -
 cp.start:
   ldx.w cpRow
-  lda.l cpData+12,x
+  lda.w cpCampaign&$ffff+12,x
 cp.run:
   ldx #3
   stx.w cpState
@@ -357,7 +357,7 @@ cp.waitFrame:
 + inc.w cpHit
   stz.w cpActive
   ldx.w cpRow
-  lda.l cpData+8,x
+  lda.w cpCampaign&$ffff+8,x
   clc
   adc.w cpScore
   sta.w cpScore
@@ -389,7 +389,7 @@ cp.miss:
   sta.w cpState
   jsr cp.sound
   ldx.w cpRow
-  lda.l cpData+14,x
+  lda.w cpCampaign&$ffff+14,x
   jmp cp.show
 
 cp.sound:
@@ -431,7 +431,7 @@ cp.retry:
   lda #6
   sta.w cpAmmo
   ldx.w cpRow
-  lda.l cpData+10,x
+  lda.w cpCampaign&$ffff+10,x
   bne +
   jmp cp.start
 + ; Long lead-ins restart two seconds before the missed window.
@@ -443,7 +443,7 @@ cp.retry:
   sta.w cpLast
   lda #48
   sta.w cpFirst
-  lda.l cpData+10,x
+  lda.w cpCampaign&$ffff+10,x
   jmp cp.run
 cp.hold:
   rts

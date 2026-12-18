@@ -12,10 +12,12 @@ Binary format:
     +0x1B: Color depth code (5 = 4BPP)
     +0x1C: FPS (1 byte)
     +0x1D: Chapter count (2 bytes LE)
-    +0x1F: Padding to 0x20
+    +0x1F: 0x43 for a Crime Patrol campaign table, otherwise 0
 
   Chapter pointer table:
     N x 4-byte LE pointers to chapter data
+    4-byte empty chapter (FF 00 00 00) shared by all unused slots
+    Optional CPM1 metadata (2140 bytes) before the first populated chapter
 
   Per chapter:
     +0x00: Low byte of chapter ID (the table index is the full ID)
@@ -101,7 +103,7 @@ def _frame_header(frame, depth):
     return (tm // 2) | ((tl >> depth) << 11) | ((pal // 2) << 22)
 
 
-def _write_msu(outfile, chapters, title, fps, bpp):
+def _write_msu(outfile, chapters, title, fps, bpp, metadata=b""):
     """Write (id, count, frame iterator, PCM bytes) records in chapter ID order."""
     if bpp not in (2, 4, 8):
         raise ValueError(f"Invalid BPP: {bpp}")
@@ -121,15 +123,18 @@ def _write_msu(outfile, chapters, title, fps, bpp):
     dummy = HEADER_SIZE + slots * POINTER_SIZE
     # Reserve pointer tables, then stream the frames. Only offsets are retained.
     with open(outfile, 'wb') as f:
-        f.write(struct.pack('<6s21sBBHx', MSU_MAGIC, title.upper().encode('ascii').ljust(21),
-                            depth, fps, slots))
-        position = dummy + CHAPTER_SIZE
+        f.write(struct.pack('<6s21sBBHB', MSU_MAGIC, title.upper().encode('ascii').ljust(21),
+                            depth, fps, slots, 0x43 if metadata else 0))
+        # Keep the dummy at the original offset. Every populated pointer is
+        # absolute, so even older players can skip the campaign metadata.
+        position = dummy + CHAPTER_SIZE + len(metadata)
         for cid in range(slots):
             count = by_id[cid][1] if cid in by_id else 0
             write_pointer(f, position if count else dummy)
             if count:
                 position += CHAPTER_SIZE + count * POINTER_SIZE
         write_pointer(f, 0xff)
+        f.write(metadata)
         table = f.tell()
         f.seek(position)
         for cid in sorted(by_id):

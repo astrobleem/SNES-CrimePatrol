@@ -13,6 +13,12 @@ TRAINING = [(41,59,35,65), (12,27,17,43), (71,86,18,44),
             (26,43,59,86), (62,79,54,81), (43,57,38,62)]
 ROW = struct.Struct('<HHBBBBHHHH')
 MARKER = b'CPDATA01'
+AUTO_MARKER = b'CPAUTO01'
+# Legacy MSUs omit the source clock. Check each case against the exact
+# chapter and retry lengths for the rates used in disc captures and rips.
+LEGACY_RATES = (Fraction(30000, 1001), 30, Fraction(24000, 1001), 24, 25,
+                Fraction(60000, 1001), 60, 50, 15, Fraction(15000, 1001),
+                Fraction('29.97'), Fraction('23.976'), Fraction('59.94'))
 OFFSET = 0xe0000
 BOUNDS = (0, 5, 12, 17, 25, 33, 36, 43, 54, 60, 65, 102, 124, 130)
 
@@ -82,5 +88,25 @@ def patch_rom(rom, rows, movies=None):
     return buf
 
 
+def legacy_profiles():
+    """Return the canonical failure IDs and per-clock half-open windows."""
+    cases = read_cases()
+    deaths = {}
+    ids = []
+    for rows in cases.values():
+        for row in rows:
+            ids.append(deaths.setdefault(row['failure_clip'], 192 + len(ids)))
+    result = bytearray(struct.pack('<H124H', len(LEGACY_RATES), *ids))
+    for fps in LEGACY_RATES:
+        for rows in cases.values():
+            previous = 0
+            for row in rows:
+                first, stop = window(row, fps)
+                result.extend(struct.pack('<HH', first - previous, stop - previous))
+                previous = stop
+    return result
+
+
 if __name__ == '__main__':
-    Path(sys.argv[1]).write_bytes(pack(records()))
+    data = legacy_profiles() if '--legacy' in sys.argv else pack(records()) + AUTO_MARKER
+    Path(sys.argv[1]).write_bytes(data)

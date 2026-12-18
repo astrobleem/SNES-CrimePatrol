@@ -8,6 +8,7 @@ from functools import lru_cache
 import json
 import logging
 from pathlib import Path
+import struct
 import tempfile
 
 if __package__:
@@ -19,6 +20,12 @@ from cp_video import msu_package
 LOG = logging.getLogger(__name__)
 RETRY_LEAD = 48
 STORE_CASE = "Rookie/Electronics Store"
+
+
+def _campaign_metadata(table):
+    """CPM1 carries the exact encounter table and its little-endian word sum."""
+    checksum = sum(struct.unpack("<1067H", table)) & 0xffff
+    return b"CPM1" + table + struct.pack("<H", checksum)
 
 
 def _add_clip(folder, chapters, cid, clip, start, stop):
@@ -157,11 +164,17 @@ def build(rom, output, media=None, overrides=None, allow_range=False, workers=4,
 
         report["unresolved_failures"] = sorted(set(report["unresolved_failures"]))
         report["chapters"] = {cid: count for cid, count, _, _ in chapters}
+        movies = [info["video"] is not None for info in report["cases"]]
+        table = cp_campaign.pack(rows, movies)
         LOG.info("Writing %d chapters", len(chapters))
         msu_package._write_msu(stage / "CrimePatrol.msu", chapters,
-                               msu_package.MSU_TITLE, msu_package.FPS, msu_package.BPP)
-        movies = [info["video"] is not None for info in report["cases"]]
-        (stage / "CrimePatrol.sfc").write_bytes(cp_campaign.patch_rom(rom, rows, movies=movies))
+                               msu_package.MSU_TITLE, msu_package.FPS, msu_package.BPP,
+                               metadata=_campaign_metadata(table))
+        # Older players still need a per-conversion copy of the same table.
+        marker_offset = cp_campaign.OFFSET + len(cp_campaign.MARKER) + len(table)
+        if not rom.startswith(cp_campaign.AUTO_MARKER, marker_offset):
+            rom = cp_campaign.patch_rom(rom, rows, movies=movies)
+        (stage / "CrimePatrol.sfc").write_bytes(rom)
         (stage / "campaign.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for file in sorted(stage.iterdir()):
             file.replace(output / file.name)

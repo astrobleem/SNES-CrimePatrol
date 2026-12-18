@@ -14,7 +14,7 @@ SOURCE := $(sort $(wildcard src/core/*.65816 src/*.65816 src/text/*.65816) \
 SOURCE := $(filter-out src/object/hdma/logoZoom.65816 src/core/persistency.65816 src/object/background/Background.textlayer.16x16.65816,$(SOURCE))
 OBJECTS := $(patsubst %.65816,build/%.o,$(SOURCE))
 HEADERS := $(shell find src -type f \( -name '*.h' -o -name '*.inc' -o -name '*.registers' -o -name '*.interface' -o -name '*.inheritance' -o -name '*.opcodes' \))
-ASSETS := build/cp-ui/stamp build/cp-resources.stamp build/cp-records.bin $(SPCBIN)
+ASSETS := build/cp-ui/stamp build/cp-resources.stamp build/cp-records.bin build/cp-legacy.bin $(SPCBIN)
 
 .PHONY: all clean demo test
 all: distribution/CrimePatrol.sfc
@@ -43,6 +43,10 @@ build/cp-ui/stamp: tools/cp_sprites.py
 build/cp-records.bin: tools/cp_campaign.py data/crimepatrol/hotspots.json
 	mkdir -p build
 	$(PYTHON) $< $@
+
+build/cp-legacy.bin: tools/cp_campaign.py data/crimepatrol/hotspots.json
+	mkdir -p build
+	$(PYTHON) $< $@ --legacy
 
 build/%.o: %.65816 $(HEADERS) src/main.script src/none.script $(ASSETS) $(AS65816)
 	mkdir -p $(@D)

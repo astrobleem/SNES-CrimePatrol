@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upgrade a Crime Patrol campaign ROM while keeping its existing movie timings.
+"""Preserve a custom legacy campaign. Standard packs need only a ROM swap.
 
 Run python tools/upgrade_input.py "path/to/CrimePatrol.sfc". This standalone
 helper only needs Python 3.8+ and the new stock CrimePatrol.sfc. It backs up

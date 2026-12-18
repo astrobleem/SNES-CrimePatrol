@@ -92,6 +92,7 @@ TextstringLUT:
     PTRLONG TextstringLUT T_EXCP_E_NoIrqCallback
     PTRLONG TextstringLUT T_EXCP_E_BadIrqCallback
     PTRLONG TextstringLUT T_EXCP_E_SramBad
+    PTRLONG TextstringLUT T_EXCP_E_CampaignData
     PTRLONG TextstringLUT T_pressStart
 	PTRLONG TextstringLUT T_max
 

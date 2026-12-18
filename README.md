@@ -6,19 +6,15 @@ A playable MSU-1 campaign for a controller, SNES Mouse, Super Scope or Konami Ju
 
 [**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/raw/refs/heads/master/prebuilt/CrimePatrol.sfc) · [GitHub releases](https://github.com/astrobleem/SNES-CrimePatrol/releases)
 
-This build adds Konami Justifier support and fixes MSU-1 data seeks during chapter changes. You still need the matching MSU video and PCM audio. If you already converted the movies, **keep your installed ROM** and follow the [upgrade instructions](#upgrade-an-existing-campaign) to preserve its timings. For a new setup, use the converter below with your own media.
-
-The campaign and SNES Mouse were tested on a real Super Nintendo with an FXPak Pro. The Super Scope receiver was detected, but firing was not verified in that session. Justifier input was tested in Snes9x on NTSC and PAL. Optical tracking on a CRT still needs a hardware test.
-
 ## Upgrade an existing campaign
 
-Put [upgrade_input.py](https://github.com/astrobleem/SNES-CrimePatrol/raw/refs/heads/master/tools/upgrade_input.py) and the new CrimePatrol.sfc together in a separate folder on your computer. From that folder, run the following with Python 3.8 or newer and the path to your installed ROM.
+**Replace only `CrimePatrol.sfc` in the game folder.** Leave `CrimePatrol.msu`, every numbered `.pcm` and your saves in place. Standard movie, Store and range conversions work without Python or another conversion. The ROM still includes the MSU-1 seek fix and Konami Justifier support. An older Controls screen may say Scope because it is part of the video.
 
-```powershell
-py upgrade_input.py "G:\CrimePatrol\CrimePatrol.sfc"
-```
+The old converter wrote each campaign's timing into its ROM. This player reads the timing from the MSU file at startup. For older packs it uses the chapter lengths to identify the timing for each case.
 
-This saves a backup of your original ROM, copies your campaign table and region into the new player, and recomputes the checksum. Keep the matching MSU and PCM files. The Controls page is part of the existing video and may still say Scope. The HUD in the ROM shows JUSTIFIER when the gun is aiming. Copying a stock ROM directly over a movie conversion would discard its timing information.
+If you made custom cuts or reassigned failure clips in an older pack, keep a copy of the original ROM. See [custom conversions](BUILD.md#custom-conversions) if the player cannot recognize the timings.
+
+Earlier campaign and mouse builds ran on a Super Nintendo with an FXPak Pro. The ROM swap and gun input checks for this version used Snes9x. Optical tracking on a CRT still needs a hardware test.
 
 ## Convert the movies and play
 

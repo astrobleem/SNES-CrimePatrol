@@ -73,6 +73,24 @@
   audioResumePending db
 .endst
 
+; Boot-time campaign data. Pointers become 16-bit lengths in place.
+; Keep the resolved table separate from the state reset at the title.
+.ramsection "Crime Patrol media" bank 0 slot 1
+cpCampaign ds 2134
+cpDir ds 1776
+cpDirBytes dw
+cpDummy dw
+cpNext ds 4
+cpDelta dw
+cpMarker dw
+cpSum dw
+cpCaseOffset dw
+cpFirst4 dw
+cpLast4 dw
+cpProfile dw
+cpProfilesLeft dw
+.ends
+
 ;zp-vars
 .enum 0
   iterator INSTANCEOF iteratorStruct

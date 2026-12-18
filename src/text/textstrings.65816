@@ -719,6 +719,13 @@ T_EXCP_E_SramBad:
     .dw excArgs
     .db excArgs>>16,2,TC_end
 
+T_EXCP_E_CampaignData:
+    .db TC_pos
+    .dw $102
+    .db "Cannot read campaign timings.",TC_brk
+    .db "Check CrimePatrol.msu or",TC_brk
+    .db "use the matching older ROM.",TC_end
+
 T_pressStart:
     .db TC_pos
     .dw $1CB

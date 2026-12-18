@@ -34,7 +34,7 @@ make demo
 make test
 ```
 
-The first command writes the ROM and symbol file under `build`. The second creates the full range package in `distribution`. The ROM in `prebuilt` is for the Windows launcher. When changing assembly, pass **--rom build/CrimePatrol.sfc** or refresh the prebuilt copy. Keep media builds separate from `distribution` so running make never overwrites a movie-specific ROM.
+The first command writes the ROM and symbol file under `build`. The second creates the full range package in `distribution`. The ROM in `prebuilt` is for the Windows launcher. When changing assembly, pass **--rom build/CrimePatrol.sfc** or refresh the prebuilt copy. Keep media builds separate from `distribution` so running make preserves the converted files.
 
 ## How timing works
 
@@ -42,7 +42,17 @@ Each case uses one conversion of the complete source. Frame numbers are zero-bas
 
 A movie clip with more than 48 frames of lead-in gets a separate retry chapter. Numbered chapters start at 32 for the encounters and training, 192 for failure videos, and 320 for short retries. The table index is the full 16-bit track ID. Only the low byte appears in the chapter's packed header.
 
-The compiler writes the 130 encounter records, case boundaries and source flags after the CPDATA01 marker at ROM offset 0xe0000 and recomputes the HiROM checksum. The SNES renders 256×160 using up to 512 4bpp patterns and eight background palettes. The sprite layer carries the HUD and pointer. The player counts completed uploads, so a slow read or pause cannot advance the game clock through a target. See [data notes](data/crimepatrol/README.md).
+New conversions keep the stock ROM byte-for-byte. The converter stores the 130 encounter records, case boundaries and source flags in the MSU file. Byte 31 is 0x43. The null chapter entry is followed by `CPM1`, the 2,134-byte table and a 16-bit sum of its little-endian words. The player reads the directory and table sequentially at boot and validates the signature, checksum and boundaries before play.
+
+An older MSU has zero in byte 31. Each chapter has a four-byte header and a four-byte pointer per frame. The ROM derives lengths from adjacent offsets, skips empty slots and matches each case against known source clocks using the main cuts and short retries. The last cut may include the rest of the scene. Missing failure clips still use the retry screen. The player does this once, without additional seeks.
+
+The SNES renders 256×160 using up to 512 4bpp patterns and eight background palettes. The sprite layer carries the HUD and pointer. The player counts completed uploads, so a slow read or pause cannot advance the game clock through a target. See [data notes](data/crimepatrol/README.md).
+
+## Custom conversions
+
+Older files omit some details. For example, decimal 59.94 and 60000/1001 can produce identical cuts in Airplane Drugs and Airport Terr. The player uses the disc clock in that situation, which can shift one target per case by one frame. Hand-edited failure assignments and unusual source rates can also require your original table.
+
+For an older custom pack, either convert it once with the current converter or use `python tools/upgrade_input.py "G:\CrimePatrol\CrimePatrol.sfc"` from this checkout **before** replacing its original ROM. The optional helper backs up the installed ROM and preserves its exact campaign data and region. The ROM keeps the `CPDATA01` layout at 0xe0000 for these packs. A new MSU with embedded timing takes precedence.
 
 ## Regression checks
 

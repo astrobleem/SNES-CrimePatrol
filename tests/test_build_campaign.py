@@ -62,6 +62,63 @@ class CampaignTests(unittest.TestCase):
             encode.assert_not_called()
         self.assertFalse(self.output.exists())
 
+    def _mark_auto_player(self):
+        base = bytearray(self.rom.read_bytes())
+        offset = cp_campaign.OFFSET + len(cp_campaign.MARKER) + 2134
+        base[offset:offset + 8] = b"CPAUTO01"
+        stock = cp_campaign.patch_rom(base, cp_campaign.records())
+        self.rom.write_bytes(stock)
+        return stock
+
+    def _check_metadata(self, msu, expected):
+        self.assertEqual(msu[31], 0x43)
+        slots, = struct.unpack_from("<H", msu, 29)
+        dummy = 32 + 4 * slots
+        self.assertEqual(msu[dummy:dummy + 8], b"\xff\0\0\0CPM1")
+        table = msu[dummy + 8:dummy + 8 + 2134]
+        self.assertEqual(table, expected)
+        word_sum = sum(int.from_bytes(table[i:i + 2], "little") for i in range(0, len(table), 2))
+        self.assertEqual(struct.unpack_from("<H", msu, dummy + 2142)[0], word_sum & 0xffff)
+        self.assertEqual(struct.unpack_from("<H", msu, dummy + 2140)[0], 0)  # Training flag
+        return dummy
+
+    def test_auto_player_and_sparse_directory(self):
+        stock = self._mark_auto_player()
+        writer = builder.msu_package
+        blank = writer.MsuFrame(bytes(32), bytes(1280), bytes(32))
+        chapters = [(322, 1, [blank], b""), (0, 2, [blank, blank], b"")]
+
+        def menus(folder, output):
+            folder.mkdir()
+            output.extend(chapters)
+
+        with patch.object(builder.cp_cards, "add_menus", side_effect=menus), \
+             patch.object(builder.cp_cards, "add_range"):
+            builder.build(self.rom, self.output)
+        self.assertEqual((self.output / "CrimePatrol.sfc").read_bytes(), stock)
+        msu = (self.output / "CrimePatrol.msu").read_bytes()
+        dummy = self._check_metadata(msu, cp_campaign.pack(cp_campaign.records()))
+        self.assertEqual(dummy, 32 + 4 * 323)
+        first, unused = struct.unpack_from("<II", msu, 32)
+        last, = struct.unpack_from("<I", msu, 32 + 4 * 322)
+        self.assertEqual((first, unused, last), (dummy + 2144, dummy, first + 12))
+        self.assertEqual(struct.unpack_from("<I", msu, first)[0], 2 << 8)
+        self.assertEqual(struct.unpack_from("<I", msu, last)[0], (1 << 8) | (322 & 255))
+        start, second = struct.unpack_from("<II", msu, first + 4)
+        end, = struct.unpack_from("<I", msu, last + 4)
+        size = 6 + blank.length
+        self.assertEqual((start, second, end, len(msu)),
+                         (last + 8, start + size, start + size * 2, start + size * 3))
+        self.assertEqual(struct.unpack_from("<H", msu, second)[0], 1)
+
+        # Non-campaign writers still produce the old byte layout by default.
+        old = self.root / "legacy.msu"
+        writer._write_msu(old, chapters, writer.MSU_TITLE, writer.FPS, writer.BPP)
+        legacy = old.read_bytes()
+        self.assertEqual(legacy[31], 0)
+        self.assertEqual(struct.unpack_from("<II", legacy, 32), (dummy + 4, dummy))
+        self.assertEqual(legacy[start - 2140:], msu[start:])
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
     def test_store_build_timing_flags_and_shared_cache(self):
         # A conflicting clip outside the selected case must not block a store trial.
@@ -102,12 +159,19 @@ class CampaignTests(unittest.TestCase):
             offset = cp_campaign.OFFSET + len(cp_campaign.MARKER) + cp_campaign.ROW.size * 130 + 28
             self.assertEqual(struct.unpack_from("<13H", rom, offset), (1,) + (0,) * 12)
             self.assertEqual(struct.unpack_from("<H", rom, 0xffde)[0], sum(rom) & 0xffff)
+            start = cp_campaign.OFFSET + len(cp_campaign.MARKER)
+            table = rom[start:start + 2134]
+            self.assertEqual(cp_campaign.ROW.unpack_from(table, cp_campaign.ROW.size)[-1], 192)
+            self._check_metadata((self.output / "CrimePatrol.msu").read_bytes(), table)
             with self.assertRaisesRegex(ValueError, "Ambiguous"):
                 builder.build(self.rom, self.output, self.media, allow_range=True)
             shutil.rmtree(other)
+            stock = self._mark_auto_player()
             builder.build(self.rom, self.root / "movies", self.media, overrides=custom,
                           allow_range=True, cache=self.cache)
             self.assertEqual(encode.call_count, 2)
+            self.assertEqual((self.root / "movies/CrimePatrol.sfc").read_bytes(), stock)
+            self._check_metadata((self.root / "movies/CrimePatrol.msu").read_bytes(), table)
             # A damaged cache entry should rebuild only the affected clip.
             next(self.cache.glob("*.bin")).write_bytes(b"broken")
             builder.build(self.rom, self.output, self.media, overrides=custom,

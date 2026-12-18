@@ -10,6 +10,8 @@ import sys
 
 from py65816.devices.mpu65c816 import MPU
 
+import cp_campaign
+
 
 ROM_PATH = Path(sys.argv[1] if len(sys.argv) > 1 else 'build/CrimePatrol.sfc')
 ROM = ROM_PATH.read_bytes()
@@ -166,6 +168,122 @@ def check_rom():
             assert b.cpu.WordAt(SYMS[layer]) + top + 1 == 256
             b.tick()
     print('PASS ROM title, NTSC FastROM header, checksum and 160-line mask/scroll alignment')
+
+
+def campaign_fixture(rates, custom=False):
+    """Model the converter's chapter cuts without generating video or PCM."""
+    rows = cp_campaign.records()
+    counts = {i: 25 if i in (11, 13) else 1 for i in range(14)}
+    counts.update({row[8]: 60 for row in rows})
+    failures = {}
+    assert len(rates) == 12
+    for case, entries in enumerate(cp_campaign.read_cases().values()):
+        if not rates[case]:
+            continue
+        start = 0
+        for i, entry in enumerate(entries, cp_campaign.BOUNDS[case]):
+            first, stop = cp_campaign.window(entry, rates[case])
+            # The last chapter has a tail well beyond the final hit window.
+            tail = 140 + case if i + 1 == cp_campaign.BOUNDS[case + 1] else 0
+            end = stop + tail
+            row = rows[i]
+            row[:2] = first - start, stop - start - 1
+            counts[row[8]] = end - start
+            if row[0] > 48:
+                row[7] = 320 + i
+                counts[row[7]] = end - first + 48
+            start = stop
+            # Include the canonical shared failure clips, the two missing
+            # Nuclear Plant clips and a deliberately partial Store package.
+            if i not in (1, 2, 3, 4, 73, 76) or (custom and i == 1):
+                name = 'override' if custom and i < 2 else entry['failure_clip']
+                row[9] = failures.setdefault(name, 192 + i)
+                counts.setdefault(row[9], 47 + i)
+    return counts, cp_campaign.pack(rows, list(map(bool, rates)))
+
+
+def campaign_bus(counts, metadata=b''):
+    """Only expose the directory and chapter 0's one frame pointer on the bus."""
+    b = Bus(0)
+    slots = max(counts) + 1
+    dummy = 32 + 4 * slots
+    b.data[29:] = struct.pack('<HB', slots, 0x43 if metadata else 0)
+    offset = dummy + 4 + len(metadata)
+    for slot in range(slots):
+        b.data.extend(struct.pack('<I', offset if slot in counts else dummy))
+        if slot in counts:
+            offset += 4 + 4 * counts[slot]
+    b.data.extend(struct.pack('<I', 0xff) + metadata + struct.pack('<II', 0x100, offset))
+    # A warm boot can leave old retry entries beyond this file's last slot.
+    dest = SYMS['cpCampaign']
+    b.ram[dest:dest+2134] = b'\xa5' * 2134
+    dest = SYMS['cpDir']
+    b.ram[dest:dest+444*4] = b'\xa5' * (444*4)
+    assert b.call('_isMsu1FilePresent') and b.pos == 31
+    return b
+
+
+def check_campaign():
+    def embed(table):
+        checksum = sum(struct.unpack('<1067H', table)) & 0xffff
+        return bytearray(b'CPM1' + table + struct.pack('<H', checksum))
+
+    def load(b, expected, label):
+        ok = b.call('_loadCampaign')
+        assert b.seeks == [0] and not b.tracks and not b.uploads, label
+        if expected is None:
+            assert not ok, label
+            return
+        assert ok, label
+        dest = SYMS['cpCampaign']
+        actual = b.ram[dest:dest+len(expected)]
+        if actual != expected:
+            diff = next(i for i, (a, e) in enumerate(zip(actual, expected)) if a != e)
+            raise AssertionError((label, 'campaign byte', diff, actual[diff], expected[diff]))
+
+    rates = [30000/1001, 24, 24000/1001, 25, 30, 29.97, 50, 60000/1001, 60,
+             15, 15000/1001, 23.976]
+    for profile in ([0]*12, [rates[0]] + [0]*11, rates[:9] + [0, 25, 0],
+                    *([rate]*12 for rate in rates)):
+        counts, expected = campaign_fixture(profile)
+        load(campaign_bus(counts), expected, profile)
+    b = campaign_bus(counts)
+    b.data[36:40] = b.data[40:44]  # Two adjacent non-null pointers coincide.
+    load(b, None, 'duplicate chapter pointer')
+    del counts[32]
+    load(campaign_bus(counts), None, 'missing first encounter')
+    print('PASS legacy range, Store, mixed and full campaigns, source rates, retries and shared failures')
+
+    # For two cases, literal 59.94 and 60000/1001 give identical cuts
+    # despite one different lead-in each. Prefer the disc clock on legacy
+    # media. New metadata unambiguously preserves those two frames.
+    profile = [60000/1001 if i in (3, 9) else 0 for i in range(12)]
+    counts, disc = campaign_fixture(profile)
+    alternate, decimal = campaign_fixture([59.94 if rate else 0 for rate in profile])
+    assert counts == alternate and disc != decimal
+    load(campaign_bus(counts), disc, 'ambiguous legacy rate')
+    load(campaign_bus(counts, embed(decimal)), decimal, 'exact decimal rate')
+
+    # A custom timebase and manually aliased failure cannot be inferred
+    # from legacy offsets. Honor an older converter's matched ROM for this
+    # case, and recover the exact table with the stock ROM on new media.
+    counts, expected = campaign_fixture([31]*12, custom=True)
+    load(campaign_bus(counts), None, 'unrecognized legacy clock')
+    b = campaign_bus(counts)
+    start = 0xc00000 + cp_campaign.OFFSET + len(cp_campaign.MARKER)
+    b.ram[start:start+len(expected)] = expected
+    load(b, expected, 'legacy ROM with exact settings')
+    metadata = embed(expected)
+    load(campaign_bus(counts, metadata), expected, 'embedded campaign')
+    b = campaign_bus(counts, metadata)
+    b.data[32] ^= 4
+    load(b, None, 'misplaced chapter zero after metadata')
+    metadata[-1] ^= 1
+    load(campaign_bus(counts, metadata), None, 'incorrect campaign checksum')
+    bad = bytearray(expected)
+    struct.pack_into('<H', bad, 2082, 65535)  # Invalid case end with a correct checksum.
+    load(campaign_bus(counts, embed(bad)), None, 'invalid encounter index')
+    print('PASS embedded custom campaign and checksum rejection, no additional data seeks')
 
 
 def check_video():
@@ -549,6 +667,7 @@ def check_audio():
 
 if __name__ == '__main__':
     check_rom()
+    check_campaign()
     check_video()
     check_legacy()
     check_dma_timing()
