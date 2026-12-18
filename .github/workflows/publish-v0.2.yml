@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'astrobleem/SNES-CrimePatrol' && github.event.before == 'b47f623f7cf12565148abc41a3bdee3d70297195'
+    if: github.repository == 'astrobleem/SNES-CrimePatrol' && github.event.before == 'f8515402491bdb562f0cc645c5d2f9ab84ad3533'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -17,9 +17,10 @@ jobs:
           GH_REPO: astrobleem/SNES-CrimePatrol
         run: |
           set -euo pipefail
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/astrobleem/SNES-CrimePatrol/contents/prebuilt/CrimePatrol.sfc?ref=b47f623f7cf12565148abc41a3bdee3d70297195" > CrimePatrol.sfc
+          git clone --quiet --depth 5 --no-checkout https://github.com/astrobleem/SNES-CrimePatrol.git source
+          git -C source show b47f623f7cf12565148abc41a3bdee3d70297195:prebuilt/CrimePatrol.sfc > CrimePatrol.sfc
           echo "81b8f12d480d718f34f18cf0e6909debb32e8d8898c2e412d408dbf7ec2fb546  CrimePatrol.sfc" | sha256sum --check
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/astrobleem/SNES-CrimePatrol/contents/tools/upgrade_input.py?ref=b47f623f7cf12565148abc41a3bdee3d70297195" > upgrade_input.py
+          git -C source show b47f623f7cf12565148abc41a3bdee3d70297195:tools/upgrade_input.py > upgrade_input.py
           echo "59fd02f324e78e7569b235e4765c018872d3fcf9aa1d8daf9dc0939205a77908  upgrade_input.py" | sha256sum --check
           cat >notes.md <<'NOTES'
           [Download CrimePatrol.sfc](https://github.com/astrobleem/SNES-CrimePatrol/releases/download/v0.2/CrimePatrol.sfc)
