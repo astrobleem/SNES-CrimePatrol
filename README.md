@@ -47,3 +47,7 @@ This SNES version uses the project's [124 extracted records](data/crimepatrol/ho
 The converter uses local media only. No commercial movies or converted soundtracks are included. Missing failure videos use a brief retry screen. Check `campaign.json` for the exact sources, missing clips and output timings. The known disc listing lacks `Delta/Nuclear Plant/death16.mpg` and `death21.mpg`.
 
 See [build details and tests](BUILD.md) and the [hardware checklist](QUICKREF.md).
+
+## Attract mode and Justifier tracking
+
+The new attract mode previews four cases. Press Start to play or trigger to return to the title. Leave the title menu idle for about 25 seconds. The blue Justifier reticle holds steady for movement up to three pixels per axis. Shots and calibration use fresh beam coordinates.

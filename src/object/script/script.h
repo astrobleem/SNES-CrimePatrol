@@ -73,6 +73,10 @@ cpBottom dw
 cpMargin dw
 cpTraining dw
 cpMovie dw
+atIdle dw
+atX dw
+atY dw
+atClip dw
 cpEndVars ds 0
 .ends
 

@@ -33,6 +33,8 @@
   rts
 
 cp.title:
+  stz.w atIdle
+  stz.w atClip
   ldx #cpEndVars-cpBegin-2
 - stz.w cpBegin,x
   dex
@@ -85,6 +87,8 @@ cp.dismiss:
 + rts
 
 cp.home:
+  jmp at.tick
+at.controls:
   lda.w cpButtons
   bit #JOY_BUTTON_START
   bne cp.new
@@ -491,5 +495,74 @@ cp.cleared:
   inc.w cpPage
   stz.w cpCleared
 + jmp cp.board
+
+
+; Preview existing chapters without running encounter or scoring logic.
+at.tick:
+  lda.w atClip
+  bne at.playing
+  lda.w cpButtons
+  ora.w scopeCalibrating
+  bne at.awake
+  ; Guns continuously report beam positions, even on a stationary CRT.
+  lda.w pointerDevice
+  cmp #2
+  bcs at.count
+  lda.w pointerPixelX
+  cmp.w atX
+  bne at.awake
+  lda.w pointerPixelY
+  cmp.w atY
+  bne at.awake
+at.count:
+  inc.w atIdle
+  lda.w pointerTop
+  cmp #VIDEO.TOP.PAL
+  beq at.pal
+  lda.w atIdle
+  cmp #1500
+  bra at.time
+at.pal:
+  lda.w atIdle
+  cmp #1250
+at.time:
+  bcc at.normal
+  stz.w atIdle
+  bra at.next
+at.awake:
+  lda.w pointerPixelX
+  sta.w atX
+  lda.w pointerPixelY
+  sta.w atY
+  stz.w atIdle
+at.normal:
+  jmp at.controls
+at.playing:
+  lda.w cpButtons
+  bit #JOY_BUTTON_START
+  beq +
+  stz.w atClip
+  jmp cp.new
++ lda.w cpButtons
+  ora.w scopeCalibrating
+  bne at.end
+  lda.w cpClock
+  cmp #192
+  bcs at.next
+  CALL Msu1.isDone.MTD cpMsu
+  bcc at.wait
+at.next:
+  ldx.w atClip
+  lda.l at.list,x
+  beq at.end
+  inc.w atClip
+  inc.w atClip
+  jmp cp.show
+at.wait:
+  rts
+at.end:
+  jmp cp.title
+at.list:
+  .dw 32,49,68,97,0
 
 .include "src/cp_ui.inc"
