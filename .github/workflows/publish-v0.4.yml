@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'astrobleem/SNES-CrimePatrol' && github.event.before == 'b69463e380a5294720e956a3dd6c4619e475bd48'
+    if: github.repository == 'astrobleem/SNES-CrimePatrol' && github.event.before == '13e69dfcd69fe73c1ebee5457e81d827e9164e63'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -17,7 +17,8 @@ jobs:
           GH_REPO: astrobleem/SNES-CrimePatrol
         run: |
           set -euo pipefail
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/astrobleem/SNES-CrimePatrol/contents/prebuilt/CrimePatrol.sfc?ref=b69463e380a5294720e956a3dd6c4619e475bd48' > CrimePatrol.sfc
+          git clone --quiet --depth 5 --no-checkout https://github.com/astrobleem/SNES-CrimePatrol.git source
+          git -C source show b69463e380a5294720e956a3dd6c4619e475bd48:prebuilt/CrimePatrol.sfc > CrimePatrol.sfc
           echo "5a1dcddbe1ea824a3c470bf107ee5b80349cacca27f70c30d869dd815141d281  CrimePatrol.sfc" | sha256sum --check
           cat > notes.md <<'NOTES'
           [**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/releases/download/v0.4/CrimePatrol.sfc) (1 MiB)
