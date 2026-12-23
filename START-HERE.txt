@@ -1,0 +1,23 @@
+CRIME PATROL - MSU-1 CONVERTER
+
+First installation:
+1. Download the separate CrimePatrol.sfc ROM from the project's GitHub releases
+   (v0.4) and put it in the prebuilt folder beside prebuilt/PUT-ROM-HERE.txt.
+2. Install Python 3.10+ with pip/venv, and FFmpeg plus FFprobe on PATH.
+   The Windows launchers use NumPy and Pillow already installed, or install
+   them in a local converter environment. No WSL or assembler is needed.
+3. Supply your own movie folder, containing Rookie, Undercover, Swat and Delta.
+   Drag it onto BuildMovies.cmd on Windows for all 12 cases. TryStore.cmd builds
+   only Electronics Store plus range targets as a quick hardware test.
+4. Copy the resulting movies/ (or store-test/) files into one game folder on
+   an MSU-1 capable system. Keep the ROM, MSU and numbered PCM filenames intact.
+
+Linux/macOS: install the same prerequisites, then in this extracted folder:
+  python3 -m pip install -r requirements-campaign.txt
+  python3 tools/build_campaign.py --media "/path/to/Crime Patrol" --preflight-only
+  python3 tools/build_campaign.py --media "/path/to/Crime Patrol" --rom prebuilt/CrimePatrol.sfc --output movies --cache .campaign-cache
+Use a virtual environment if your Python installation requires one.
+
+Existing compatible movie packs need only the ROM update. Retain the MSU/PCM
+files and saves. The converter kit contains no ROM, original movies or audio.
+See the online README and BUILD.md for advanced options.

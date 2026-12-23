@@ -2,9 +2,14 @@
 
 A playable MSU-1 campaign for a controller, SNES Mouse, Super Scope or Konami Justifier. Pick three cases in each of four ranks, play through 124 timed encounters, and clear Delta to finish. The six-round training course has no life penalty.
 
-## Download the ROM
+## Download & play
 
-[**Download CrimePatrol.sfc**](https://github.com/astrobleem/SNES-CrimePatrol/raw/refs/heads/master/prebuilt/CrimePatrol.sfc) · [GitHub releases](https://github.com/astrobleem/SNES-CrimePatrol/releases)
+**First-time players need both downloads:**
+
+1. [**Download CrimePatrol.sfc (ROM)**](https://github.com/astrobleem/SNES-CrimePatrol/releases/download/v0.4/CrimePatrol.sfc)
+2. [**Download Crime Patrol Converter ZIP**](https://github.com/astrobleem/SNES-CrimePatrol/releases/download/converter-v0.1/CrimePatrol-Converter.zip) to convert your own original movies. No source checkout, WSL or ROM build required.
+
+Extract the converter ZIP, put the downloaded ROM in its `prebuilt` folder, and follow [Convert the movies and play](#convert-the-movies-and-play) below. See [ROM release notes](https://github.com/astrobleem/SNES-CrimePatrol/releases/tag/v0.4).
 
 ## Upgrade an existing campaign
 
@@ -18,7 +23,7 @@ Earlier campaign and mouse builds ran on a Super Nintendo with an FXPak Pro. The
 
 ## Convert the movies and play
 
-Use Python 3.10 or newer with pip, FFmpeg and FFprobe. The launchers use your existing NumPy and Pillow packages or install them in a local virtual environment. A compiled ROM is included in `prebuilt` so Windows conversion works without WSL or an assembler.
+Use Python 3.10 or newer with pip, FFmpeg and FFprobe. The launchers use your existing NumPy and Pillow packages or install them in a local virtual environment. Place the separately downloaded ROM in the extracted kit’s `prebuilt` folder. The Windows conversion works without WSL or an assembler.
 
 1. Keep your movie folder at `data\crimepack\Crime Patrol`, or drag the folder containing Rookie, Undercover, Swat and Delta onto the launcher.
 2. Run **TryStore.cmd** for a quick hardware check. It converts Electronics Store and its available failure clips, then fills the other eleven cases with range targets. Choose Play → Assist → the first Rookie card. A first-window timeout should play the first failure clip and resume about two seconds before that window.
